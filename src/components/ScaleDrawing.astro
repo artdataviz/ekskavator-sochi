@@ -1,0 +1,40 @@
+---
+// Track width, digging depth and bucket width of every model, drawn to one scale.
+import { models } from '../data/models';
+
+const base = import.meta.env.BASE_URL;
+const m = (n: number) => `calc(${n} * var(--m))`;
+const num = (n: number) => String(n).replace('.', ',');
+const cm = (n: number) => Math.round(n * 100);
+---
+
+<figure class="scale">
+  <div class="scale-field">
+    <div class="scale-ruler" aria-hidden="true">
+      {[1, 2].map((d) => <span style={`top:${m(d)}`}>{d} м</span>)}
+    </div>
+    {
+      models.map(({ slug, name, size, spec }) => (
+        <a class="scale-col" href={`${base}${slug}/`} aria-label={`${name}: ширина ${spec.width}, глубина ${spec.depth}, ковш ${cm(size.bucketWidth)} см`}>
+          <span class="scale-name">{name}</span>
+          <span class="scale-w">{num(size.width)} м</span>
+          <span class="scale-tracks" aria-hidden="true">
+            {size.widthOut && <i class="out" style={`width:${m(size.widthOut)}`} />}
+            <i style={`width:${m(size.width)}`} />
+          </span>
+          <span class="scale-earth">
+            <i class="pit" aria-hidden="true" style={`width:${m(size.bucketWidth)};height:${m(size.depth)}`} />
+            <span class="scale-label" style={`top:${m(size.depth)}`}>
+              <i class="dim" aria-hidden="true" style={`width:${m(size.bucketWidth)}`} />
+              <b>{num(size.depth)}&nbsp;м</b>
+              <span>ковш {cm(size.bucketWidth)}&nbsp;см</span>
+            </span>
+          </span>
+        </a>
+      ))
+    }
+  </div>
+  <figcaption>
+    Всё в одном масштабе. Синий — ширина машины в проходе, пунктир — с раздвинутыми гусеницами. Под землёй — наибольшая глубина копания и ширина базового ковша.
+  </figcaption>
+</figure>

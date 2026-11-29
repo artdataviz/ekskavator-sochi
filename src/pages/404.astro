@@ -1,8 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
+import { models } from '../data/models';
+
+const base = import.meta.env.BASE_URL;
 ---
 
 <Base title="Страница не найдена" noindex>
-  <h1>Страница не найдена</h1>
-  <p><a href={import.meta.env.BASE_URL}>На главную</a></p>
+  <section class="band">
+    <div class="wrap">
+      <h1>Страница не найдена</h1>
+      <p class="lead">Перейдите <a href={base}>на главную</a> или выберите модель.</p>
+      <p class="plain-links">{models.map((m) => <a href={`${base}${m.slug}/`}>{m.name}</a>)}</p>
+    </div>
+  </section>
 </Base>

@@ -1,12 +1,29 @@
 ---
+import type { ImageMetadata } from 'astro';
+import { getImage } from 'astro:assets';
+import '@fontsource-variable/golos-text';
+import '@fontsource-variable/sofia-sans-extra-condensed';
+import '../styles/global.css';
+import { pricesAsOf } from '../data/models';
+
 interface Props {
   title: string;
   description?: string;
+  image?: ImageMetadata;
+  jsonLd?: object[];
   noindex?: boolean;
 }
 
-const { title, description, noindex = false } = Astro.props;
+const { title, description, image, jsonLd = [], noindex = false } = Astro.props;
+const base = import.meta.env.BASE_URL;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const og = image && (await getImage({ src: image, width: 1000, format: 'jpg' }));
+const nav = [
+  ['modeli', 'Модели'],
+  ['razmery', 'Размеры'],
+  ['usloviya', 'Условия'],
+  ['voprosy', 'Вопросы'],
+];
 ---
 
 <!doctype html>
@@ -17,24 +34,37 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <title>{title}</title>
     {description && <meta name="description" content={description} />}
     {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    {
+      !noindex && (
+        <>
+          <meta property="og:type" content="website" />
+          <meta property="og:locale" content="ru_RU" />
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:url" content={canonical} />
+        </>
+      )
+    }
+    {og && <meta property="og:image" content={new URL(og.src, Astro.site)} />}
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    {jsonLd.map((data) => <script is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />)}
   </head>
   <body>
-    <main><slot /></main>
+    <a class="skip" href="#main">К содержанию</a>
+    <header class="top">
+      <div class="wrap top-row">
+        <a class="brand" href={base}>Rippa <span>в Сочи</span></a>
+        <nav aria-label="Разделы">
+          {nav.map(([id, label]) => <a href={`${base}#${id}`}>{label}</a>)}
+        </nav>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer class="foot">
+      <div class="wrap">
+        <p>Дистрибьютор Rippa в Сочи. Продаём мини-экскаваторы в Адлере, Хосте, Центральном районе, Лазаревском и Красной Поляне.</p>
+        <p>Цены с НДС на {pricesAsOf}. Сайт не является публичной офертой.</p>
+      </div>
+    </footer>
   </body>
 </html>
-
-<style is:global>
-  body {
-    margin: 0;
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    background: #fff;
-    color: #1a1a1a;
-    font-family: system-ui, sans-serif;
-    line-height: 1.5;
-  }
-  main { max-width: 36rem; padding: 1.5rem; }
-  h1 { margin: 0 0 1rem; font-size: clamp(1.75rem, 6vw, 2.75rem); line-height: 1.15; }
-  p { margin: 0; font-size: 1.125rem; }
-</style>
