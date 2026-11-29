@@ -22,7 +22,9 @@ for (const page of pages) {
   });
 
   test(`${page} has no broken local links`, () => {
-    for (const [, url] of html.matchAll(/\s(?:href|src)="(\/(?!\/)[^"#?]*)/g)) {
+    const srcset = [...html.matchAll(/srcset="([^"]*)"/g)].flatMap(([, set]) => set.split(',').map((x) => x.trim().split(' ')[0]));
+    const links = [...html.matchAll(/\s(?:href|src)="(\/(?!\/)[^"#?]*)/g)].map((m) => m[1]);
+    for (const url of [...links, ...srcset]) {
       assert.ok(`${url}/`.startsWith(base), `${url} is outside ${base}`);
       const file = join('dist', url.slice(base.length));
       const target = existsSync(file) && statSync(file).isDirectory() ? join(file, 'index.html') : file;
@@ -30,3 +32,31 @@ for (const page of pages) {
     }
   });
 }
+
+const prices = { r10: 609000, r13: 1279000, r15: 1219000, r18: 1769000, r22: 2339000 };
+
+for (const [slug, price] of Object.entries(prices)) {
+  test(`/${slug}/ shows its price and repeats it in the structured data`, () => {
+    const html = readFileSync(join('dist', slug, 'index.html'), 'utf8');
+    const shown = `${new Intl.NumberFormat('ru-RU').format(price)} ₽`.replace(/\s/g, ' ');
+    assert.ok(html.replace(/\s/g, ' ').includes(shown));
+    const data = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((m) => JSON.parse(m[1]));
+    assert.equal(data.find((d) => d['@type'] === 'Product').offers.price, price);
+  });
+}
+
+// Contacts come in the next iteration, and the machines are not in Sochi yet.
+test('no page shows contacts or stock in Sochi', () => {
+  for (const page of pages) {
+    const html = readFileSync(join('dist', page), 'utf8');
+    assert.doesNotMatch(html, /tel:|mailto:|wa\.me|t\.me|\+7[\s(]?\d/, page);
+    assert.doesNotMatch(html, /(?:налич|склад)[^.<]{0,20}в Сочи/i, page);
+  }
+});
+
+test('titles and descriptions are unique', () => {
+  for (const re of [/<title>(.*?)<\/title>/, /<meta name="description" content="(.*?)"/]) {
+    const all = pages.map((p) => readFileSync(join('dist', p), 'utf8').match(re)?.[1]).filter(Boolean);
+    assert.equal(new Set(all).size, all.length);
+  }
+});

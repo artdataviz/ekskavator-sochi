@@ -1,8 +1,188 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import ScaleDrawing from '../components/ScaleDrawing.astro';
+import { bySlug, models, nb, rub } from '../data/models';
+import { faq, terms, warehouse } from '../data/terms';
+
+const base = import.meta.env.BASE_URL;
+const minPrice = Math.min(...models.map((m) => m.price));
+const hero = bySlug('r13');
+
+const pick = [
+  { need: 'Проход меньше 90 см', slug: 'r13', why: 'Занимает в ширину 75 см.' },
+  { need: 'Бюджет до 700 000 ₽', slug: 'r10', why: 'Стоит 609 000 ₽.' },
+  { need: 'Траншея вдоль стены, проход от метра', slug: 'r15', why: 'Поворотная стрела копает сбоку.' },
+  { need: 'Глубина больше 1,85 м', slug: 'r18', why: 'Достаёт до 2,42 м.' },
+  { need: 'Кабина в комплекте', slug: 'r22', why: 'Входит в цену 2 339 000 ₽.' },
+];
+
+const rows = [
+  ['Цена с НДС', (m: (typeof models)[number]) => rub(m.price)],
+  ['Масса', (m: (typeof models)[number]) => m.spec.mass],
+  ['Ширина', (m: (typeof models)[number]) => m.spec.width],
+  ['Глубина копания', (m: (typeof models)[number]) => m.spec.depth],
+  ['Высота копания', (m: (typeof models)[number]) => m.spec.digHeight],
+  ['Ковш', (m: (typeof models)[number]) => m.spec.bucket],
+  ['Мощность', (m: (typeof models)[number]) => m.spec.power],
+  ['Двигатель', (m: (typeof models)[number]) => m.spec.engine.replace(/ \(.*\)/, '')],
+] as const;
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: models.map((m, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: `Мини-экскаватор Rippa ${m.fullName}`,
+      url: new URL(`${base}${m.slug}/`, Astro.site),
+    })),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+  },
+];
 ---
 
-<Base title="Мини-экскаваторы Rippa в Сочи" description="Продажа мини-экскаваторов Rippa в Большом Сочи.">
-  <h1>Мини-экскаваторы Rippa в Сочи</h1>
-  <p>Продаём мини-экскаваторы Rippa в Большом Сочи. Сайт скоро откроется.</p>
+<Base
+  title={`Мини-экскаваторы Rippa в Сочи: цены от ${rub(minPrice)}`}
+  description={`Пять мини-экскаваторов Rippa в Сочи: R10, R13, R15, R18 и R22. Цены от ${rub(minPrice)} с НДС, гарантия 3 года, лизинг для ИП и ООО. Сравните ширину и глубину копания.`}
+  image={hero.photos.bucket}
+  jsonLd={jsonLd}
+>
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1><span class="nowrap">Мини-экскаваторы</span> Rippa <em class="nowrap">в Сочи</em></h1>
+        <p class="lead">
+          Пять моделей от {rub(minPrice)} с НДС. Самая узкая занимает 75&nbsp;см в ширину, самая глубокая копает на 2,42&nbsp;м. Все в наличии на складе {warehouse.in}, гарантия 3&nbsp;года.
+        </p>
+        <a class="btn" href="#modeli">Выбрать модель</a>
+      </div>
+      <Image
+        src={hero.photos.bucket}
+        alt="Мини-экскаватор Rippa R13 с ковшом"
+        widths={[400, 640, 1000]}
+        sizes="(min-width: 900px) 520px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    </div>
+  </section>
+
+  <section id="modeli" class="band">
+    <div class="wrap">
+      <h2>Пять моделей и их цены</h2>
+      <ul class="cards">
+        {
+          models.map((m) => (
+            <li>
+              <a class="card" href={`${base}${m.slug}/`}>
+                <Image
+                  src={m.photos.bucket}
+                  alt={`Мини-экскаватор Rippa ${m.fullName}`}
+                  widths={[300, 480, 720]}
+                  sizes="(min-width: 1000px) 350px, (min-width: 620px) 45vw, 92vw"
+                />
+                <span class="decal">{m.name}</span>
+                <span class="card-body">
+                  <strong>{m.headline}</strong>
+                  <span class="card-facts">
+                    {nb(m.spec.mass)}, глубина {nb(m.spec.depth)}, ширина {nb(m.spec.width)}
+                  </span>
+                  <span class="price">{rub(m.price)}</span>
+                </span>
+              </a>
+            </li>
+          ))
+        }
+        <li class="pick">
+          <h3>Что важнее всего?</h3>
+          <dl>
+            {
+              pick.map(({ need, slug, why }) => (
+                <div>
+                  <dt>{need}</dt>
+                  <dd>
+                    <a href={`${base}${slug}/`}>{bySlug(slug).name}</a> {why}
+                  </dd>
+                </div>
+              ))
+            }
+          </dl>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="razmery" class="band tint">
+    <div class="wrap">
+      <h2>Где пройдёт и на сколько копнёт</h2>
+      <p class="sub">Измерьте самый узкий проход к месту работ. Потом проверьте глубину траншеи.</p>
+      <ScaleDrawing />
+      <div class="table-scroll" tabindex="0" role="region" aria-label="Сравнение моделей">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Модель</th>
+              {models.map((m) => <th scope="col"><a href={`${base}${m.slug}/`}>{m.name}</a></th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {
+              rows.map(([label, value]) => (
+                <tr>
+                  <th scope="row">{label}</th>
+                  {models.map((m) => <td>{value(m)}</td>)}
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Для каких работ в Сочи</h2>
+      <div class="cols">
+        <div>
+          <h3>Участок на склоне</h3>
+          <p>Отройте террасу, дренаж или траншею под трубу. Завод указывает подъём до 30&nbsp;%, это около 17 градусов.</p>
+        </div>
+        <div>
+          <h3>Сад, чай и питомник</h3>
+          <p>Гидробур делает ямы под саженцы, ковш копает канавы для полива. R13 занимает в ширину 75 см.</p>
+        </div>
+        <div>
+          <h3>Двор и благоустройство</h3>
+          <p>Выройте пруд, посадите деревья, проложите кабель. R10 занимает в ширину 90,3 см, R13 — 75 см.</p>
+        </div>
+        <div>
+          <h3>Стройка</h3>
+          <p>R18 копает на 2,42 м, R22 берёт 0,054 м³ за раз. Гидромолот разбивает камень и бетон.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="usloviya" class="band dark">
+    <div class="wrap">
+      <h2>Условия покупки</h2>
+      <dl class="terms">
+        {terms.map(({ title, text }) => <div><dt>{title}</dt><dd>{text}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section id="voprosy" class="band">
+    <div class="wrap narrow">
+      <h2>Вопросы перед покупкой</h2>
+      {faq.map(({ q, a }) => <details><summary>{q}</summary><p>{a}</p></details>)}
+    </div>
+  </section>
 </Base>

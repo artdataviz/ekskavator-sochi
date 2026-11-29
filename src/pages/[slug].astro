@@ -1,0 +1,186 @@
+---
+import { getImage, Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { bySlug, models, rub, type Model } from '../data/models';
+import { terms, warehouse } from '../data/terms';
+
+export function getStaticPaths() {
+  return models.map((model) => ({ params: { slug: model.slug }, props: { model } }));
+}
+
+const { model } = Astro.props as { model: Model };
+const { spec, brochure } = model;
+const base = import.meta.env.BASE_URL;
+const cabIncluded = model.slug === 'r22';
+const hasCab = cabIncluded || model.options.some((o) => o.name === 'Кабина');
+const url = new URL(Astro.url.pathname, Astro.site);
+const title = `Мини-экскаватор Rippa ${model.fullName}`;
+
+const main: [string, string][] = [
+  ['Эксплуатационная масса', spec.mass],
+  ['Глубина копания', spec.depth],
+  ['Высота копания', spec.digHeight],
+  ['Объём ковша', spec.bucket],
+  ['Мощность', spec.power],
+  ['Двигатель', spec.engine],
+  ['Длина', spec.length],
+  ['Ширина', spec.width],
+  ['Высота', spec.height],
+  ['Скорость', spec.speed],
+];
+const extra: [string, string][] = [
+  ['Радиус копания', brochure.reach],
+  ['Усилие копания', brochure.force],
+  ['Ширина ковша', brochure.bucketWidth],
+  ['Подъём', 'до 30 %'],
+  ...(brochure.fuel ? ([['Расход топлива', brochure.fuel]] as [string, string][]) : []),
+];
+
+const photo = await getImage({ src: model.photos.bucket, width: 1000, format: 'jpg' });
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: title,
+    description: model.description,
+    image: new URL(photo.src, Astro.site),
+    brand: { '@type': 'Brand', name: 'Rippa' },
+    model: model.name,
+    offers: {
+      '@type': 'Offer',
+      price: model.price,
+      priceCurrency: 'RUB',
+      availability: 'https://schema.org/InStock',
+      itemCondition: 'https://schema.org/NewCondition',
+      areaServed: 'Сочи',
+      url,
+    },
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Мини-экскаваторы', item: new URL(base, Astro.site) },
+      { '@type': 'ListItem', position: 2, name: model.fullName, item: url },
+    ],
+  },
+];
+---
+
+<Base title={`${title} в Сочи: цена ${rub(model.price)}`} description={model.description} image={model.photos.bucket} jsonLd={jsonLd}>
+  <article>
+    <section class="product">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Навигация">
+          <a href={base}>Мини-экскаваторы</a> <span aria-hidden="true">/</span> <span aria-current="page">{model.fullName}</span>
+        </nav>
+        <div class="product-grid">
+          <div class="product-photo">
+            <Image
+              src={model.photos.bucket}
+              alt={`${title} с ковшом`}
+              widths={[400, 640, 1000]}
+              sizes="(min-width: 900px) 560px, 100vw"
+              loading="eager"
+              fetchpriority="high"
+            />
+            <span class="decal" aria-hidden="true">{model.name}</span>
+          </div>
+          <div class="product-text">
+            <h1>{title}</h1>
+            <p class="lead">{model.lead}</p>
+            <p class="buy"><span class="price">{rub(model.price)}</span> <span>с НДС</span> <span class="stock">В наличии {warehouse.in}</span></p>
+            <dl class="facts">
+              <div><dt>Масса</dt><dd>{spec.mass}</dd></div>
+              <div><dt>Глубина</dt><dd>{spec.depth}</dd></div>
+              <div><dt>Ширина</dt><dd>{spec.width}</dd></div>
+              <div><dt>Мощность</dt><dd>{spec.power}</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap fit-grid">
+        <div>
+          <h2>Когда брать {model.name}</h2>
+          <div class="stack">
+            {model.fits.map(({ title, text }) => <div><h3>{title}</h3><p>{text}</p></div>)}
+          </div>
+          <h3 class="other-title">Когда подойдёт другая модель</h3>
+          <ul class="others">
+            {
+              model.others.map(({ slug, text }) => (
+                <li>
+                  {text} <a href={`${base}${slug}/`}>Посмотреть {bySlug(slug).name}</a>
+                </li>
+              ))
+            }
+          </ul>
+        </div>
+        <Image
+          src={model.photos.auger}
+          alt={`${title} с гидробуром`}
+          widths={[360, 600, 960]}
+          sizes="(min-width: 900px) 420px, 100vw"
+        />
+      </div>
+    </section>
+
+    <section class="band tint">
+      <div class="wrap spec-grid">
+        <div>
+          <h2>Характеристики {model.name}</h2>
+          <table class="spec">
+            <tbody>
+              {main.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
+              {extra.map(([k, v]) => <tr><th scope="row">{k} <span class="star">*</span></th><td>{v}</td></tr>)}
+            </tbody>
+          </table>
+          <p class="note">* По брошюре завода.</p>
+        </div>
+        <div>
+          <h2>{hasCab ? 'Кабина и навеска' : 'Навеска'}</h2>
+          <table class="spec">
+            <tbody>
+              {cabIncluded && <tr><th scope="row">Кабина</th><td>в комплекте</td></tr>}
+              {model.options.map(({ name, price }) => <tr><th scope="row">{name}</th><td>{price ? rub(price) : 'по запросу'}</td></tr>)}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="band dark">
+      <div class="wrap">
+        <h2>Условия покупки</h2>
+        <dl class="terms">
+          {terms.map(({ title, text }) => <div><dt>{title}</dt><dd>{text}</dd></div>)}
+        </dl>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap">
+        <h2>Другие модели</h2>
+        <ul class="siblings">
+          {
+            models
+              .filter((m) => m.slug !== model.slug)
+              .map((m) => (
+                <li>
+                  <a href={`${base}${m.slug}/`}>
+                    <span class="decal-sm">{m.name}</span>
+                    <span>{m.headline}</span>
+                    <span class="price-sm">{rub(m.price)}</span>
+                  </a>
+                </li>
+              ))
+          }
+        </ul>
+      </div>
+    </section>
+  </article>
+</Base>
