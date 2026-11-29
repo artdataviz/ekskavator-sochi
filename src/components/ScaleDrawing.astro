@@ -26,8 +26,8 @@ const cm = (n: number) => Math.round(n * 100);
             <i class="pit" aria-hidden="true" style={`width:${m(size.bucketWidth)};height:${m(size.depth)}`} />
             <span class="scale-label" style={`top:${m(size.depth)}`}>
               <i class="dim" aria-hidden="true" style={`width:${m(size.bucketWidth)}`} />
-              <b>{num(size.depth)}&nbsp;м</b>
               <span>ковш {cm(size.bucketWidth)}&nbsp;см</span>
+              <b>{num(size.depth)}&nbsp;м</b>
             </span>
           </span>
         </a>
@@ -35,6 +35,6 @@ const cm = (n: number) => Math.round(n * 100);
     }
   </div>
   <figcaption>
-    Всё в одном масштабе. Синий — ширина машины в проходе, пунктир — с раздвинутыми гусеницами. Под землёй — наибольшая глубина копания и ширина базового ковша.
+    Всё в одном масштабе. Синий — ширина машины в проходе, пунктир — с раздвинутыми гусеницами. Под землёй — ширина базового ковша и наибольшая глубина копания.
   </figcaption>
 </figure>
