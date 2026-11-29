@@ -77,7 +77,7 @@ h3 { font-size: 1.1875rem; line-height: 1.3; }
 .pick dt { color: #bcd6f5; font-size: 0.9375rem; line-height: 1.35; }
 .pick a { color: #fff; font-weight: 700; }
 
-.scale { --m: clamp(2.3rem, 10.6vw, 7.5rem); margin-bottom: 2.5rem; }
+.scale { --m: clamp(2.3rem, 10.6vw, 7.5rem); --under: 4.25rem; margin-bottom: 2.5rem; }
 .scale-field { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); isolation: isolate; }
 .scale-col { position: relative; display: grid; grid-template-rows: auto auto 1.75rem auto; justify-items: center; color: inherit; text-decoration: none; }
 .scale-name { font: 800 clamp(1.5rem, 5vw, 2.75rem)/1 var(--display); color: var(--blue-deep); }
@@ -86,10 +86,12 @@ h3 { font-size: 1.1875rem; line-height: 1.3; }
 .scale-tracks { position: relative; width: 100%; }
 .scale-tracks i { position: absolute; bottom: 0; left: 50%; height: 100%; translate: -50% 0; background: var(--blue); }
 .scale-tracks .out { background: none; border: 2px dashed var(--blue); border-bottom: 0; }
-.scale-earth { position: relative; width: 100%; height: calc(2.42 * var(--m) + 2.25rem); background: var(--soil); }
+.scale-earth { position: relative; width: 100%; height: calc(2.42 * var(--m) + var(--under)); background: var(--soil); }
 .scale-earth .pit { position: absolute; top: 0; left: 50%; translate: -50% 0; background: var(--pit); }
-.scale-earth b { position: absolute; z-index: 2; left: 50%; translate: -50% 0; margin-top: 0.25rem; padding-inline: 0.25rem; background: var(--soil); white-space: nowrap; line-height: 1.3; font-size: clamp(0.8125rem, 2.4vw, 1rem); font-variant-numeric: tabular-nums; color: #1d1008; }
-.scale-ruler { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: calc(2.42 * var(--m) + 2.25rem); pointer-events: none; }
+.scale-label { position: absolute; z-index: 2; left: 50%; translate: -50% 0; display: grid; justify-items: center; width: max-content; max-width: 100%; text-align: center; line-height: 1.25; font-size: clamp(0.75rem, 2.4vw, 1rem); font-variant-numeric: tabular-nums; color: #1d1008; }
+.scale-label b, .scale-label span { padding-inline: 0.25rem; background: var(--soil); }
+.scale-label .dim { height: 0.5rem; margin-block: 0.25rem 0.125rem; border: solid #1d1008; border-width: 0 1.5px; background: linear-gradient(#1d1008, #1d1008) center / 100% 1.5px no-repeat; }
+.scale-ruler { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; height: calc(2.42 * var(--m) + var(--under)); pointer-events: none; }
 .scale-ruler span { position: absolute; left: 0; right: 0; border-top: 1px dashed rgb(255 255 255 / 0.65); padding-left: 0.25rem; font-size: 0.75rem; line-height: 1.3; color: #fff; }
 @media (max-width: 619px) { .scale-ruler { display: none; } }
 .scale figcaption { max-width: 44rem; margin-top: 0.75rem; font-size: 0.9375rem; color: var(--ink-2); }

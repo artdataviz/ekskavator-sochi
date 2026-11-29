@@ -60,3 +60,8 @@ test('titles and descriptions are unique', () => {
     assert.equal(new Set(all).size, all.length);
   }
 });
+
+test('the scale drawing names the bucket width of every model', () => {
+  const html = readFileSync('dist/index.html', 'utf8').replace(/\s|&nbsp;/g, ' ');
+  assert.deepEqual([...html.matchAll(/ковш (\d+) см<\/span>/g)].map((m) => m[1]), ['30', '40', '40', '40', '45']);
+});
