@@ -34,7 +34,9 @@ for (const page of pages) {
   });
 }
 
-const prices = { r10: 629000, r13: 1299000, r15: 1239000, r18: 1809000, r22: 2379000, r32: 2889000 };
+// R10 stands on the site as the R10 S; its page lists the other versions.
+const versions = { 'R10': 629000, 'R10 S': 669000, 'R10 ST': 729000, 'R10 KBT ST': 934000 };
+const prices = { r10: 669000, r13: 1299000, r15: 1239000, r18: 1809000, r22: 2379000, r32: 2889000 };
 
 for (const [slug, price] of Object.entries(prices)) {
   test(`/${slug}/ shows its price and repeats it in the structured data`, () => {
@@ -42,13 +44,14 @@ for (const [slug, price] of Object.entries(prices)) {
     const shown = `${new Intl.NumberFormat('ru-RU').format(price)} ₽`.replace(/\s/g, ' ');
     assert.ok(html.replace(/\s/g, ' ').includes(shown));
     const data = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((m) => JSON.parse(m[1]));
-    assert.equal(data.find((d) => d['@type'] === 'Product').offers.price, price);
+    const { offers } = data.find((d) => d['@type'] === 'Product');
+    assert.equal((offers.offers?.find((o) => o.name === 'R10 S') ?? offers).price, price);
   });
 }
 
 // 700 000 is the budget line of the model picker.
 test('every large sum on the site is a current price or the gap between two', () => {
-  const all = Object.values(prices);
+  const all = [...Object.values(prices), ...Object.values(versions)];
   const known = new Set([...all, ...all.flatMap((a) => all.map((b) => Math.abs(a - b))), 700000]);
   for (const page of pages) {
     const html = readFileSync(join('dist', page), 'utf8').replace(/&nbsp;|\s/g, ' ');
@@ -56,6 +59,46 @@ test('every large sum on the site is a current price or the gap between two', ()
       const n = Number(sum.replace(/ /g, ''));
       if (n > 500000) assert.ok(known.has(n), `${page}: ${sum} ₽`);
     }
+  }
+});
+
+test('the R10 page lists every version with its price', () => {
+  const html = readFileSync('dist/r10/index.html', 'utf8').replace(/&nbsp;|\s/g, ' ');
+  const table = html.match(/id="versii"[\s\S]*?<\/table>/)[0];
+  for (const [name, price] of Object.entries(versions)) {
+    const shown = new Intl.NumberFormat('ru-RU').format(price).replace(/\s/g, ' ');
+    assert.match(table, new RegExp(`<tr[^>]*> ?<th[^>]*>${name}</th>(?:(?!</tr>).)*${shown} ₽`), name);
+  }
+  const data = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  const { offers } = data.find((d) => d['@type'] === 'Product');
+  assert.deepEqual([offers['@type'], offers.lowPrice, offers.highPrice, offers.offerCount], ['AggregateOffer', 629000, 934000, 4]);
+});
+
+test('the home page shows R10 S and no other R10 version', () => {
+  const html = readFileSync('dist/index.html', 'utf8').replace(/&nbsp;|\s/g, ' ');
+  assert.match(html, /class="decal"[^>]*>R10 S</);
+  assert.match(html, /669 000 ₽/);
+  assert.doesNotMatch(html, /629 000|729 000|934 000|R10 ST|KBT/);
+});
+
+test('every card has a button to its model', () => {
+  const html = readFileSync('dist/index.html', 'utf8');
+  const cards = [...html.matchAll(/<a class="card" href="([^"]*)"[\s\S]*?<\/a>/g)];
+  assert.deepEqual(cards.map(([, href]) => href.split('/').at(-2)), Object.keys(prices));
+  for (const [card] of cards) assert.match(card, /<span class="btn"[^>]*>Подробнее о модели<\/span>/);
+  assert.match(html, /<h2[^>]*>Модели и цены<\/h2>/);
+});
+
+test('Abkhazia is named, and its terms are left to a call', () => {
+  const home = readFileSync('dist/index.html', 'utf8');
+  assert.match(home, /<title>[^<]*Абхазии/);
+  for (const page of pages) {
+    const html = readFileSync(join('dist', page), 'utf8');
+    assert.match(html, /<header[\s\S]*Абхазии[\s\S]*<\/header>/, page);
+    assert.match(html, /<footer[\s\S]*Абхази[\s\S]*<\/footer>/, page);
+  }
+  for (const page of ['index.html', ...Object.keys(prices).map((s) => `${s}/index.html`)]) {
+    assert.match(readFileSync(join('dist', page), 'utf8'), /для Абхазии согласуем по телефону/, page);
   }
 });
 

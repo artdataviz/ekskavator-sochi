@@ -1,7 +1,7 @@
 ---
 import { getImage, Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { bySlug, models, rub, type Model } from '../data/models';
+import { bySlug, label, models, rub, type Model } from '../data/models';
 import { phone, terms, warehouse } from '../data/terms';
 
 export function getStaticPaths() {
@@ -35,6 +35,9 @@ const extra: [string, string][] = [
   ...(brochure.fuel ? ([['Расход топлива', brochure.fuel]] as [string, string][]) : []),
 ];
 
+const minPrice = Math.min(...(model.versions ?? [model]).map((v) => v.price));
+const offer = { priceCurrency: 'RUB', itemCondition: 'https://schema.org/NewCondition', areaServed: 'Сочи', url };
+
 const photo = await getImage({ src: model.photos.bucket, width: 1000, format: 'jpg' });
 
 const jsonLd = [
@@ -46,15 +49,17 @@ const jsonLd = [
     image: new URL(photo.src, Astro.site),
     brand: { '@type': 'Brand', name: 'Rippa' },
     model: model.name,
-    offers: {
-      '@type': 'Offer',
-      price: model.price,
-      priceCurrency: 'RUB',
-      availability: 'https://schema.org/InStock',
-      itemCondition: 'https://schema.org/NewCondition',
-      areaServed: 'Сочи',
-      url,
-    },
+    offers: model.versions
+      ? {
+          '@type': 'AggregateOffer',
+          lowPrice: minPrice,
+          highPrice: Math.max(...model.versions.map((v) => v.price)),
+          priceCurrency: 'RUB',
+          offerCount: model.versions.length,
+          // Stock is known for the model, not for each version.
+          offers: model.versions.map(({ name, price }) => ({ '@type': 'Offer', name, price, ...offer })),
+        }
+      : { '@type': 'Offer', price: model.price, availability: 'https://schema.org/InStock', ...offer },
   },
   {
     '@context': 'https://schema.org',
@@ -67,7 +72,7 @@ const jsonLd = [
 ];
 ---
 
-<Base title={`${title} в Сочи: цена ${rub(model.price)}`} description={model.description} image={model.photos.bucket} jsonLd={jsonLd}>
+<Base title={`${title} в Сочи: цена ${model.versions ? 'от ' : ''}${rub(minPrice)}`} description={model.description} image={model.photos.bucket} jsonLd={jsonLd}>
   <article>
     <section class="product">
       <div class="wrap">
@@ -89,7 +94,8 @@ const jsonLd = [
           <div class="product-text">
             <h1>{title}</h1>
             <p class="lead">{model.lead}</p>
-            <p class="buy"><span class="price">{rub(model.price)}</span> <span>с НДС</span> <span class="stock">В наличии {model.stock ?? warehouse.in}</span></p>
+            <p class="buy">{model.label && <span class="buy-label">{model.label}</span>} <span class="price">{rub(model.price)}</span> <span>с НДС</span> <span class="stock">В наличии {model.stock ?? warehouse.in}</span></p>
+            {model.versions && <p><a href="#versii">{model.versions.length} версии {model.name}: от {rub(minPrice)}</a></p>}
             <dl class="facts">
               <div><dt>Масса</dt><dd>{spec.mass}</dd></div>
               <div><dt>Глубина</dt><dd>{spec.depth}</dd></div>
@@ -129,10 +135,39 @@ const jsonLd = [
       </div>
     </section>
 
-    <section class="band tint">
+    {
+      model.versions && (
+        <section class="band tint" id="versii">
+          <div class="wrap">
+            <h2>Версии {model.name} и цены</h2>
+            <div class="table-scroll" tabindex="0" role="region" aria-label={`Версии ${model.name}`}>
+              <table>
+                <thead>
+                  <tr>
+                    <th scope="col">Версия</th><th scope="col">Стрела</th><th scope="col">Гусеницы</th>
+                    <th scope="col">Глубина</th><th scope="col">Двигатель</th><th scope="col">Цена с НДС</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {model.versions.map((v) => (
+                    <tr>
+                      <th scope="row">{v.name}</th><td>{v.boom}</td><td>{v.tracks}</td>
+                      <td>{v.depth}</td><td>{v.engine}</td><td><b>{rub(v.price)}</b></td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p class="note">S — поворот стрелы, ST — поворот стрелы и раздвижные гусеницы, KBT — двигатель Кубота. Наличие версии уточните по телефону <a href={phone.href}>{phone.text}</a>.</p>
+          </div>
+        </section>
+      )
+    }
+
+    <section class={model.versions ? 'band' : 'band tint'}>
       <div class="wrap spec-grid">
         <div>
-          <h2>Характеристики {model.name}</h2>
+          <h2>Характеристики {label(model)}</h2>
           <table class="spec">
             <tbody>
               {main.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
@@ -172,7 +207,7 @@ const jsonLd = [
               .map((m) => (
                 <li>
                   <a href={`${base}${m.slug}/`}>
-                    <span class="decal-sm">{m.name}</span>
+                    <span class="decal-sm">{label(m)}</span>
                     <span>{m.headline}</span>
                     <span class="price-sm">{rub(m.price)}</span>
                   </a>

@@ -19,6 +19,10 @@ export interface Model {
   slug: string;
   /** Latin name, used in running text. */
   name: string;
+  /** Name next to the price, when the price is for one version of the model. */
+  label?: string;
+  /** All versions, from the price list; specs of each from rippa.group. */
+  versions?: { name: string; boom: string; tracks: string; depth: string; engine: string; price: number }[];
   /** Name as rippa.group writes it: Cyrillic, then Latin. */
   fullName: string;
   price: number;
@@ -56,15 +60,22 @@ export const models: Model[] = [
   {
     slug: 'r10',
     name: 'R10',
+    label: 'R10 S',
+    versions: [
+      { name: 'R10', boom: 'без поворота', tracks: 'обычные, 0,903 м', depth: '1,65 м', engine: 'Синлин', price: 629000 },
+      { name: 'R10 S', boom: 'поворотная', tracks: 'обычные', depth: '1,83 м', engine: 'Синлин', price: 669000 },
+      { name: 'R10 ST', boom: 'поворотная', tracks: 'раздвижные, 0,912–1,212 м', depth: '1,83 м', engine: 'Синлин', price: 729000 },
+      { name: 'R10 KBT ST', boom: 'поворотная', tracks: 'раздвижные, 0,912–1,212 м', depth: '1,83 м', engine: 'Кубота', price: 934000 },
+    ],
     fullName: 'Р10 (R10)',
-    price: 629000,
+    price: 669000,
     photos: { bucket: r10Bucket, auger: r10Auger },
-    size: { width: 0.903, depth: 1.85, bucketWidth: 0.3 },
+    size: { width: 0.903, depth: 1.83, bucketWidth: 0.3 },
     spec: {
       mass: 'от 750 кг',
-      depth: '1,65 / 1,85 м',
-      power: '10 / 12 л.с.',
-      engine: 'Синлин / Кубота (Xinlin / Kubota)',
+      depth: '1,83 м',
+      power: '10 л.с.',
+      engine: 'Синлин 192F (Xinlin 192F)',
       bucket: '0,014 м³',
       length: '2,28 м',
       width: '0,903 м',
@@ -75,8 +86,8 @@ export const models: Model[] = [
     brochure: { reach: '3,23 м', force: '9,2 кН', bucketWidth: '300 мм' },
     headline: 'Самый недорогой из шести',
     description:
-      'R10 весит от 750 кг, копает на 1,65 или 1,85 м и стоит 629 000 ₽ с НДС. Характеристики, навеска с ценами, гарантия 3 года и лизинг в Сочи.',
-    lead: 'R10 — самый лёгкий и недорогой экскаватор Rippa на этом сайте. Он весит от 750 кг, копает на 1,65 или 1,85 м и занимает в ширину 90,3 см.',
+      'Четыре версии R10: от 629 000 ₽ до 934 000 ₽ с НДС. R10 S с поворотной стрелой копает на 1,83 м и стоит 669 000 ₽. Навеска с ценами, гарантия 3 года.',
+    lead: 'R10 — самый лёгкий и недорогой экскаватор Rippa на этом сайте. Версия R10 S копает на 1,83 м поворотной стрелой, базовая R10 — на 1,65 м.',
     fits: [
       {
         title: 'Свой участок',
@@ -84,7 +95,7 @@ export const models: Model[] = [
       },
       {
         title: 'Подработка',
-        text: 'R10 дешевле следующей по цене модели, R15, на 610 000 ₽. С него проще начать, если вы берёте первые заказы.',
+        text: 'R10 S дешевле следующей по цене модели, R15, на 570 000 ₽. С него проще начать, если вы берёте первые заказы.',
       },
       {
         title: 'Узкий двор',
@@ -93,8 +104,9 @@ export const models: Model[] = [
     ],
     others: [
       { slug: 'r13', text: 'Проход меньше 90 см? R13 сдвигает гусеницы до 75 см.' },
-      { slug: 'r18', text: 'Нужно глубже 1,85 м? R18 достаёт до 2,42 м.' },
+      { slug: 'r18', text: 'Нужно глубже 1,83 м? R18 достаёт до 2,42 м.' },
     ],
+    stock: 'в Краснодаре, версию уточняйте',
     options: [
       { name: 'Кабина', price: 95000 },
       { name: 'Ковш 300 мм', price: 23000 },
@@ -372,6 +384,9 @@ export const bySlug = (slug: string) => {
   if (!model) throw new Error(`Unknown model: ${slug}`);
   return model;
 };
+
+/** Name on the home page and in lists of models. */
+export const label = (m: Model) => m.label ?? m.name;
 
 /** Non-breaking spaces, so numbers stay with their units. */
 export const nb = (s: string) => s.replace(/ /g, '\u00a0');
