@@ -3,16 +3,22 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import FactoryTour from '../components/FactoryTour.astro';
 import ScaleDrawing from '../components/ScaleDrawing.astro';
-import { bySlug, label, models, nb, rub } from '../data/models';
-import { faq, terms, warehouse } from '../data/terms';
+import { bySlug, models, nb, rub } from '../data/models';
+import { faq, terms } from '../data/terms';
 
 const base = import.meta.env.BASE_URL;
 const minPrice = Math.min(...models.map((m) => m.price));
 const hero = bySlug('r13');
+const heroFacts = [
+  ['Цена с НДС', `от ${rub(minPrice)}`],
+  ['Ширина машины', nb('от 75 см')],
+  ['Глубина копания', nb('до 2,83 м')],
+  ['Гарантия', nb('3 года')],
+];
 
 const pick = [
   { need: 'Проход меньше 90 см', slug: 'r13', why: 'Занимает в ширину 75 см.' },
-  { need: 'Бюджет до 700 000 ₽', slug: 'r10', why: 'Стоит 669 000 ₽.' },
+  { need: 'Бюджет до 700 000 ₽', slug: 'r10', why: 'Стоит 629 000 ₽.' },
   { need: 'Траншея вдоль стены, проход от метра', slug: 'r15', why: 'Поворотная стрела копает сбоку.' },
   { need: 'Глубина больше 1,85 м', slug: 'r18', why: 'Достаёт до 2,42 м.' },
   { need: 'Глубина больше 2,42 м', slug: 'r32', why: 'Достаёт до 2,83 м.' },
@@ -60,12 +66,15 @@ const jsonLd = [
       <div class="hero-text">
         <h1><span class="nowrap">Мини-экскаваторы</span> Rippa <em class="nowrap">в Сочи</em></h1>
         <p class="lead">
-          Шесть моделей от {rub(minPrice)} с НДС. Самая узкая занимает 75&nbsp;см в ширину, самая глубокая копает на 2,83&nbsp;м. Все в наличии, пять из них — на складе {warehouse.in}. Гарантия 3&nbsp;года. Продаём и в Абхазию.
+          Роют траншеи под воду и кабель, котлованы, дренаж и ямы под саженцы там, где большая техника не пройдёт. Все шесть моделей в наличии.
         </p>
+        <dl class="facts">
+          {heroFacts.map(([dt, dd]) => <div><dt>{dt}</dt><dd>{dd}</dd></div>)}
+        </dl>
         <a class="btn" href="#modeli">Выбрать модель</a>
       </div>
       <Image
-        src={hero.photos.bucket}
+        src={hero.photos.cutout}
         alt="Мини-экскаватор Rippa R13 с ковшом"
         widths={[400, 640, 1000]}
         sizes="(min-width: 900px) 520px, 100vw"
@@ -84,12 +93,12 @@ const jsonLd = [
             <li>
               <a class="card" href={`${base}${m.slug}/`}>
                 <Image
-                  src={m.photos.bucket}
+                  src={m.photos.cutout}
                   alt={`Мини-экскаватор Rippa ${m.fullName}`}
                   widths={[300, 480, 720]}
                   sizes="(min-width: 1000px) 350px, (min-width: 620px) 45vw, 92vw"
                 />
-                <span class="decal">{label(m)}</span>
+                <span class="decal">{m.name}</span>
                 <span class="card-body">
                   <strong>{m.headline}</strong>
                   <span class="card-facts">
@@ -110,7 +119,7 @@ const jsonLd = [
                 <div>
                   <dt>{need}</dt>
                   <dd>
-                    <a href={`${base}${slug}/`}>{label(bySlug(slug))}</a> {why}
+                    <a href={`${base}${slug}/`}>{bySlug(slug).name}</a> {why}
                   </dd>
                 </div>
               ))
@@ -118,6 +127,7 @@ const jsonLd = [
           </dl>
         </li>
       </ul>
+      <p class="note">На рендерах завода комплектация может отличаться.</p>
     </div>
   </section>
 
@@ -131,7 +141,7 @@ const jsonLd = [
           <thead>
             <tr>
               <th scope="col">Модель</th>
-              {models.map((m) => <th scope="col"><a href={`${base}${m.slug}/`}>{label(m)}</a></th>)}
+              {models.map((m) => <th scope="col"><a href={`${base}${m.slug}/`}>{m.name}</a></th>)}
             </tr>
           </thead>
           <tbody>

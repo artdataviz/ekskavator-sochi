@@ -11,8 +11,8 @@ npm test         # check dist/: pages, titles, local links
 
 Every push builds and tests the site. A push to `main` also deploys it (`.github/workflows/deploy.yml`).
 
-Prices, specs and texts live in `src/data/models.ts`; terms, the warehouse city and the FAQ in `src/data/terms.ts`. R10 is sold in four versions: the home page shows the R10 S (`label`), the model page all of them (`versions`). Machine prices are the recommended retail prices for Sochi from the dealer price list (never commit its other columns); update `pricesAsOf` with them. rippa.group is the source for specs and attachments, except R32: its specs follow the R32-4 PRO brochure, its attachments the price list. The tests hold the prices too.
+Prices, specs and texts live in `src/data/models.ts`; terms, the warehouse city and the FAQ in `src/data/terms.ts`. R10 is sold in four versions: the home page shows the base R10, the model page all of them (`versions`). The home page uses the maker's transparent renders from rippa.com (`src/assets/cutouts`). Machine prices are the recommended retail prices for Sochi from the dealer price list (never commit its other columns); update `pricesAsOf` with them. rippa.group is the source for specs and attachments, except R32: its specs follow the R32-4 PRO brochure, its attachments the price list. The tests hold the prices too.
 
-The factory tour (`src/components/FactoryTour.astro`) is an iframe of https://tour.ekskavator-sochi.ru/, repo `artdataviz/ekskavator-sochi-tour`. It loads on click.
+The factory tour (`src/components/FactoryTour.astro`) is an iframe of https://tour.ekskavator-sochi.ru/, repo `artdataviz/ekskavator-sochi-tour`. It loads on click; three buttons open its sections by scene name (`startscene`).
 
 Link to local pages and files through `import.meta.env.BASE_URL`, so they work on both the github.io address and the domain. This repo is public: keep lead data and internal prices out of it.

@@ -34,9 +34,9 @@ for (const page of pages) {
   });
 }
 
-// R10 stands on the site as the R10 S; its page lists the other versions.
+// R10 stands on the site as the base version; its page lists the others.
 const versions = { 'R10': 629000, 'R10 S': 669000, 'R10 ST': 729000, 'R10 KBT ST': 934000 };
-const prices = { r10: 669000, r13: 1299000, r15: 1239000, r18: 1809000, r22: 2379000, r32: 2889000 };
+const prices = { r10: 629000, r13: 1299000, r15: 1239000, r18: 1809000, r22: 2379000, r32: 2889000 };
 
 for (const [slug, price] of Object.entries(prices)) {
   test(`/${slug}/ shows its price and repeats it in the structured data`, () => {
@@ -45,7 +45,7 @@ for (const [slug, price] of Object.entries(prices)) {
     assert.ok(html.replace(/\s/g, ' ').includes(shown));
     const data = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((m) => JSON.parse(m[1]));
     const { offers } = data.find((d) => d['@type'] === 'Product');
-    assert.equal((offers.offers?.find((o) => o.name === 'R10 S') ?? offers).price, price);
+    assert.equal((offers.offers?.find((o) => o.name === 'R10') ?? offers).price, price);
   });
 }
 
@@ -74,11 +74,32 @@ test('the R10 page lists every version with its price', () => {
   assert.deepEqual([offers['@type'], offers.lowPrice, offers.highPrice, offers.offerCount], ['AggregateOffer', 629000, 934000, 4]);
 });
 
-test('the home page shows R10 S and no other R10 version', () => {
+test('the home page shows the base R10 and no other version', () => {
   const html = readFileSync('dist/index.html', 'utf8').replace(/&nbsp;|\s/g, ' ');
-  assert.match(html, /class="decal"[^>]*>R10 S</);
-  assert.match(html, /669 000 ₽/);
-  assert.doesNotMatch(html, /629 000|729 000|934 000|R10 ST|KBT/);
+  assert.match(html, /class="decal"[^>]*>R10</);
+  assert.match(html, /от 750 кг/);
+  assert.match(html, /629 000 ₽/);
+  assert.doesNotMatch(html, /669 000|729 000|934 000|R10 ST?\b|KBT/);
+});
+
+test('the first screen says what the machines do and gives four facts', () => {
+  const hero = readFileSync('dist/index.html', 'utf8').match(/<section class="hero"[\s\S]*?<\/section>/)[0].replace(/&nbsp;|\s/g, ' ');
+  assert.match(hero, /Роют траншеи/);
+  assert.deepEqual([...hero.matchAll(/<dt[^>]*>(.*?)<\/dt> ?<dd[^>]*>(.*?)<\/dd>/g)].map(([, dt, dd]) => `${dt}: ${dd}`), [
+    'Цена с НДС: от 629 000 ₽', 'Ширина машины: от 75 см', 'Глубина копания: до 2,83 м', 'Гарантия: 3 года',
+  ]);
+});
+
+test('the home page uses transparent cut-outs', async () => {
+  const html = readFileSync('dist/index.html', 'utf8');
+  const images = [...html.matchAll(/<img[^>]*src="([^"]*)"/g)].map((m) => m[1]).filter((src) => !src.includes('tour-poster'));
+  assert.equal(images.length, 1 + Object.keys(prices).length);
+  for (const src of images) {
+    const { hasAlpha } = await sharp(join('dist', src.slice(base.length))).metadata();
+    const { dominant, isOpaque } = await sharp(join('dist', src.slice(base.length))).stats();
+    assert.ok(hasAlpha && !isOpaque, `${src} ${JSON.stringify(dominant)}`);
+  }
+  assert.match(html, /омплектация может отличаться/);
 });
 
 test('every card has a button to its model', () => {
@@ -115,11 +136,12 @@ test('R32 takes over the claims R18 and R22 made', () => {
   assert.match(read('r32'), /самая тяжёлая и мощная/i);
 });
 
-test('R32 has its cab included and is not promised in Krasnodar', () => {
+test('R32 has its cab included; R32 and R10 are in stock with no city named', () => {
   const html = readFileSync('dist/r32/index.html', 'utf8');
   assert.match(html, /<th[^>]*>Кабина<\/th><td[^>]*>в комплекте/);
-  assert.match(html, /class="stock"[^>]*>В наличии на складе в России</);
-  assert.doesNotMatch(html.match(/class="buy"[\s\S]*?<\/p>/)[0], /Краснодар/);
+  assert.match(html, /class="stock"[^>]*>В наличии</);
+  assert.match(readFileSync('dist/r10/index.html', 'utf8'), /class="stock"[^>]*>В наличии</);
+  for (const slug of ['r10', 'r32']) assert.doesNotMatch(readFileSync(join('dist', slug, 'index.html'), 'utf8'), /Краснодар|версии уточн|версию уточн/, slug);
 });
 
 // Only retail prices may reach this public repo and site.
@@ -175,5 +197,10 @@ test('the factory tour stands right before the questions and loads only on click
   const ids = [...html.matchAll(/<section[^>]* id="([\w-]+)"/g)].map((m) => m[1]);
   assert.deepEqual(ids, ['modeli', 'razmery', 'usloviya', 'tur', 'voprosy']);
   assert.doesNotMatch(html, /<iframe/);
-  assert.match(html, /href="https:\/\/tour\.ekskavator-sochi\.ru\/\?lang=ru"/);
+  const tour = html.match(/id="tur"[\s\S]*?<\/section>/)[0];
+  assert.match(tour, /Виртуальный тур/);
+  assert.match(tour, /Цзинин[\s\S]*Шаньдун/);
+  assert.deepEqual([...tour.matchAll(/<a[^>]*data-scene[^>]*href="([^"]*)"[^>]*>([^<]*)</g)].map(([, href, text]) => [text.trim(), href.replaceAll('&amp;', '&').split('startscene=')[1]]), [
+    ['Модели', 'r10'], ['Выставочный зал', 'showroom3'], ['Производство', 'history'],
+  ]);
 });

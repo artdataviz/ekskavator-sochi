@@ -1,7 +1,7 @@
 ---
 import { getImage, Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { bySlug, label, models, rub, type Model } from '../data/models';
+import { bySlug, models, rub, type Model } from '../data/models';
 import { phone, terms, warehouse } from '../data/terms';
 
 export function getStaticPaths() {
@@ -36,7 +36,7 @@ const extra: [string, string][] = [
 ];
 
 const minPrice = Math.min(...(model.versions ?? [model]).map((v) => v.price));
-const offer = { priceCurrency: 'RUB', itemCondition: 'https://schema.org/NewCondition', areaServed: 'Сочи', url };
+const offer = { priceCurrency: 'RUB', availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', areaServed: 'Сочи', url };
 
 const photo = await getImage({ src: model.photos.bucket, width: 1000, format: 'jpg' });
 
@@ -56,10 +56,9 @@ const jsonLd = [
           highPrice: Math.max(...model.versions.map((v) => v.price)),
           priceCurrency: 'RUB',
           offerCount: model.versions.length,
-          // Stock is known for the model, not for each version.
           offers: model.versions.map(({ name, price }) => ({ '@type': 'Offer', name, price, ...offer })),
         }
-      : { '@type': 'Offer', price: model.price, availability: 'https://schema.org/InStock', ...offer },
+      : { '@type': 'Offer', price: model.price, ...offer },
   },
   {
     '@context': 'https://schema.org',
@@ -94,7 +93,7 @@ const jsonLd = [
           <div class="product-text">
             <h1>{title}</h1>
             <p class="lead">{model.lead}</p>
-            <p class="buy">{model.label && <span class="buy-label">{model.label}</span>} <span class="price">{rub(model.price)}</span> <span>с НДС</span> <span class="stock">В наличии {model.stock ?? warehouse.in}</span></p>
+            <p class="buy"><span class="price">{rub(model.price)}</span> <span>с НДС</span> <span class="stock">{model.stock ?? `В наличии ${warehouse.in}`}</span></p>
             {model.versions && <p><a href="#versii">{model.versions.length} версии {model.name}: от {rub(minPrice)}</a></p>}
             <dl class="facts">
               <div><dt>Масса</dt><dd>{spec.mass}</dd></div>
@@ -158,7 +157,7 @@ const jsonLd = [
                 </tbody>
               </table>
             </div>
-            <p class="note">S — поворот стрелы, ST — поворот стрелы и раздвижные гусеницы, KBT — двигатель Кубота. Наличие версии уточните по телефону <a href={phone.href}>{phone.text}</a>.</p>
+            <p class="note">S — поворот стрелы, ST — поворот стрелы и раздвижные гусеницы, KBT — двигатель Кубота.</p>
           </div>
         </section>
       )
@@ -167,7 +166,7 @@ const jsonLd = [
     <section class={model.versions ? 'band' : 'band tint'}>
       <div class="wrap spec-grid">
         <div>
-          <h2>Характеристики {label(model)}</h2>
+          <h2>Характеристики {model.name}</h2>
           <table class="spec">
             <tbody>
               {main.map(([k, v]) => <tr><th scope="row">{k}</th><td>{v}</td></tr>)}
@@ -207,7 +206,7 @@ const jsonLd = [
               .map((m) => (
                 <li>
                   <a href={`${base}${m.slug}/`}>
-                    <span class="decal-sm">{label(m)}</span>
+                    <span class="decal-sm">{m.name}</span>
                     <span>{m.headline}</span>
                     <span class="price-sm">{rub(m.price)}</span>
                   </a>
