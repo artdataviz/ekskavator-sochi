@@ -5,6 +5,7 @@ import '@fontsource-variable/golos-text';
 import '@fontsource-variable/sofia-sans-extra-condensed';
 import '../styles/global.css';
 import { pricesAsOf } from '../data/models';
+import { phone } from '../data/terms';
 
 interface Props {
   title: string;
@@ -46,23 +47,26 @@ const nav = [
       )
     }
     {og && <meta property="og:image" content={new URL(og.src, Astro.site)} />}
-    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="icon" href={`${base}favicon.png`} type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
     {jsonLd.map((data) => <script is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />)}
   </head>
   <body>
     <a class="skip" href="#main">К содержанию</a>
     <header class="top">
       <div class="wrap top-row">
-        <a class="brand" href={base}>Rippa <span>в Сочи</span></a>
+        <a class="brand" href={base}>Rippa <span>в Сочи и Абхазии</span></a>
         <nav aria-label="Разделы">
           {nav.map(([id, label]) => <a href={`${base}#${id}`}>{label}</a>)}
         </nav>
+        <a class="tel" href={phone.href}>{phone.text}</a>
       </div>
     </header>
     <main id="main"><slot /></main>
     <footer class="foot">
       <div class="wrap">
-        <p>Дистрибьютор Rippa в Сочи. Продаём мини-экскаваторы в Адлере, Хосте, Центральном районе, Лазаревском и Красной Поляне.</p>
+        <p>Дистрибьютор Rippa в Сочи. Продаём мини-экскаваторы в Адлере, Хосте, Центральном районе, Лазаревском и Красной Поляне. Продаём и в Абхазию: цену и условия согласуем по телефону.</p>
+        <p>Телефон: <a href={phone.href}>{phone.text}</a></p>
         <p>Цены с НДС на {pricesAsOf}. Сайт не является публичной офертой.</p>
       </div>
     </footer>

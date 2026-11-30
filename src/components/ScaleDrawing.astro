@@ -1,20 +1,21 @@
 ---
 // Track width, digging depth and bucket width of every model, drawn to one scale.
-import { models } from '../data/models';
+import { label, models } from '../data/models';
 
 const base = import.meta.env.BASE_URL;
 const m = (n: number) => `calc(${n} * var(--m))`;
 const num = (n: number) => String(n).replace('.', ',');
 const cm = (n: number) => Math.round(n * 100);
+const deep = Math.max(...models.map(({ size }) => size.depth));
 ---
 
-<figure class="scale">
+<figure class="scale" style={`--n:${models.length};--deep:${deep}`}>
   <div class="scale-field">
     <div class="scale-ruler" aria-hidden="true">
       {[1, 2].map((d) => <span style={`top:${m(d)}`}>{d} м</span>)}
     </div>
     {
-      models.map(({ slug, name, size, spec }) => (
+      models.map((model) => ({ ...model, name: label(model) })).map(({ slug, name, size, spec }) => (
         <a class="scale-col" href={`${base}${slug}/`} aria-label={`${name}: ширина ${spec.width}, глубина ${spec.depth}, ковш ${cm(size.bucketWidth)} см`}>
           <span class="scale-name">{name}</span>
           <span class="scale-w">{num(size.width)} м</span>

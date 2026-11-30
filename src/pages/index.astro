@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import FactoryTour from '../components/FactoryTour.astro';
 import ScaleDrawing from '../components/ScaleDrawing.astro';
-import { bySlug, models, nb, rub } from '../data/models';
+import { bySlug, label, models, nb, rub } from '../data/models';
 import { faq, terms, warehouse } from '../data/terms';
 
 const base = import.meta.env.BASE_URL;
@@ -12,10 +12,11 @@ const hero = bySlug('r13');
 
 const pick = [
   { need: 'Проход меньше 90 см', slug: 'r13', why: 'Занимает в ширину 75 см.' },
-  { need: 'Бюджет до 700 000 ₽', slug: 'r10', why: 'Стоит 609 000 ₽.' },
+  { need: 'Бюджет до 700 000 ₽', slug: 'r10', why: 'Стоит 669 000 ₽.' },
   { need: 'Траншея вдоль стены, проход от метра', slug: 'r15', why: 'Поворотная стрела копает сбоку.' },
   { need: 'Глубина больше 1,85 м', slug: 'r18', why: 'Достаёт до 2,42 м.' },
-  { need: 'Кабина в комплекте', slug: 'r22', why: 'Входит в цену 2 339 000 ₽.' },
+  { need: 'Глубина больше 2,42 м', slug: 'r32', why: 'Достаёт до 2,83 м.' },
+  { need: 'Кабина в комплекте', slug: 'r22', why: 'Входит в цену 2 379 000 ₽.' },
 ];
 
 const rows = [
@@ -49,8 +50,8 @@ const jsonLd = [
 ---
 
 <Base
-  title={`Мини-экскаваторы Rippa в Сочи: цены от ${rub(minPrice)}`}
-  description={`Пять мини-экскаваторов Rippa в Сочи: R10, R13, R15, R18 и R22. Цены от ${rub(minPrice)} с НДС, гарантия 3 года, лизинг для ИП и ООО. Сравните ширину и глубину копания.`}
+  title="Мини-экскаваторы Rippa в Сочи и Абхазии: модели и цены"
+  description={`Мини-экскаваторы Rippa в Сочи и Абхазии: R10, R13, R15, R18, R22 и R32. В Сочи — от ${rub(minPrice)} с НДС, гарантия 3 года, лизинг для ИП и ООО. Сравните ширину и глубину копания.`}
   image={hero.photos.bucket}
   jsonLd={jsonLd}
 >
@@ -59,7 +60,7 @@ const jsonLd = [
       <div class="hero-text">
         <h1><span class="nowrap">Мини-экскаваторы</span> Rippa <em class="nowrap">в Сочи</em></h1>
         <p class="lead">
-          Пять моделей от {rub(minPrice)} с НДС. Самая узкая занимает 75&nbsp;см в ширину, самая глубокая копает на 2,42&nbsp;м. Все в наличии на складе {warehouse.in}, гарантия 3&nbsp;года.
+          Шесть моделей от {rub(minPrice)} с НДС. Самая узкая занимает 75&nbsp;см в ширину, самая глубокая копает на 2,83&nbsp;м. Все в наличии, пять из них — на складе {warehouse.in}. Гарантия 3&nbsp;года. Продаём и в Абхазию.
         </p>
         <a class="btn" href="#modeli">Выбрать модель</a>
       </div>
@@ -76,7 +77,7 @@ const jsonLd = [
 
   <section id="modeli" class="band">
     <div class="wrap">
-      <h2>Пять моделей и их цены</h2>
+      <h2>Модели и цены</h2>
       <ul class="cards">
         {
           models.map((m) => (
@@ -88,13 +89,14 @@ const jsonLd = [
                   widths={[300, 480, 720]}
                   sizes="(min-width: 1000px) 350px, (min-width: 620px) 45vw, 92vw"
                 />
-                <span class="decal">{m.name}</span>
+                <span class="decal">{label(m)}</span>
                 <span class="card-body">
                   <strong>{m.headline}</strong>
                   <span class="card-facts">
                     {nb(m.spec.mass)}, глубина {nb(m.spec.depth)}, ширина {nb(m.spec.width)}
                   </span>
                   <span class="price">{rub(m.price)}</span>
+                  <span class="btn">Подробнее о модели</span>
                 </span>
               </a>
             </li>
@@ -108,7 +110,7 @@ const jsonLd = [
                 <div>
                   <dt>{need}</dt>
                   <dd>
-                    <a href={`${base}${slug}/`}>{bySlug(slug).name}</a> {why}
+                    <a href={`${base}${slug}/`}>{label(bySlug(slug))}</a> {why}
                   </dd>
                 </div>
               ))
@@ -129,7 +131,7 @@ const jsonLd = [
           <thead>
             <tr>
               <th scope="col">Модель</th>
-              {models.map((m) => <th scope="col"><a href={`${base}${m.slug}/`}>{m.name}</a></th>)}
+              {models.map((m) => <th scope="col"><a href={`${base}${m.slug}/`}>{label(m)}</a></th>)}
             </tr>
           </thead>
           <tbody>
@@ -165,7 +167,7 @@ const jsonLd = [
         </div>
         <div>
           <h3>Стройка</h3>
-          <p>R18 копает на 2,42 м, R22 берёт 0,054 м³ за раз. Гидромолот разбивает камень и бетон.</p>
+          <p>R32 копает на 2,83 м и берёт 0,08 м³ за раз. Гидромолот разбивает камень и бетон.</p>
         </div>
       </div>
     </div>
