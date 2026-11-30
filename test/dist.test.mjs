@@ -65,3 +65,11 @@ test('the scale drawing names the bucket width of every model', () => {
   const html = readFileSync('dist/index.html', 'utf8').replace(/\s|&nbsp;/g, ' ');
   assert.deepEqual([...html.matchAll(/ковш (\d+) см<\/span>/g)].map((m) => m[1]), ['30', '40', '40', '40', '45']);
 });
+
+test('the factory tour stands right before the questions and loads only on click', () => {
+  const html = readFileSync('dist/index.html', 'utf8');
+  const ids = [...html.matchAll(/<section[^>]* id="([\w-]+)"/g)].map((m) => m[1]);
+  assert.deepEqual(ids, ['modeli', 'razmery', 'usloviya', 'tur', 'voprosy']);
+  assert.doesNotMatch(html, /<iframe/);
+  assert.match(html, /href="https:\/\/tour\.ekskavator-sochi\.ru\/\?lang=ru"/);
+});

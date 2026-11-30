@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import FactoryTour from '../components/FactoryTour.astro';
 import ScaleDrawing from '../components/ScaleDrawing.astro';
 import { bySlug, models, nb, rub } from '../data/models';
 import { faq, terms, warehouse } from '../data/terms';
@@ -178,6 +179,8 @@ const jsonLd = [
       </dl>
     </div>
   </section>
+
+  <FactoryTour />
 
   <section id="voprosy" class="band">
     <div class="wrap narrow">
