@@ -9,9 +9,11 @@ import r18Bucket from '../assets/models/r18-kovsh.jpg';
 import r18Auger from '../assets/models/r18-bur.jpg';
 import r22Bucket from '../assets/models/r22-kovsh.jpg';
 import r22Auger from '../assets/models/r22-bur.jpg';
+import r32Bucket from '../assets/models/r32-kovsh.jpg';
+import r32Auger from '../assets/models/r32-bur.jpg';
 
-/** The day prices and specs were copied from rippa.group. */
-export const pricesAsOf = '29.11.2026';
+/** The day machine prices were copied from the retail price list for Sochi. */
+export const pricesAsOf = '30.11.2026';
 
 export interface Model {
   slug: string;
@@ -23,7 +25,7 @@ export interface Model {
   photos: { bucket: ImageMetadata; auger: ImageMetadata };
   /** Numbers for the scale drawing, in metres. */
   size: { width: number; widthOut?: number; depth: number; bucketWidth: number };
-  /** rippa.group wins where it and the factory brochure disagree. */
+  /** rippa.group wins where it and the factory brochure disagree. R32 follows its R32-4 PRO brochure. */
   spec: {
     mass: string;
     depth: string;
@@ -43,6 +45,10 @@ export interface Model {
   lead: string;
   fits: { title: string; text: string }[];
   others: { slug: string; text: string }[];
+  /** What the cab in the price includes; absent when the cab is extra or not sold. */
+  cab?: string;
+  /** Where the machine stands, when it is not the Krasnodar warehouse. */
+  stock?: string;
   options: { name: string; price?: number }[];
 }
 
@@ -51,7 +57,7 @@ export const models: Model[] = [
     slug: 'r10',
     name: 'R10',
     fullName: 'Р10 (R10)',
-    price: 609000,
+    price: 629000,
     photos: { bucket: r10Bucket, auger: r10Auger },
     size: { width: 0.903, depth: 1.85, bucketWidth: 0.3 },
     spec: {
@@ -67,9 +73,9 @@ export const models: Model[] = [
       speed: '1,8 км/ч',
     },
     brochure: { reach: '3,23 м', force: '9,2 кН', bucketWidth: '300 мм' },
-    headline: 'Самый недорогой из пяти',
+    headline: 'Самый недорогой из шести',
     description:
-      'R10 весит от 750 кг, копает на 1,65 или 1,85 м и стоит 609 000 ₽ с НДС. Характеристики, навеска с ценами, гарантия 3 года и лизинг в Сочи.',
+      'R10 весит от 750 кг, копает на 1,65 или 1,85 м и стоит 629 000 ₽ с НДС. Характеристики, навеска с ценами, гарантия 3 года и лизинг в Сочи.',
     lead: 'R10 — самый лёгкий и недорогой экскаватор Rippa на этом сайте. Он весит от 750 кг, копает на 1,65 или 1,85 м и занимает в ширину 90,3 см.',
     fits: [
       {
@@ -101,7 +107,7 @@ export const models: Model[] = [
     slug: 'r13',
     name: 'R13',
     fullName: 'Р13 (R13)',
-    price: 1279000,
+    price: 1299000,
     photos: { bucket: r13Bucket, auger: r13Auger },
     size: { width: 0.75, widthOut: 0.99, depth: 1.85, bucketWidth: 0.4 },
     spec: {
@@ -119,8 +125,8 @@ export const models: Model[] = [
     brochure: { reach: '3,35 м', force: '9,8 кН', bucketWidth: '400 мм', fuel: '1,1–1,5 л/ч' },
     headline: 'Ширина 75 см',
     description:
-      'R13 сдвигает гусеницы до 75 см и копает до 1,85 м. Кубота D722, 14 л.с., 1 279 000 ₽ с НДС. Характеристики, навеска и условия покупки в Сочи.',
-    lead: 'R13 сдвигает гусеницы до 75 см и заезжает туда, где не помещаются остальные четыре модели. На месте он раздвигает их до 99 см и стоит устойчивее.',
+      'R13 сдвигает гусеницы до 75 см и копает до 1,85 м. Кубота D722, 14 л.с., 1 299 000 ₽ с НДС. Характеристики, навеска и условия покупки в Сочи.',
+    lead: 'R13 сдвигает гусеницы до 75 см и заезжает туда, где не помещаются остальные пять моделей. На месте он раздвигает их до 99 см и стоит устойчивее.',
     fits: [
       {
         title: 'Калитка и проход между домами',
@@ -153,7 +159,7 @@ export const models: Model[] = [
     slug: 'r15',
     name: 'R15',
     fullName: 'Р15 (R15)',
-    price: 1219000,
+    price: 1239000,
     photos: { bucket: r15Bucket, auger: r15Auger },
     size: { width: 0.99, widthOut: 1.19, depth: 1.82, bucketWidth: 0.4 },
     spec: {
@@ -171,8 +177,8 @@ export const models: Model[] = [
     brochure: { reach: '3,27 м', force: '10,4 кН', bucketWidth: '400 мм', fuel: '1,1–1,5 л/ч' },
     headline: 'Копает вдоль стены',
     description:
-      'R15 с поворотной стрелой и бортовым компьютером: 1 380 кг, 14 л.с., глубина 1,82 м. Цена 1 219 000 ₽ с НДС, кабина и навеска отдельно.',
-    lead: 'R15 нужен, если проход шире метра. За 1 219 000 ₽ вы получаете дизель Кубота D722, поворотную стрелу и бортовой компьютер.',
+      'R15 с поворотной стрелой и бортовым компьютером: 1 380 кг, 14 л.с., глубина 1,82 м. Цена 1 239 000 ₽ с НДС, кабина и навеска отдельно.',
+    lead: 'R15 нужен, если проход шире метра. За 1 239 000 ₽ вы получаете дизель Кубота D722, поворотную стрелу и бортовой компьютер.',
     fits: [
       {
         title: 'Траншея у фундамента',
@@ -204,7 +210,7 @@ export const models: Model[] = [
     slug: 'r18',
     name: 'R18',
     fullName: 'Р18 (R18)',
-    price: 1769000,
+    price: 1809000,
     photos: { bucket: r18Bucket, auger: r18Auger },
     size: { width: 0.989, widthOut: 1.309, depth: 2.42, bucketWidth: 0.4 },
     spec: {
@@ -220,10 +226,10 @@ export const models: Model[] = [
       speed: '1,8 / 4,5 км/ч',
     },
     brochure: { reach: '3,98 м', force: '12,8 кН', bucketWidth: '400 мм', fuel: '1,5–1,8 л/ч' },
-    headline: 'Копает глубже всех',
+    headline: '2,42 м вглубь, 98,9 см вширь',
     description:
-      'R18 копает на 2,42 м, глубже остальных моделей. 1 835 кг, Кубота D902, 16 л.с., 1 769 000 ₽ с НДС. Гарантия 3 года, лизинг для ИП и ООО.',
-    lead: 'R18 копает на 2,42 м — глубже остальных моделей на этом сайте. Со сдвинутыми гусеницами он занимает 98,9 см, почти как R15.',
+      'R18 копает на 2,42 м и занимает в ширину 98,9 см. 1 835 кг, Кубота D902, 16 л.с., 1 809 000 ₽ с НДС. Гарантия 3 года, лизинг для ИП и ООО.',
+    lead: 'R18 копает на 2,42 м — глубже всех моделей уже полутора метров. Со сдвинутыми гусеницами он занимает 98,9 см, почти как R15.',
     fits: [
       {
         title: 'Глубокая траншея',
@@ -235,10 +241,11 @@ export const models: Model[] = [
       },
       {
         title: 'Переезды по объекту',
-        text: 'Вторая скорость — 4,5 км/ч. Это самый быстрый ход среди пяти моделей.',
+        text: 'Вторая скорость — 4,5 км/ч. Это самый быстрый ход среди шести моделей.',
       },
     ],
     others: [
+      { slug: 'r32', text: 'Нужно глубже 2,42 м? R32 достаёт до 2,83 м.' },
       { slug: 'r22', text: 'Нужна кабина в комплекте? Она есть у R22.' },
       { slug: 'r13', text: 'Проход меньше метра? R13 сдвигает гусеницы до 75 см.' },
     ],
@@ -255,7 +262,7 @@ export const models: Model[] = [
     slug: 'r22',
     name: 'R22',
     fullName: 'Р22 (R22)',
-    price: 2339000,
+    price: 2379000,
     photos: { bucket: r22Bucket, auger: r22Auger },
     size: { width: 1.3, widthOut: 1.5, depth: 2.29, bucketWidth: 0.45 },
     spec: {
@@ -273,8 +280,8 @@ export const models: Model[] = [
     brochure: { reach: '4,26 м', force: '18,4 кН', bucketWidth: '450 мм' },
     headline: 'Кабина в комплекте',
     description:
-      'R22 с кабиной: 2 265 кг, Кубота D1105, 18 л.с., ковш 0,054 м³, глубина 2,29 м. Цена 2 339 000 ₽ с НДС, гарантия 3 года, лизинг для ИП и ООО.',
-    lead: 'R22 — самая тяжёлая и мощная модель на этом сайте: 2 265 кг и 18 л.с. Кабина входит в комплект за 2 339 000 ₽.',
+      'R22 с кабиной: 2 265 кг, Кубота D1105, 18 л.с., ковш 0,054 м³, глубина 2,29 м. Цена 2 379 000 ₽ с НДС, гарантия 3 года, лизинг для ИП и ООО.',
+    lead: 'R22 весит 2 265 кг и развивает 18 л.с. Кабина входит в комплект за 2 379 000 ₽, это самая низкая цена машины с кабиной в комплекте на этом сайте.',
     fits: [
       {
         title: 'Смена в любую погоду',
@@ -286,13 +293,14 @@ export const models: Model[] = [
       },
       {
         title: 'Вылет и высота',
-        text: 'Ковш достаёт на 3,761 м вверх. По вылету R22 тоже первый: 4,26 м по данным завода.',
+        text: 'Ковш достаёт на 3,761 м вверх. Вылет — 4,26 м по данным завода. Больше только у R32: 4,83 м.',
       },
     ],
     others: [
-      { slug: 'r18', text: 'Нужно глубже 2,29 м? R18 достаёт до 2,42 м.' },
+      { slug: 'r32', text: 'Нужно глубже 2,29 м? R32 достаёт до 2,83 м.' },
       { slug: 'r18', text: 'Проход меньше 1,3 м? R18 занимает 98,9 см.' },
     ],
+    cab: 'в комплекте',
     options: [
       { name: 'Ковш', price: 40000 },
       { name: 'Гидробур 1000 мм', price: 69000 },
@@ -301,6 +309,60 @@ export const models: Model[] = [
       { name: 'Механический быстросъём' },
       { name: 'Рыхлитель-коготь', price: 25000 },
       { name: 'Удлинитель стрелы 500 мм', price: 35000 },
+    ],
+  },
+  {
+    slug: 'r32',
+    name: 'R32',
+    fullName: 'Р32 (R32)',
+    price: 2889000,
+    photos: { bucket: r32Bucket, auger: r32Auger },
+    size: { width: 1.55, depth: 2.83, bucketWidth: 0.4 },
+    spec: {
+      mass: '3 219 кг',
+      depth: '2,83 м',
+      power: '24,8 л.с.',
+      engine: 'Кубота V1505 (Kubota V1505)',
+      bucket: '0,08 м³',
+      length: '2,921 м',
+      width: '1,55 м',
+      height: '2,369 м',
+      digHeight: '4,563 м',
+      speed: '1,8 / 2,8 км/ч',
+    },
+    brochure: { reach: '4,83 м', force: '27 кН', bucketWidth: '400 мм' },
+    headline: 'Копает глубже всех',
+    description:
+      'R32 копает на 2,83 м, глубже остальных моделей. 3 219 кг, Кубота V1505, 24,8 л.с., кабина с кондиционером, 2 889 000 ₽ с НДС. Гарантия 3 года.',
+    lead: 'R32 — самая тяжёлая и мощная модель на этом сайте: 3 219 кг и 24,8 л.с. Он копает на 2,83 м, на 41 см глубже R18.',
+    fits: [
+      {
+        title: 'Котлован и глубокая траншея',
+        text: 'R32 достаёт на 54 см глубже R22. Усилие копания — 27 кН против 18,4 кН у R22 по данным завода.',
+      },
+      {
+        title: 'Большой объём грунта',
+        text: 'Ковш 0,08 м³ берёт почти в полтора раза больше, чем ковш R22.',
+      },
+      {
+        title: 'Смена в жару и холод',
+        text: 'Кабина с кондиционером и отоплением входит в комплект. Доплачивать за неё не нужно.',
+      },
+    ],
+    others: [
+      { slug: 'r22', text: 'Проход меньше 1,55 м? R22 занимает 1,3 м и стоит на 510 000 ₽ меньше.' },
+      { slug: 'r18', text: 'Проход около метра? R18 занимает 98,9 см и копает на 2,42 м.' },
+    ],
+    cab: 'в комплекте',
+    stock: 'на складе в России',
+    options: [
+      { name: 'Ковш с зубьями 30 см', price: 36000 },
+      { name: 'Сплошной ковш 100 см', price: 51000 },
+      { name: 'Планировочный ковш 80 см', price: 73000 },
+      { name: 'Планировочный ковш 100 см', price: 78000 },
+      { name: 'Усиленный гидробур 150 × 30 см', price: 189000 },
+      { name: 'Угловой гидромолот', price: 78000 },
+      { name: 'Рыхлитель-коготь', price: 23000 },
     ],
   },
 ];

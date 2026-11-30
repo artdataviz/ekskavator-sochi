@@ -6,9 +6,10 @@ const base = import.meta.env.BASE_URL;
 const m = (n: number) => `calc(${n} * var(--m))`;
 const num = (n: number) => String(n).replace('.', ',');
 const cm = (n: number) => Math.round(n * 100);
+const deep = Math.max(...models.map(({ size }) => size.depth));
 ---
 
-<figure class="scale">
+<figure class="scale" style={`--n:${models.length};--deep:${deep}`}>
   <div class="scale-field">
     <div class="scale-ruler" aria-hidden="true">
       {[1, 2].map((d) => <span style={`top:${m(d)}`}>{d} м</span>)}

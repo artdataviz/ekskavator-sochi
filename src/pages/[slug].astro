@@ -11,8 +11,7 @@ export function getStaticPaths() {
 const { model } = Astro.props as { model: Model };
 const { spec, brochure } = model;
 const base = import.meta.env.BASE_URL;
-const cabIncluded = model.slug === 'r22';
-const hasCab = cabIncluded || model.options.some((o) => o.name === 'Кабина');
+const hasCab = model.cab || model.options.some((o) => o.name === 'Кабина');
 const url = new URL(Astro.url.pathname, Astro.site);
 const title = `Мини-экскаватор Rippa ${model.fullName}`;
 
@@ -90,7 +89,7 @@ const jsonLd = [
           <div class="product-text">
             <h1>{title}</h1>
             <p class="lead">{model.lead}</p>
-            <p class="buy"><span class="price">{rub(model.price)}</span> <span>с НДС</span> <span class="stock">В наличии {warehouse.in}</span></p>
+            <p class="buy"><span class="price">{rub(model.price)}</span> <span>с НДС</span> <span class="stock">В наличии {model.stock ?? warehouse.in}</span></p>
             <dl class="facts">
               <div><dt>Масса</dt><dd>{spec.mass}</dd></div>
               <div><dt>Глубина</dt><dd>{spec.depth}</dd></div>
@@ -145,7 +144,7 @@ const jsonLd = [
           <h2>{hasCab ? 'Кабина и навеска' : 'Навеска'}</h2>
           <table class="spec">
             <tbody>
-              {cabIncluded && <tr><th scope="row">Кабина</th><td>в комплекте</td></tr>}
+              {model.cab && <tr><th scope="row">Кабина</th><td>{model.cab}</td></tr>}
               {model.options.map(({ name, price }) => <tr><th scope="row">{name}</th><td>{price ? rub(price) : 'по запросу'}</td></tr>)}
             </tbody>
           </table>
