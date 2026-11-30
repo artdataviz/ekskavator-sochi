@@ -5,7 +5,7 @@ import '@fontsource-variable/golos-text';
 import '@fontsource-variable/sofia-sans-extra-condensed';
 import '../styles/global.css';
 import { pricesAsOf } from '../data/models';
-import { phone } from '../data/terms';
+import { dealer, phone } from '../data/terms';
 
 interface Props {
   title: string;
@@ -65,7 +65,7 @@ const nav = [
     <main id="main"><slot /></main>
     <footer class="foot">
       <div class="wrap">
-        <p>Дистрибьютор Rippa в Сочи. Продаём мини-экскаваторы в Адлере, Хосте, Центральном районе, Лазаревском и Красной Поляне. Продаём и в Абхазию: цену и условия согласуем по телефону.</p>
+        <p>{dealer}. Продаём мини-экскаваторы в Адлере, Хосте, Центральном районе, Лазаревском и Красной Поляне. Продаём и в Абхазию: цену и условия согласуем по телефону.</p>
         <p>Телефон: <a href={phone.href}>{phone.text}</a></p>
         <p>Цены с НДС на {pricesAsOf}. Сайт не является публичной офертой.</p>
       </div>

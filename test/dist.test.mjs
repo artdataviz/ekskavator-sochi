@@ -84,10 +84,20 @@ test('the home page shows the base R10 and no other version', () => {
 
 test('the first screen says what the machines do and gives four facts', () => {
   const hero = readFileSync('dist/index.html', 'utf8').match(/<section class="hero"[\s\S]*?<\/section>/)[0].replace(/&nbsp;|\s/g, ' ');
-  assert.match(hero, /Роют траншеи/);
+  assert.match(hero, /Роют траншеи[^<]*гидробур[^<]*сваи/);
   assert.deepEqual([...hero.matchAll(/<dt[^>]*>(.*?)<\/dt> ?<dd[^>]*>(.*?)<\/dd>/g)].map(([, dt, dd]) => `${dt}: ${dd}`), [
     'Цена с НДС: от 629 000 ₽', 'Ширина машины: от 75 см', 'Глубина копания: до 2,83 м', 'Гарантия: 3 года',
   ]);
+});
+
+test('we are named the official dealer in Greater Sochi and Abkhazia', () => {
+  const dealer = /Официальный дилер Rippa в Большом Сочи и Абхазии/;
+  assert.match(readFileSync('dist/index.html', 'utf8').match(/<section class="hero"[\s\S]*?<\/section>/)[0], dealer);
+  for (const page of pages) {
+    const html = readFileSync(join('dist', page), 'utf8');
+    assert.match(html.match(/<footer[\s\S]*<\/footer>/)[0], dealer, page);
+    assert.doesNotMatch(html, /Дистрибьютор/, page);
+  }
 });
 
 test('the home page uses transparent cut-outs', async () => {

@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import FactoryTour from '../components/FactoryTour.astro';
 import ScaleDrawing from '../components/ScaleDrawing.astro';
 import { bySlug, models, nb, rub } from '../data/models';
-import { faq, terms } from '../data/terms';
+import { dealer, faq, terms } from '../data/terms';
 
 const base = import.meta.env.BASE_URL;
 const minPrice = Math.min(...models.map((m) => m.price));
@@ -57,7 +57,7 @@ const jsonLd = [
 
 <Base
   title="Мини-экскаваторы Rippa в Сочи и Абхазии: модели и цены"
-  description={`Мини-экскаваторы Rippa в Сочи и Абхазии: R10, R13, R15, R18, R22 и R32. В Сочи — от ${rub(minPrice)} с НДС, гарантия 3 года, лизинг для ИП и ООО. Сравните ширину и глубину копания.`}
+  description={`Мини-экскаваторы Rippa в Сочи и Абхазии: R10, R13, R15, R18, R22 и R32. Официальный дилер. В Сочи — от ${rub(minPrice)} с НДС, гарантия 3 года, лизинг для ИП и ООО. Сравните ширину и глубину копания.`}
   image={hero.photos.bucket}
   jsonLd={jsonLd}
 >
@@ -65,8 +65,9 @@ const jsonLd = [
     <div class="wrap hero-grid">
       <div class="hero-text">
         <h1><span class="nowrap">Мини-экскаваторы</span> Rippa <em class="nowrap">в Сочи</em></h1>
+        <p class="dealer">{dealer}</p>
         <p class="lead">
-          Роют траншеи под воду и кабель, котлованы, дренаж и ямы под саженцы там, где большая техника не пройдёт. Все шесть моделей в наличии.
+          Роют траншеи под воду и кабель, котлованы и дренаж, с гидробуром — ямы под сваи для построек. Работают там, где большая техника не пройдёт. Все шесть моделей в наличии.
         </p>
         <dl class="facts">
           {heroFacts.map(([dt, dd]) => <div><dt>{dt}</dt><dd>{dd}</dd></div>)}
@@ -177,7 +178,7 @@ const jsonLd = [
         </div>
         <div>
           <h3>Стройка</h3>
-          <p>R32 копает на 2,83 м и берёт 0,08 м³ за раз. Гидромолот разбивает камень и бетон.</p>
+          <p>R32 копает на 2,83 м и берёт 0,08 м³ за раз. Гидробур бурит ямы под сваи, гидромолот разбивает камень и бетон.</p>
         </div>
       </div>
     </div>
