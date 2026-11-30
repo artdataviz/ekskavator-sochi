@@ -46,7 +46,8 @@ const nav = [
       )
     }
     {og && <meta property="og:image" content={new URL(og.src, Astro.site)} />}
-    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="icon" href={`${base}favicon.png`} type="image/png" sizes="512x512" />
+    <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
     {jsonLd.map((data) => <script is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />)}
   </head>
   <body>
