@@ -1,3 +1,6 @@
+/** The only contact on the site. */
+export const phone = { href: 'tel:+79180028650', text: '+7\u00a0918\u00a0002-86-50' };
+
 /** Where the machines stand. Change it here when the warehouse moves. */
 export const warehouse = { in: 'в Краснодаре' };
 

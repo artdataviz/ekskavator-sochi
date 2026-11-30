@@ -2,7 +2,7 @@
 import { getImage, Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { bySlug, models, rub, type Model } from '../data/models';
-import { terms, warehouse } from '../data/terms';
+import { phone, terms, warehouse } from '../data/terms';
 
 export function getStaticPaths() {
   return models.map((model) => ({ params: { slug: model.slug }, props: { model } }));
@@ -96,6 +96,7 @@ const jsonLd = [
               <div><dt>Ширина</dt><dd>{spec.width}</dd></div>
               <div><dt>Мощность</dt><dd>{spec.power}</dd></div>
             </dl>
+            <p><a class="btn" href={phone.href}>Позвонить {phone.text}</a></p>
           </div>
         </div>
       </div>

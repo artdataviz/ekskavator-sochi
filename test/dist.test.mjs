@@ -79,12 +79,19 @@ test('R32 has its cab included and is not promised in Krasnodar', () => {
   assert.doesNotMatch(html.match(/class="buy"[\s\S]*?<\/p>/)[0], /Краснодар/);
 });
 
-// Contacts come in the next iteration, and the machines are not in Sochi yet.
-test('no page shows contacts or stock in Sochi', () => {
+// Only retail prices may reach this public repo and site.
+test('the machines are not promised in Sochi, and the phone is the only contact', () => {
   for (const page of pages) {
     const html = readFileSync(join('dist', page), 'utf8');
-    assert.doesNotMatch(html, /tel:|mailto:|wa\.me|t\.me|\+7[\s(]?\d/, page);
+    assert.doesNotMatch(html, /mailto:|wa\.me|t\.me/, page);
     assert.doesNotMatch(html, /(?:налич|склад)[^.<]{0,20}в Сочи/i, page);
+    for (const [, tel] of html.matchAll(/tel:([^"]*)"/g)) assert.equal(tel, '+79180028650', page);
+    for (const [shown] of html.matchAll(/\+7[\s\u00a0(]\d[\d\s\u00a0()-]*\d/g)) assert.equal(shown.replace(/\s/g, ' '), '+7 918 002-86-50', page);
+    assert.match(html, /<header[\s\S]*href="tel:\+79180028650"[\s\S]*<\/header>/, `${page}: header`);
+    assert.match(html, /<footer[\s\S]*href="tel:\+79180028650"[\s\S]*<\/footer>/, `${page}: footer`);
+  }
+  for (const slug of Object.keys(prices)) {
+    assert.match(readFileSync(join('dist', slug, 'index.html'), 'utf8'), /<main[\s\S]*class="btn"[^>]*href="tel:|<main[\s\S]*href="tel:[^>]*class="btn"/, slug);
   }
 });
 
