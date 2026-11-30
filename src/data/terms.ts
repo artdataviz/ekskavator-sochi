@@ -1,10 +1,12 @@
+export const dealer = 'Официальный дилер Rippa в Большом Сочи и Абхазии';
+
 /** The only contact on the site. */
 export const phone = { href: 'tel:+79180028650', text: '+7\u00a0918\u00a0002-86-50' };
 
 /** Where the machines stand. Change it here when the warehouse moves. */
 export const warehouse = { in: 'в Краснодаре' };
 
-/** Terms as published on rippa.group; we sell as its distributor in Sochi. */
+/** Terms as published on rippa.group; we are its dealer in Greater Sochi and Abkhazia. */
 export const terms = [
   {
     title: 'Гарантия 3 года',
@@ -12,7 +14,7 @@ export const terms = [
   },
   {
     title: 'В наличии',
-    text: `R10, R13, R15, R18 и R22 стоят на складе ${warehouse.in}, R32 — на складе в России. Машину отгружаем после договора и оплаты.`,
+    text: 'Все шесть моделей в наличии. Машину отгружаем после договора и оплаты.',
   },
   {
     title: 'Лизинг для ИП и ООО',

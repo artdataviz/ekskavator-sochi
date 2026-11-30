@@ -11,6 +11,12 @@ import r22Bucket from '../assets/models/r22-kovsh.jpg';
 import r22Auger from '../assets/models/r22-bur.jpg';
 import r32Bucket from '../assets/models/r32-kovsh.jpg';
 import r32Auger from '../assets/models/r32-bur.jpg';
+import r10Cutout from '../assets/cutouts/r10.webp';
+import r13Cutout from '../assets/cutouts/r13.webp';
+import r15Cutout from '../assets/cutouts/r15.webp';
+import r18Cutout from '../assets/cutouts/r18.webp';
+import r22Cutout from '../assets/cutouts/r22.webp';
+import r32Cutout from '../assets/cutouts/r32.webp';
 
 /** The day machine prices were copied from the retail price list for Sochi. */
 export const pricesAsOf = '30.11.2026';
@@ -19,14 +25,13 @@ export interface Model {
   slug: string;
   /** Latin name, used in running text. */
   name: string;
-  /** Name next to the price, when the price is for one version of the model. */
-  label?: string;
   /** All versions, from the price list; specs of each from rippa.group. */
   versions?: { name: string; boom: string; tracks: string; depth: string; engine: string; price: number }[];
   /** Name as rippa.group writes it: Cyrillic, then Latin. */
   fullName: string;
   price: number;
-  photos: { bucket: ImageMetadata; auger: ImageMetadata };
+  /** The cut-out is the maker's render on a transparent background, for the home page. */
+  photos: { bucket: ImageMetadata; auger: ImageMetadata; cutout: ImageMetadata };
   /** Numbers for the scale drawing, in metres. */
   size: { width: number; widthOut?: number; depth: number; bucketWidth: number };
   /** rippa.group wins where it and the factory brochure disagree. R32 follows its R32-4 PRO brochure. */
@@ -51,7 +56,7 @@ export interface Model {
   others: { slug: string; text: string }[];
   /** What the cab in the price includes; absent when the cab is extra or not sold. */
   cab?: string;
-  /** Where the machine stands, when it is not the Krasnodar warehouse. */
+  /** Stock label, when it does not name the Krasnodar warehouse. */
   stock?: string;
   options: { name: string; price?: number }[];
 }
@@ -60,7 +65,6 @@ export const models: Model[] = [
   {
     slug: 'r10',
     name: 'R10',
-    label: 'R10 S',
     versions: [
       { name: 'R10', boom: 'без поворота', tracks: 'обычные, 0,903 м', depth: '1,65 м', engine: 'Синлин', price: 629000 },
       { name: 'R10 S', boom: 'поворотная', tracks: 'обычные', depth: '1,83 м', engine: 'Синлин', price: 669000 },
@@ -68,12 +72,12 @@ export const models: Model[] = [
       { name: 'R10 KBT ST', boom: 'поворотная', tracks: 'раздвижные, 0,912–1,212 м', depth: '1,83 м', engine: 'Кубота', price: 934000 },
     ],
     fullName: 'Р10 (R10)',
-    price: 669000,
-    photos: { bucket: r10Bucket, auger: r10Auger },
-    size: { width: 0.903, depth: 1.83, bucketWidth: 0.3 },
+    price: 629000,
+    photos: { bucket: r10Bucket, auger: r10Auger, cutout: r10Cutout },
+    size: { width: 0.903, depth: 1.65, bucketWidth: 0.3 },
     spec: {
       mass: 'от 750 кг',
-      depth: '1,83 м',
+      depth: '1,65 м',
       power: '10 л.с.',
       engine: 'Синлин 192F (Xinlin 192F)',
       bucket: '0,014 м³',
@@ -86,8 +90,8 @@ export const models: Model[] = [
     brochure: { reach: '3,23 м', force: '9,2 кН', bucketWidth: '300 мм' },
     headline: 'Самый недорогой из шести',
     description:
-      'Четыре версии R10: от 629 000 ₽ до 934 000 ₽ с НДС. R10 S с поворотной стрелой копает на 1,83 м и стоит 669 000 ₽. Навеска с ценами, гарантия 3 года.',
-    lead: 'R10 — самый лёгкий и недорогой экскаватор Rippa на этом сайте. Версия R10 S копает на 1,83 м поворотной стрелой, базовая R10 — на 1,65 м.',
+      'Четыре версии R10: от 629 000 ₽ до 934 000 ₽ с НДС. Базовая копает на 1,65 м, с поворотной стрелой — на 1,83 м. Навеска с ценами, гарантия 3 года.',
+    lead: 'R10 — самый лёгкий и недорогой экскаватор Rippa на этом сайте. Базовая R10 копает на 1,65 м, версии с поворотной стрелой — на 1,83 м.',
     fits: [
       {
         title: 'Свой участок',
@@ -95,7 +99,7 @@ export const models: Model[] = [
       },
       {
         title: 'Подработка',
-        text: 'R10 S дешевле следующей по цене модели, R15, на 570 000 ₽. С него проще начать, если вы берёте первые заказы.',
+        text: 'R10 дешевле следующей по цене модели, R15, на 610 000 ₽. С него проще начать, если вы берёте первые заказы.',
       },
       {
         title: 'Узкий двор',
@@ -106,7 +110,7 @@ export const models: Model[] = [
       { slug: 'r13', text: 'Проход меньше 90 см? R13 сдвигает гусеницы до 75 см.' },
       { slug: 'r18', text: 'Нужно глубже 1,83 м? R18 достаёт до 2,42 м.' },
     ],
-    stock: 'в Краснодаре, версию уточняйте',
+    stock: 'В наличии',
     options: [
       { name: 'Кабина', price: 95000 },
       { name: 'Ковш 300 мм', price: 23000 },
@@ -120,7 +124,7 @@ export const models: Model[] = [
     name: 'R13',
     fullName: 'Р13 (R13)',
     price: 1299000,
-    photos: { bucket: r13Bucket, auger: r13Auger },
+    photos: { bucket: r13Bucket, auger: r13Auger, cutout: r13Cutout },
     size: { width: 0.75, widthOut: 0.99, depth: 1.85, bucketWidth: 0.4 },
     spec: {
       mass: '1 280 кг',
@@ -172,7 +176,7 @@ export const models: Model[] = [
     name: 'R15',
     fullName: 'Р15 (R15)',
     price: 1239000,
-    photos: { bucket: r15Bucket, auger: r15Auger },
+    photos: { bucket: r15Bucket, auger: r15Auger, cutout: r15Cutout },
     size: { width: 0.99, widthOut: 1.19, depth: 1.82, bucketWidth: 0.4 },
     spec: {
       mass: '1 380 кг',
@@ -223,7 +227,7 @@ export const models: Model[] = [
     name: 'R18',
     fullName: 'Р18 (R18)',
     price: 1809000,
-    photos: { bucket: r18Bucket, auger: r18Auger },
+    photos: { bucket: r18Bucket, auger: r18Auger, cutout: r18Cutout },
     size: { width: 0.989, widthOut: 1.309, depth: 2.42, bucketWidth: 0.4 },
     spec: {
       mass: '1 835 кг',
@@ -275,7 +279,7 @@ export const models: Model[] = [
     name: 'R22',
     fullName: 'Р22 (R22)',
     price: 2379000,
-    photos: { bucket: r22Bucket, auger: r22Auger },
+    photos: { bucket: r22Bucket, auger: r22Auger, cutout: r22Cutout },
     size: { width: 1.3, widthOut: 1.5, depth: 2.29, bucketWidth: 0.45 },
     spec: {
       mass: '2 265 кг',
@@ -328,7 +332,7 @@ export const models: Model[] = [
     name: 'R32',
     fullName: 'Р32 (R32)',
     price: 2889000,
-    photos: { bucket: r32Bucket, auger: r32Auger },
+    photos: { bucket: r32Bucket, auger: r32Auger, cutout: r32Cutout },
     size: { width: 1.55, depth: 2.83, bucketWidth: 0.4 },
     spec: {
       mass: '3 219 кг',
@@ -366,7 +370,7 @@ export const models: Model[] = [
       { slug: 'r18', text: 'Проход около метра? R18 занимает 98,9 см и копает на 2,42 м.' },
     ],
     cab: 'в комплекте',
-    stock: 'на складе в России',
+    stock: 'В наличии',
     options: [
       { name: 'Ковш с зубьями 30 см', price: 36000 },
       { name: 'Сплошной ковш 100 см', price: 51000 },
@@ -384,9 +388,6 @@ export const bySlug = (slug: string) => {
   if (!model) throw new Error(`Unknown model: ${slug}`);
   return model;
 };
-
-/** Name on the home page and in lists of models. */
-export const label = (m: Model) => m.label ?? m.name;
 
 /** Non-breaking spaces, so numbers stay with their units. */
 export const nb = (s: string) => s.replace(/ /g, '\u00a0');
