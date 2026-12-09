@@ -170,20 +170,26 @@ test('the machines are not promised in Sochi, and the phone is the only contact'
   }
 });
 
-test('the favicon is the Rippa mark on opaque white', async () => {
-  for (const [file, size] of [['favicon.png', 512], ['apple-touch-icon.png', 180]]) {
+// Yandex takes only 16, 32 or 120 px icons (or SVG) and may pick any rel="icon" it finds.
+test('the favicon is the Rippa mark on opaque white, in the sizes Yandex accepts', async () => {
+  for (const [file, size] of [['favicon-120.png', 120], ['apple-touch-icon.png', 180]]) {
     const { data, info } = await sharp(join('dist', file)).raw().toBuffer({ resolveWithObject: true });
     assert.deepEqual([info.width, info.height, info.channels], [size, size, 3], `${file}: no alpha`);
     assert.deepEqual([...data.subarray(0, 3)], [255, 255, 255], `${file}: white corner`);
     const dark = Array.from({ length: size * size }, (_, i) => data[i * 3]).filter((r) => r < 80).length;
     assert.ok(dark / (size * size) > 0.2, `${file}: the mark is missing`);
   }
+  const ico = readFileSync('dist/favicon.ico');
+  assert.deepEqual([ico.readUInt16LE(0), ico.readUInt16LE(2)], [0, 1], 'favicon.ico is an ICO');
+  const sizes = Array.from({ length: ico.readUInt16LE(4) }, (_, i) => ico[6 + i * 16] || 256);
+  assert.deepEqual(sizes.sort((a, b) => a - b), [16, 32]);
   for (const page of pages) {
     const html = readFileSync(join('dist', page), 'utf8');
-    assert.match(html, /<link rel="icon" href="[^"]*favicon\.png"/, page);
+    const icons = [...html.matchAll(/<link rel="icon"([^>]*)>/g)].map(([, attrs]) => attrs.match(/href="[^"]*\/([^"/]+)"/)[1]);
+    assert.deepEqual(icons, ['favicon.ico', 'favicon-120.png'], page);
     assert.match(html, /<link rel="apple-touch-icon" href="[^"]*apple-touch-icon\.png"/, page);
   }
-  assert.ok(!existsSync('dist/favicon.svg'));
+  for (const gone of ['favicon.svg', 'favicon.png']) assert.ok(!existsSync(join('dist', gone)), gone);
 });
 
 test('titles and descriptions are unique', () => {
