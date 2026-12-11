@@ -1,0 +1,121 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import map from '../assets/office-map.png';
+import { dealer, delivery, office, officeAddress, officeMap, phone, warehouse } from '../data/terms';
+
+const base = import.meta.env.BASE_URL;
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'LocalBusiness',
+    name: office.name,
+    description: dealer,
+    url: new URL(base, Astro.site),
+    telephone: phone.href.replace('tel:', ''),
+    address: {
+      '@type': 'PostalAddress',
+      addressCountry: 'RU',
+      addressRegion: 'Краснодарский край',
+      addressLocality: office.city,
+      streetAddress: `${office.street}, ${office.place}`,
+    },
+    geo: { '@type': 'GeoCoordinates', latitude: office.geo.lat, longitude: office.geo.lon },
+    openingHoursSpecification: {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
+      opens: office.opens,
+      closes: office.closes,
+    },
+    areaServed: ['Сочи', 'Абхазия'],
+  },
+];
+---
+
+<Base
+  title="Контакты: офис дилера Rippa в Сочи, адрес и телефон"
+  description={`Офис дилера Rippa: ${officeAddress}. ${office.hours}, встречи по договорённости. Телефон ${phone.text}. Доставляем мини-экскаваторы по Большому Сочи и в Абхазию.`}
+  jsonLd={jsonLd}
+>
+  <section class="band tint">
+    <div class="wrap contact-grid">
+      <div class="stack">
+        <h1>Контакты</h1>
+        <p class="dealer">{dealer}</p>
+        <dl class="contact">
+          <div>
+            <dt>Адрес офиса</dt>
+            <dd>г. {office.city}, {office.street}<br />{office.place}</dd>
+          </div>
+          <div>
+            <dt>Часы работы</dt>
+            <dd>{office.hours}<br />Встречи по договорённости</dd>
+          </div>
+          <div>
+            <dt>Телефон</dt>
+            <dd><a href={phone.href}>{phone.text}</a></dd>
+          </div>
+        </dl>
+        <p>Позвоните до приезда — назначим время и встретим вас в офисе. Машин в офисе нет: здесь мы подбираем модель и оформляем договор.</p>
+        <p><a class="btn" href={phone.href}>Позвонить {phone.text}</a></p>
+      </div>
+      <figure class="map">
+        <a href={officeMap} target="_blank" rel="noopener">
+          <Image src={map} alt="Карта центра Сочи: ТЦ «Атриум» на улице Навагинской, 9Д" widths={[640, 960, 1280]} sizes="(min-width: 900px) 38rem, 100vw" loading="eager" />
+        </a>
+        <figcaption>
+          <a href={officeMap} target="_blank" rel="noopener">Открыть в Яндекс Картах</a>
+          <span>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">участники OpenStreetMap</a></span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>Где мы работаем</h2>
+      <div class="cols">
+        <div>
+          <h3>Офис в Сочи</h3>
+          <p>ТЦ «Атриум» стоит на пешеходной Навагинской в центре города. Поднимитесь на 3-й этаж, офис 314.</p>
+        </div>
+        <div>
+          <h3>Склад {warehouse.in}</h3>
+          <p>Машины стоят на складе. Привозим на ваш участок, цену и срок считаем для каждого адреса. Забрать машину самому можно бесплатно.</p>
+        </div>
+        <div>
+          <h3>Гарантийный сервис</h3>
+          <p>Ремонтирует сервисный центр представителя Rippa в России или его региональные партнёры. Запчасти лежат на складе в России.</p>
+        </div>
+        <div>
+          <h3>Завод в Китае</h3>
+          <p>Rippa собирает машины в Цзинине, провинция Шаньдун. <a href={`${base}#tur`}>Посмотрите виртуальный тур по заводу</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band dark">
+    <div class="wrap">
+      <h2>Куда доставляем</h2>
+      <dl class="terms">
+        {delivery.map(({ area, places }) => <div><dt>{area}</dt><dd>{places}</dd></div>)}
+        <div><dt>Абхазия</dt><dd>Цену, доставку, оплату, гарантию и документы для Абхазии согласуем по телефону.</dd></div>
+      </dl>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact-grid { display: grid; gap: 2rem 3rem; align-items: start; }
+  @media (min-width: 900px) { .contact-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 38rem); } }
+  h1 { font-size: clamp(2.5rem, 5.6vw, 4rem); }
+  .contact { display: grid; gap: 1rem; padding-top: 1.25rem; border-top: 2px solid var(--blue); }
+  .contact dt { color: var(--ink-2); font-size: 0.9375rem; }
+  .contact dd { font-size: 1.1875rem; font-weight: 600; }
+  .contact a { color: inherit; white-space: nowrap; }
+  .map img { width: 100%; }
+  .map figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.25rem 1rem; margin-top: 0.5rem; }
+  .map figcaption span { font-size: 0.875rem; color: var(--ink-2); }
+  .map figcaption span a { color: inherit; }
+</style>

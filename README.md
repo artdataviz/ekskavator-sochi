@@ -7,11 +7,16 @@ npm install
 npm run dev      # http://localhost:4321
 npm run build    # type check, then build to dist/
 npm test         # check dist/: pages, titles, local links
+npm run parts    # refresh spare part prices from rippa.group
 ```
 
 Every push builds and tests the site. A push to `main` also deploys it (`.github/workflows/deploy.yml`).
 
-Prices, specs and texts live in `src/data/models.ts`; terms, the warehouse city and the FAQ in `src/data/terms.ts`. R10 is sold in four versions: the home page shows the base R10, the model page all of them (`versions`). The home page uses the maker's transparent renders from rippa.com (`src/assets/cutouts`). Machine prices are the recommended retail prices for Sochi from the dealer price list (never commit its other columns); update `pricesAsOf` with them. rippa.group is the source for specs and attachments, except R32: its specs follow the R32-4 PRO brochure, its attachments the price list. The tests hold the prices too.
+Specs and texts live in `src/data/models.ts`; terms, the warehouse city and the FAQ in `src/data/terms.ts`. R10 is sold in four versions: the home page shows the base R10, the model page all of them (`versions`). The home page uses the maker's transparent renders from rippa.com (`src/assets/cutouts`). Machine prices are the recommended retail prices for Sochi from the dealer price list (never commit its other columns); update `pricesAsOf` with them. rippa.group is the source for specs and attachments, except R32: its specs follow the R32-4 PRO brochure, its attachments the price list.
+
+Every price is typed once. Machine and attachment prices live in `src/data/prices.ts`; texts take them through `rub()` and `gap()`, and the tests read the same file. To change a price, edit that file and `pricesAsOf`. The build stops when a new price makes a text false, e.g. "R22 is the cheapest model with a cab": rewrite the text it names. Spare parts live in `src/data/parts.json`, written by `npm run parts` from rippa.group/zapchasti/ (name, SKU, category, price, stock, models it fits; no images). Read them through `src/data/parts.ts`; never edit the JSON by hand.
+
+The office address, hours and delivery towns live in `src/data/terms.ts` (`office`, `delivery`) and show on `/kontakty/` and in the footer. The map there is a static OpenStreetMap image (`src/assets/office-map.png`), so keep its credit line.
 
 The factory tour (`src/components/FactoryTour.astro`) is an iframe of https://tour.ekskavator-sochi.ru/, repo `artdataviz/ekskavator-sochi-tour`. It loads on click; three buttons open its sections by scene name (`startscene`).
 
