@@ -244,3 +244,23 @@ test('every page names the office address in the footer and links to the contact
     assert.match(html.match(/<header[\s\S]*<\/header>/)[0], /kontakty\/"[^>]*>Контакты</, page);
   }
 });
+
+// The privacy page promises no counters and no cookies. Rewrite it in the same change that adds one.
+test('the privacy page changes together with the first analytics counter', () => {
+  const counter = /mc\.yandex\.(?:ru|com)|metrika|googletagmanager|google-analytics|gtag\(/i;
+  const withCounter = pages.filter((page) => counter.test(readFileSync(join('dist', page), 'utf8')));
+  const privacy = readFileSync('dist/privacy/index.html', 'utf8');
+  if (withCounter.length === 0) return assert.match(privacy, /нет форм, счётчиков аналитики/);
+  assert.doesNotMatch(privacy, /нет[^.]*(?:счётчиков аналитики|cookie)/, `${withCounter[0]} loads a counter: name it and its cookies on the privacy page`);
+  assert.match(privacy, /Метрик|Google Analytics/, 'the privacy page names the counter');
+});
+
+test('the sheets-mcp policy is for Google only: noindex and out of the sitemap', () => {
+  const html = readFileSync('dist/privacy/sheets-mcp/index.html', 'utf8');
+  assert.match(html, /<meta name="robots" content="noindex"/);
+  assert.match(html, /Google Таблицы и только те файлы Google Диска/);
+  assert.doesNotMatch(readFileSync('dist/sitemap-0.xml', 'utf8'), /sheets-mcp/);
+  for (const page of pages.filter((p) => !p.includes('sheets-mcp'))) {
+    assert.doesNotMatch(readFileSync(join('dist', page), 'utf8'), /sheets-mcp/, page);
+  }
+});
