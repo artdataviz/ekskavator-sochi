@@ -8,5 +8,6 @@ export default defineConfig({
   site: process.env.SITE || 'https://ekskavator-sochi.ru',
   base: `${(process.env.BASE_PATH || '').replace(/\/$/, '')}/`,
   trailingSlash: 'always',
-  integrations: [sitemap()],
+  // The sheets-mcp policy is for Google's sign-in review only.
+  integrations: [sitemap({ filter: (page) => !page.includes('/privacy/sheets-mcp/') })],
 });

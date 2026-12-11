@@ -15,6 +15,8 @@ Prices, specs and texts live in `src/data/models.ts`; terms, the warehouse city 
 
 The office address, hours and delivery towns live in `src/data/terms.ts` (`office`, `delivery`) and show on `/kontakty/` and in the footer. The map there is a static OpenStreetMap image (`src/assets/office-map.png`), so keep its credit line.
 
+`/privacy/sheets-mcp/` is the privacy policy of our internal Google Sheets tool, shown on its Google sign-in screen. Nothing links to it; it is noindex and out of the sitemap. `/privacy/` says the site has no counters or cookies: a test fails when a counter appears and that sentence is still there.
+
 The factory tour (`src/components/FactoryTour.astro`) is an iframe of https://tour.ekskavator-sochi.ru/, repo `artdataviz/ekskavator-sochi-tour`. It loads on click; three buttons open its sections by scene name (`startscene`).
 
 Link to local pages and files through `import.meta.env.BASE_URL`, so they work on both the github.io address and the domain. This repo is public: keep lead data and internal prices out of it.
