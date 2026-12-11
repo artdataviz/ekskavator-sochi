@@ -3,6 +3,29 @@ export const dealer = 'Официальный дилер Rippa в Большом
 /** The only contact on the site. */
 export const phone = { href: 'tel:+79180028650', text: '+7\u00a0918\u00a0002-86-50' };
 
+/** The office is a room in a business centre: no machines there, visits by appointment. */
+export const office = {
+  name: 'Rippa в Сочи и Абхазии',
+  city: 'Сочи',
+  street: 'ул. Навагинская, 9Д',
+  place: 'ТЦ «Атриум», 3-й этаж, офис 314',
+  hours: 'Пн–пт, 10:00–20:00',
+  opens: '10:00',
+  closes: '20:00',
+  geo: { lat: 43.588103, lon: 39.723864 },
+};
+export const officeAddress = `г. ${office.city}, ${office.street}, ${office.place}`;
+export const officeMap = `https://yandex.ru/maps/?pt=${office.geo.lon},${office.geo.lat}&z=17&l=map`;
+
+/** Greater Sochi by district, north to south. Abkhazia is agreed by phone. */
+export const delivery = [
+  { area: 'Лазаревский район', places: 'Лазаревское, Головинка, Вардане, Лоо, Дагомыс' },
+  { area: 'Центральный район', places: 'Сочи, Мамайка, Новый Сочи' },
+  { area: 'Хостинский район', places: 'Мацеста, Хоста, Кудепста' },
+  { area: 'Адлерский район', places: 'Адлер, Красная Поляна, Эсто-Садок' },
+  { area: 'Сириус', places: 'Имеретинская низменность' },
+];
+
 /** Where the machines stand. Change it here when the warehouse moves. */
 export const warehouse = { in: 'в Краснодаре' };
 

@@ -220,3 +220,27 @@ test('the factory tour stands right before the questions and loads only on click
     ['Модели', 'r10'], ['Выставочный зал', 'showroom3'], ['Производство', 'history'],
   ]);
 });
+
+// Yandex Webmaster takes the region from a page with the address.
+test('the contacts page gives the office address, hours and a map link', () => {
+  const html = readFileSync('dist/kontakty/index.html', 'utf8').replace(/&nbsp;|\s/g, ' ');
+  const main = html.match(/<main[\s\S]*<\/main>/)[0];
+  assert.match(main, /г\. Сочи, ул\. Навагинская, 9Д/);
+  assert.match(main, /ТЦ «Атриум», 3-й этаж, офис 314/);
+  assert.match(main, /Пн–пт, 10:00–20:00/);
+  assert.match(main, /по договорённости/);
+  assert.match(main, /href="https:\/\/yandex\.ru\/maps\/\?pt=39\.723864,43\.588103[^"]*"[^>]*>Открыть в Яндекс Картах/);
+  assert.match(main, /openstreetmap\.org\/copyright/);
+  assert.doesNotMatch(html, /коворкинг/i);
+  const [org] = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+  assert.deepEqual([org['@type'], org.telephone, org.address.addressLocality], ['LocalBusiness', '+79180028650', 'Сочи']);
+  assert.match(org.address.streetAddress, /Навагинская, 9Д.*офис 314/);
+});
+
+test('every page names the office address in the footer and links to the contacts', () => {
+  for (const page of pages) {
+    const html = readFileSync(join('dist', page), 'utf8');
+    assert.match(html.match(/<footer[\s\S]*<\/footer>/)[0], /г\. Сочи, ул\. Навагинская, 9Д, ТЦ «Атриум», 3-й этаж, офис 314[\s\S]*kontakty\//, page);
+    assert.match(html.match(/<header[\s\S]*<\/header>/)[0], /kontakty\/"[^>]*>Контакты</, page);
+  }
+});

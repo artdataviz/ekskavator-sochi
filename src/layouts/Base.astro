@@ -5,7 +5,7 @@ import '@fontsource-variable/golos-text';
 import '@fontsource-variable/sofia-sans-extra-condensed';
 import '../styles/global.css';
 import { pricesAsOf } from '../data/models';
-import { dealer, phone } from '../data/terms';
+import { dealer, officeAddress, phone } from '../data/terms';
 
 interface Props {
   title: string;
@@ -20,10 +20,11 @@ const base = import.meta.env.BASE_URL;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = image && (await getImage({ src: image, width: 1000, format: 'jpg' }));
 const nav = [
-  ['modeli', 'Модели'],
-  ['razmery', 'Размеры'],
-  ['usloviya', 'Условия'],
-  ['voprosy', 'Вопросы'],
+  ['#modeli', 'Модели'],
+  ['#razmery', 'Размеры'],
+  ['#usloviya', 'Условия'],
+  ['#voprosy', 'Вопросы'],
+  ['kontakty/', 'Контакты'],
 ];
 ---
 
@@ -58,7 +59,7 @@ const nav = [
       <div class="wrap top-row">
         <a class="brand" href={base}>Rippa <span>в Сочи и Абхазии</span></a>
         <nav aria-label="Разделы">
-          {nav.map(([id, label]) => <a href={`${base}#${id}`}>{label}</a>)}
+          {nav.map(([to, label]) => <a href={`${base}${to}`}>{label}</a>)}
         </nav>
         <a class="tel" href={phone.href}>{phone.text}</a>
       </div>
@@ -67,6 +68,7 @@ const nav = [
     <footer class="foot">
       <div class="wrap">
         <p>{dealer}. Продаём мини-экскаваторы в Адлере, Хосте, Центральном районе, Лазаревском и Красной Поляне. Продаём и в Абхазию: цену и условия согласуем по телефону.</p>
+        <p>Офис: {officeAddress}. Встречи по договорённости. <a href={`${base}kontakty/`}>Контакты</a></p>
         <p>Телефон: <a href={phone.href}>{phone.text}</a></p>
         <p>Цены с НДС на {pricesAsOf}. Сайт не является публичной офертой. <a href={`${base}privacy/`}>Политика конфиденциальности</a></p>
       </div>
