@@ -19,4 +19,10 @@ The office address, hours and delivery towns live in `src/data/terms.ts` (`offic
 
 The factory tour (`src/components/FactoryTour.astro`) is an iframe of https://tour.ekskavator-sochi.ru/, repo `artdataviz/ekskavator-sochi-tour`. It loads on click; three buttons open its sections by scene name (`startscene`).
 
+Articles and attachment pages are Markdown files in `src/content/pages`; the path is the address (`stati/gusenitsy.md` is `/stati/gusenitsy/`, `navesnoe.md` is the hub `/navesnoe/`). `src/pages/[...page].astro` renders them, `/stati/` lists the articles. The frontmatter is described in `src/content.config.ts`: `link` is the text other pages use for a link here, `related` entries without an anchor show under the text. A body links from the site root (`/r13/`); the route adds the base path. `::image 2::` and `::tour::` on a line of their own place a picture or the factory tour; without them the first picture stands by the heading and the rest go between the sections.
+
+These texts type their sums. A test ties each sum from 10 000 ₽ to `models.ts`; sums from elsewhere (spare parts, rent, listings) stand in `quoted` in `test/dist.test.mjs`, so check that list when prices change. Model pages link the attachment pages their `options` name (`src/data/attachments.ts`). The tests also hold the link rules: three inbound links per page, no «подробнее» anchors.
+
+The frames on `/zavod-rippa/` come from the tour's panoramas: `node scripts/render-frames.mjs <tour folder>`. `src/data/tour.ts` lists the scene names of the live tour; a test checks every tour link against it.
+
 Link to local pages and files through `import.meta.env.BASE_URL`, so they work on both the github.io address and the domain. This repo is public: keep lead data and internal prices out of it.

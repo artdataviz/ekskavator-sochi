@@ -1,36 +1,56 @@
 ---
 import { Image } from 'astro:assets';
 import poster from '../assets/tour-poster.jpg';
+import { tourUrl as url, type Scene } from '../data/tour';
 
-// The tour lives in its own repo: artdataviz/ekskavator-sochi-tour.
-const url = (scene: string) => `https://tour.ekskavator-sochi.ru/?lang=ru&startscene=${scene}`;
+interface Props {
+  /** Inside an article: the tour and its buttons only, without the section, its id and heading. */
+  embed?: boolean;
+}
+
+const { embed = false } = Astro.props;
 // Each section opens on its first scene, as named in the tour's tour.xml.
-const sections = [
+const sections: [string, Scene][] = [
   ['Модели', 'r10'],
   ['Выставочный зал', 'showroom3'],
   ['Производство', 'history'],
 ];
 ---
 
-<section id="tur" class="band tint">
-  <div class="wrap">
-    <h2>Загляните на завод Rippa</h2>
-    <p class="sub">Виртуальный тур по заводу Rippa в Китае: город Цзинин, провинция Шаньдун. Выберите раздел.</p>
-    <div class="tour-tabs">
-      {sections.map(([text, scene]) => <a class="btn" data-scene href={url(scene)} target="_blank" rel="noopener">{text}</a>)}
+{
+  embed ? (
+    <div class="tour-embed">
+      <div class="tour-tabs">
+        {sections.map(([text, scene]) => <a class="btn" data-scene href={url(scene)} target="_blank" rel="noopener">{text}</a>)}
+      </div>
+      <div class="tour" data-tour>
+        <a href={url('showroom3')} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+          <Image src={poster} alt="" widths={[480, 800, 1200, 1600]} sizes="(min-width: 900px) 800px, (min-width: 700px) 95vw, 215vw" />
+        </a>
+      </div>
     </div>
-    <div class="tour" data-tour>
-      <a href={url('showroom3')} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-        <Image
-          src={poster}
-          alt=""
-          widths={[480, 800, 1200, 1600]}
-          sizes="(min-width: 1150px) 1116px, (min-width: 700px) 95vw, 215vw"
-        />
-      </a>
-    </div>
-  </div>
-</section>
+  ) : (
+    <section id="tur" class="band tint">
+      <div class="wrap">
+        <h2>Загляните на завод Rippa</h2>
+        <p class="sub">Виртуальный тур по заводу Rippa в Китае: город Цзинин, провинция Шаньдун. Выберите раздел.</p>
+        <div class="tour-tabs">
+          {sections.map(([text, scene]) => <a class="btn" data-scene href={url(scene)} target="_blank" rel="noopener">{text}</a>)}
+        </div>
+        <div class="tour" data-tour>
+          <a href={url('showroom3')} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+            <Image
+              src={poster}
+              alt=""
+              widths={[480, 800, 1200, 1600]}
+              sizes="(min-width: 1150px) 1116px, (min-width: 700px) 95vw, 215vw"
+            />
+          </a>
+        </div>
+      </div>
+    </section>
+  )
+}
 
 <script>
   // The tour starts on click, so the page stays light. Without JS the links open it in a new tab.
@@ -59,6 +79,7 @@ const sections = [
   .tour > a > * { grid-area: 1 / 1; }
   .tour img { width: 100%; height: 100%; min-height: 0; object-fit: cover; }
   .tour :global(iframe) { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .tour-embed { margin-block: 1.75rem; }
   .tour-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; margin-bottom: 1rem; }
   .tour-tabs .btn { text-align: center; }
   .tour-tabs [aria-current='true'] { background: var(--graphite); }

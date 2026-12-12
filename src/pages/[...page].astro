@@ -1,0 +1,181 @@
+---
+import type { ImageMetadata } from 'astro';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { getImage, Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import FactoryTour from '../components/FactoryTour.astro';
+import { offersOf } from '../data/attachments';
+import { dealer, phone } from '../data/terms';
+
+type Page = CollectionEntry<'pages'>;
+
+export async function getStaticPaths() {
+  const pages = await getCollection('pages');
+  return pages.map((entry) => ({ params: { page: entry.id }, props: { entry, pages } }));
+}
+
+const { entry, pages } = Astro.props as { entry: Page; pages: Page[] };
+const { data } = entry;
+const base = import.meta.env.BASE_URL;
+const site = (path: string) => new URL(`${base}${path}`, Astro.site);
+const url = site(`${entry.id}/`);
+const hub = pages.find((p) => p.data.kind === 'hub')!;
+
+const crumbs = [
+  { name: 'Мини-экскаваторы', path: '' },
+  ...(data.kind === 'product' ? [{ name: 'Навесное оборудование', path: `${hub.id}/` }] : []),
+  ...(data.kind === 'article' ? [{ name: 'Статьи', path: 'stati/' }] : []),
+  { name: data.kind === 'hub' ? 'Навесное оборудование' : data.link, path: `${entry.id}/` },
+];
+
+// The texts link from the site root; the site also builds under a base path.
+let html = (entry.rendered?.html ?? '')
+  .replace(/href="\/(?!\/)/g, `href="${base}`)
+  .replace(/<a href="https:/g, '<a target="_blank" rel="noopener" href="https:')
+  .replace(/<table>/g, '<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица"><table>')
+  .replace(/<\/table>/g, '</table></div>');
+
+// The first paragraph answers the query: it stands under the heading.
+const first = html.match(/^\s*<p>([\s\S]*?)<\/p>/);
+const lead = first?.[1];
+if (first) html = html.slice(first[0].length);
+
+// A text places its pictures and the tour with `::image 3::` and `::tour::`.
+// Without them the first picture stands by the heading and the rest go between the sections.
+type Part = { html: string } | { image: { src: ImageMetadata; alt: string } } | { tour: true };
+const placed = /::image \d+::/.test(html);
+const hero = placed ? undefined : data.images[0];
+let parts: Part[];
+if (placed || html.includes('::tour::')) {
+  parts = html.split(/<p>::(image \d+|tour)::<\/p>/).map((chunk, i) => {
+    if (i % 2 === 0) return { html: chunk };
+    return chunk === 'tour' ? { tour: true as const } : { image: data.images[Number(chunk.slice(6))] };
+  });
+} else {
+  const sections = html.split(/(?=<h2)/);
+  const rest = data.images.slice(1);
+  parts = sections.map((chunk) => ({ html: chunk }) as Part);
+  rest.forEach((image, i) => {
+    const after = Math.max(1, Math.round(((i + 1) * sections.length) / (rest.length + 1)));
+    parts.splice(after + i, 0, { image });
+  });
+}
+
+// Related pages the text does not link itself.
+const more = data.related
+  .filter((r) => !r.anchor)
+  .map((r) => {
+    const target = pages.find((p) => `/${p.id}/` === r.url);
+    if (!target) throw new Error(`${entry.id}: no page ${r.url}`);
+    return { href: `${base}${target.id}/`, text: target.data.link, about: target.data.description };
+  });
+
+const og = await getImage({ src: data.images[0].src, width: 1000, format: 'jpg', background: '#e9eff5' });
+const org = { '@type': 'Organization', name: dealer, url: site('') };
+const offers = data.kind === 'product' ? offersOf(entry.id.split('/')[1]) : [];
+const jsonLd = [
+  offers.length
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: data.h1,
+        description: data.description,
+        image: new URL(og.src, Astro.site),
+        brand: { '@type': 'Brand', name: 'Rippa' },
+        offers: {
+          '@type': 'AggregateOffer',
+          lowPrice: Math.min(...offers.map((o) => o.price)),
+          highPrice: Math.max(...offers.map((o) => o.price)),
+          priceCurrency: 'RUB',
+          offerCount: offers.length,
+          offers: offers.map(({ name, price }) => ({ '@type': 'Offer', name, price, priceCurrency: 'RUB', itemCondition: 'https://schema.org/NewCondition', url })),
+        },
+      }
+    : {
+        '@context': 'https://schema.org',
+        '@type': 'Article',
+        headline: data.h1,
+        description: data.description,
+        image: new URL(og.src, Astro.site),
+        datePublished: data.published.toISOString().slice(0, 10),
+        inLanguage: 'ru',
+        mainEntityOfPage: url,
+        author: org,
+        publisher: org,
+      },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: crumbs.map(({ name, path }, i) => ({ '@type': 'ListItem', position: i + 1, name, item: site(path) })),
+  },
+];
+const wide = (image: ImageMetadata) => image.width / image.height > 1.4;
+---
+
+<Base title={data.title} description={data.description} image={data.images[0].src} jsonLd={jsonLd}>
+  <article>
+    <section class="page-head">
+      <div class:list={['wrap', hero ? 'page-head-grid' : 'narrow']}>
+        <div class="page-head-text">
+          <nav class="crumbs" aria-label="Навигация">
+            {
+              crumbs.map(({ name, path }, i) =>
+                i < crumbs.length - 1 ? (
+                  <>
+                    <a href={`${base}${path}`}>{name}</a> <span aria-hidden="true">/</span>{' '}
+                  </>
+                ) : (
+                  <span aria-current="page">{name}</span>
+                ),
+              )
+            }
+          </nav>
+          <h1>{data.h1}</h1>
+          {lead && <p class="lead" set:html={lead} />}
+        </div>
+        {
+          hero && (
+            <Image src={hero.src} alt={hero.alt} widths={[400, 640, 1000]} sizes="(min-width: 900px) 420px, 100vw" loading="eager" fetchpriority="high" />
+          )
+        }
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="wrap narrow prose">
+        {
+          parts.map((part) =>
+            'html' in part ? (
+              <Fragment set:html={part.html} />
+            ) : 'tour' in part ? (
+              <FactoryTour embed />
+            ) : (
+              <figure class={wide(part.image.src) ? undefined : 'upright'}>
+                <Image
+                  src={part.image.src}
+                  alt={part.image.alt}
+                  widths={wide(part.image.src) ? [480, 800, 1200, 1600] : [360, 600, 960]}
+                  sizes={wide(part.image.src) ? '(min-width: 900px) 800px, 100vw' : '(min-width: 600px) 480px, 100vw'}
+                />
+              </figure>
+            ),
+          )
+        }
+        <p><a class="btn" href={phone.href}>Позвонить {phone.text}</a></p>
+      </div>
+    </section>
+
+    {
+      more.length > 0 && (
+        <section class="band tint">
+          <div class="wrap narrow">
+            <h2>Страницы по теме</h2>
+            <ul class="more">
+              {more.map(({ href, text, about }) => <li><a href={href}>{text}</a><span>{about}</span></li>)}
+            </ul>
+          </div>
+        </section>
+      )
+    }
+  </article>
+</Base>
