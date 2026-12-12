@@ -1,6 +1,8 @@
 ---
 import { getImage, Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
+import { attachmentPages } from '../data/attachments';
 import { bySlug, models, rub, type Model } from '../data/models';
 import { phone, terms, warehouse } from '../data/terms';
 
@@ -34,6 +36,20 @@ const extra: [string, string][] = [
   ['Подъём', 'до 30 %'],
   ...(brochure.fuel ? ([['Расход топлива', brochure.fuel]] as [string, string][]) : []),
 ];
+
+// Links follow the data: the attachment pages this model has options for, the choice guide,
+// and two upkeep articles, first those that name the model in their `related` list.
+const pages = await getCollection('pages');
+const page = (id: string) => pages.find((p) => p.id === id)!;
+const attachments = attachmentPages(model).map(({ page, label }) => ({ href: `${base}navesnoe/${page}/`, label }));
+const upkeep = pages
+  .filter((p) => p.data.topic === 'care')
+  .sort((a, b) => Number(names(b)) - Number(names(a)) || a.id.localeCompare(b.id))
+  .slice(0, 2);
+function names(p: (typeof pages)[number]) {
+  return p.data.related.some((r) => r.url === `/${model.slug}/`);
+}
+const reading = [page('kakoy-mini-ekskavator-vybrat'), ...upkeep].map((p) => ({ href: `${base}${p.id}/`, label: p.data.link }));
 
 const minPrice = Math.min(...(model.versions ?? [model]).map((v) => v.price));
 const offer = { priceCurrency: 'RUB', availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', areaServed: 'Сочи', url };
@@ -193,6 +209,24 @@ const jsonLd = [
         <dl class="terms">
           {terms.map(({ title, text }) => <div><dt>{title}</dt><dd>{text}</dd></div>)}
         </dl>
+      </div>
+    </section>
+
+    <section class="band tint">
+      <div class="wrap cols">
+        <div>
+          <h2>Навесное для {model.name}</h2>
+          <ul class="others">
+            {attachments.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+            <li><a href={`${base}navesnoe/`}>Вся навеска и цены по моделям</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Выбор и уход</h2>
+          <ul class="others">
+            {reading.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
+          </ul>
+        </div>
       </div>
     </section>
 

@@ -34,6 +34,33 @@ for (const page of pages) {
   });
 }
 
+// Articles and attachment pages: one Markdown file each, the path is the address.
+const articles = readdirSync('src/content/pages', { recursive: true })
+  .filter((f) => f.endsWith('.md'))
+  .map((f) => {
+    const text = readFileSync(join('src/content/pages', f), 'utf8');
+    const field = (name) => JSON.parse(text.match(new RegExp(`^${name}: (".*")$`, 'm'))[1]);
+    return { id: f.replace(/\.md$/, ''), title: field('title'), description: field('description'), h1: field('h1'), kind: text.match(/^kind: (\w+)$/m)[1] };
+  });
+const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/&nbsp;|\s+/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').trim();
+const jsonLd = (html) => [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((m) => JSON.parse(m[1]));
+
+// Sums an article quotes that `models.ts` does not hold. Check them when the prices change.
+const quoted = {
+  // Listing prices of the R319: the representative's blog of 05.11.2026 and Drom on 11.12.2026.
+  'rippa-r319': [585000, 849000, 830000],
+  // A machine with its cab: R10, R15, R18; R18 with a cab against R22.
+  'navesnoe/kabina': [629000 + 95000, 1239000 + 105000, 1809000 + 145000, 2379000 - (1809000 + 145000)],
+  // A shift with an operator in four price lists of 11.12.2026, and 80 hours of rent.
+  'arenda-ili-pokupka': [11200, 17100, 160000],
+  // A fine under article 19.22 of the КоАП.
+  'prava-na-mini-ekskavator': [10000],
+  // Spare parts: the representative's catalogue, rippa.group/zapchasti, on 11.12.2026.
+  'navesnoe/kovshi': [10100, 10800, 14500, 19300],
+  'stati/gusenitsy': [14100, 29100, 17100, 14900, 12900, 19900, 12400, 15200, 18800],
+  'stati/zapchasti-rippa': [14100, 29100, 24400],
+};
+
 // R10 stands on the site as the base version; its page lists the others.
 const versions = { 'R10': 629000, 'R10 S': 669000, 'R10 ST': 729000, 'R10 KBT ST': 934000 };
 const prices = { r10: 629000, r13: 1299000, r15: 1239000, r18: 1809000, r22: 2379000, r32: 2889000 };
@@ -57,7 +84,22 @@ test('every large sum on the site is a current price or the gap between two', ()
     const html = readFileSync(join('dist', page), 'utf8').replace(/&nbsp;|\s/g, ' ');
     for (const [, sum] of html.matchAll(/(\d[\d ]*\d) ₽/g)) {
       const n = Number(sum.replace(/ /g, ''));
-      if (n > 500000) assert.ok(known.has(n), `${page}: ${sum} ₽`);
+      if (n > 500000) assert.ok(known.has(n) || quoted[page.replace(/\/?index\.html$/, '')]?.includes(n), `${page}: ${sum} ₽`);
+    }
+  }
+});
+
+// The texts in src/content/pages type their sums. This test ties them to `models.ts`:
+// a sum from 10 000 ₽ is a price there, the gap between two machines, or stands in `quoted`.
+test('every sum in an article is a price from models.ts or a quoted one', () => {
+  const all = [...Object.values(prices), ...Object.values(versions)];
+  const known = new Set([...readFileSync('src/data/models.ts', 'utf8').matchAll(/price: (\d+)/g)].map((m) => Number(m[1])));
+  for (const a of all) for (const b of all) known.add(Math.abs(a - b));
+  for (const { id } of articles) {
+    const main = readFileSync(join('dist', id, 'index.html'), 'utf8').replace(/&nbsp;|\s/g, ' ').match(/<main[\s\S]*<\/main>/)[0];
+    for (const [, sum] of main.matchAll(/(\d[\d ]*\d) ₽/g)) {
+      const n = Number(sum.replace(/ /g, ''));
+      if (n >= 10000) assert.ok(known.has(n) || quoted[id]?.includes(n), `/${id}/: ${sum} ₽`);
     }
   }
 });
@@ -135,7 +177,7 @@ test('Abkhazia is named, and its terms are left to a call', () => {
 
 test('no text still counts five models', () => {
   for (const page of pages) {
-    assert.doesNotMatch(readFileSync(join('dist', page), 'utf8'), /(?<!остальные )пят[ьи]\s+(?:мини|модел)|из пяти|все пять|остальные четыре/i, page);
+    assert.doesNotMatch(readFileSync(join('dist', page), 'utf8'), /(?<!остальные )пят[ьи]\s+(?:мини|модел)|из пяти|все пять|остальные четыре(?! с навесом)/i, page);
   }
 });
 
@@ -211,7 +253,7 @@ test('the scale drawing is as deep as the deepest model', () => {
 test('the factory tour stands right before the questions and loads only on click', () => {
   const html = readFileSync('dist/index.html', 'utf8');
   const ids = [...html.matchAll(/<section[^>]* id="([\w-]+)"/g)].map((m) => m[1]);
-  assert.deepEqual(ids, ['modeli', 'razmery', 'usloviya', 'tur', 'voprosy']);
+  assert.deepEqual(ids, ['modeli', 'razmery', 'usloviya', 'tur', 'voprosy', 'stati']);
   assert.doesNotMatch(html, /<iframe/);
   const tour = html.match(/id="tur"[\s\S]*?<\/section>/)[0];
   assert.match(tour, /Виртуальный тур/);
@@ -263,4 +305,115 @@ test('the sheets-mcp policy is for Google only: noindex and out of the sitemap',
   for (const page of pages.filter((p) => !p.includes('sheets-mcp'))) {
     assert.doesNotMatch(readFileSync(join('dist', page), 'utf8'), /sheets-mcp/, page);
   }
+});
+
+for (const { id, title, description, h1, kind } of articles) {
+  test(`/${id}/ carries its heading, title, description and structured data`, () => {
+    const html = readFileSync(join('dist', id, 'index.html'), 'utf8');
+    assert.equal(plain(html.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1]), h1);
+    assert.equal(plain(html.match(/<title>(.*?)<\/title>/)[1]), title);
+    assert.equal(plain(html.match(/<meta name="description" content="(.*?)"/)[1]), description);
+    assert.ok(title.length <= 65, `title: ${title.length}`);
+    assert.ok(description.length <= 160, `description: ${description.length}`);
+    const data = jsonLd(html);
+    const crumbs = data.find((d) => d['@type'] === 'BreadcrumbList').itemListElement;
+    assert.equal(crumbs.length, kind === 'hub' ? 2 : 3);
+    assert.match(crumbs.at(-1).item, new RegExp(`/${id}/$`));
+    if (kind === 'product') {
+      const { offers } = data.find((d) => d['@type'] === 'Product');
+      const shown = html.replace(/&nbsp;|\s/g, ' ');
+      for (const { price } of offers.offers) assert.ok(shown.includes(`${new Intl.NumberFormat('ru-RU').format(price).replace(/\s/g, ' ')} ₽`), `${price} is not in the text`);
+      assert.deepEqual([offers.lowPrice, offers.highPrice, offers.offerCount], [Math.min(...offers.offers.map((o) => o.price)), Math.max(...offers.offers.map((o) => o.price)), offers.offers.length]);
+    } else {
+      const article = data.find((d) => d['@type'] === 'Article');
+      assert.deepEqual([article.headline, article.publisher.name], [h1, 'Официальный дилер Rippa в Большом Сочи и Абхазии']);
+      assert.match(article.datePublished, /^\d{4}-\d{2}-\d{2}$/);
+    }
+    assert.ok(!data.some((d) => d['@type'] === 'FAQPage'), 'questions stay visible text');
+    const og = html.match(/<meta property="og:image" content="https?:\/\/[^/]+([^"]+)"/)[1];
+    assert.ok(existsSync(join('dist', og.slice(base.length))), og);
+    assert.match(html, /<main[\s\S]*class="btn"[^>]*href="tel:|<main[\s\S]*href="tel:[^>]*class="btn"/);
+  });
+}
+
+test('the notes of the drafts stay out of the site', () => {
+  for (const page of pages) {
+    assert.doesNotMatch(readFileSync(join('dist', page), 'utf8'), /Fill in|Sources|per_month|status: draft|::image|::tour|<!--/, page);
+  }
+});
+
+test('the attachment hub stands at /navesnoe/ and the article index lists every article', () => {
+  assert.equal(articles.filter((a) => a.kind === 'hub').map((a) => a.id).join(), 'navesnoe');
+  const index = readFileSync('dist/stati/index.html', 'utf8');
+  for (const { id, kind } of articles) if (kind !== 'product') assert.ok(index.includes(`href="${base}${id}/"`), `/stati/ does not link /${id}/`);
+  const hub = readFileSync('dist/navesnoe/index.html', 'utf8');
+  for (const { id, kind } of articles) if (kind === 'product') assert.ok(hub.includes(`href="${base}${id}/"`), `/navesnoe/ does not link /${id}/`);
+});
+
+test('the home page links the hubs and every page at the site root, as text', () => {
+  const block = readFileSync('dist/index.html', 'utf8').match(/id="stati"[\s\S]*?<\/section>/)[0];
+  for (const { id } of articles.filter((a) => !a.id.includes('/'))) assert.ok(block.includes(`href="${base}${id}/"`), id);
+  assert.ok(block.includes(`href="${base}stati/"`));
+  assert.doesNotMatch(block, /<img/);
+});
+
+// Links follow `options` in models.ts: a model names the attachment pages it has an option for, and no other.
+test('every model page links its attachment pages, the choice guide and two upkeep articles', () => {
+  const pagesOf = {
+    r10: ['kovshi', 'gidrobur', 'gidromolot', 'bystrosyom', 'kabina'],
+    r13: ['kovshi', 'gidrobur', 'gidromolot', 'bystrosyom'],
+    r15: ['kovshi', 'gidrobur', 'gidromolot', 'bystrosyom', 'kabina'],
+    r18: ['kovshi', 'gidrobur', 'gidromolot', 'bystrosyom', 'kabina'],
+    r22: ['kovshi', 'gidrobur', 'gidromolot', 'bystrosyom', 'kabina'],
+    r32: ['kovshi', 'gidrobur', 'gidromolot', 'kabina'],
+  };
+  for (const [slug, expected] of Object.entries(pagesOf)) {
+    const html = readFileSync(join('dist', slug, 'index.html'), 'utf8');
+    const linked = [...new Set([...html.matchAll(/href="[^"]*\/navesnoe\/([\w-]+)\/"/g)].map((m) => m[1]))];
+    assert.deepEqual(linked, expected, slug);
+    assert.match(html, new RegExp(`<a href="[^"]*/navesnoe/gidrobur/">Гидробур на ${slug.toUpperCase()}</a>`));
+    assert.ok(html.includes(`href="${base}kakoy-mini-ekskavator-vybrat/"`), slug);
+    assert.equal(new Set([...html.matchAll(/href="[^"]*\/(stati\/[\w-]+)\/"/g)].map((m) => m[1])).size, 2, slug);
+  }
+});
+
+// Link policy: no orphans, three inbound links from page bodies, anchors that name the target.
+test('every article has three inbound links from the text of other pages', () => {
+  const inbound = Object.fromEntries([...articles.map((a) => a.id), 'stati'].map((id) => [id, new Set()]));
+  for (const page of pages) {
+    const from = page.replace(/\/?index\.html$/, '');
+    const main = readFileSync(join('dist', page), 'utf8').match(/<main[\s\S]*<\/main>/)?.[0] ?? '';
+    for (const [, href, text] of main.matchAll(/<a [^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)) {
+      assert.doesNotMatch(plain(text), /^(?:здесь|тут|подробнее|читать далее|по ссылке)$/i, `${page}: ${href}`);
+      if (!href.startsWith(base)) continue;
+      const to = href.slice(base.length).replace(/[#?].*/, '').replace(/\/$/, '');
+      assert.ok(to !== from || href.includes('#') || page === 'index.html', `${page} links itself`);
+      if (to in inbound && to !== from) inbound[to].add(from);
+    }
+  }
+  for (const [id, from] of Object.entries(inbound)) assert.ok(from.size >= 3, `/${id}/ has ${from.size} inbound: ${[...from].join(', ')}`);
+});
+
+test('every tour link names a scene of the live tour', () => {
+  const scenes = [...readFileSync('src/data/tour.ts', 'utf8').match(/scenes = \[([\s\S]*?)\]/)[1].matchAll(/'(\w+)'/g)].map((m) => m[1]);
+  assert.equal(scenes.length, 29);
+  const html = readFileSync('dist/zavod-rippa/index.html', 'utf8').replaceAll('&amp;', '&');
+  const linked = new Set();
+  for (const page of pages) {
+    for (const [, href] of readFileSync(join('dist', page), 'utf8').replaceAll('&amp;', '&').matchAll(/href="(https:\/\/tour\.ekskavator-sochi\.ru[^"]*)"/g)) {
+      const scene = href.match(/^https:\/\/tour\.ekskavator-sochi\.ru\/\?lang=ru&startscene=(\w+)$/)?.[1];
+      assert.ok(scenes.includes(scene), `${page}: ${href}`);
+      if (page.startsWith('zavod-rippa')) linked.add(scene);
+    }
+  }
+  assert.equal(linked.size, 29, 'the factory page opens every scene');
+  // The tour is embedded once, without the home section's id, and loads on click.
+  assert.match(html, /class="tour-embed/);
+  assert.doesNotMatch(html, /id="tur"|<iframe/);
+  assert.equal(html.match(/<img/g).length, 13);
+});
+
+test('the sitemap lists every article and both hubs', () => {
+  const sitemap = readFileSync('dist/sitemap-0.xml', 'utf8');
+  for (const id of [...articles.map((a) => a.id), 'stati']) assert.match(sitemap, new RegExp(`<loc>[^<]*/${id}/</loc>`), id);
 });

@@ -1,0 +1,75 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import { dealer, phone } from '../../data/terms';
+
+const base = import.meta.env.BASE_URL;
+const pages = await getCollection('pages');
+const hub = pages.find((p) => p.data.kind === 'hub')!;
+// A group lists its pages by address.
+const groups = [
+  { topic: 'buy', title: 'Выбор и покупка' },
+  { topic: 'maker', title: 'Производитель и отзывы' },
+  { topic: 'care', title: 'Обслуживание и перевозка' },
+].map((g) => ({ ...g, pages: pages.filter((p) => p.data.topic === g.topic).sort((a, b) => a.id.localeCompare(b.id)) }));
+
+const url = new URL(Astro.url.pathname, Astro.site);
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Мини-экскаваторы', item: new URL(base, Astro.site) },
+      { '@type': 'ListItem', position: 2, name: 'Статьи', item: url },
+    ],
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    itemListElement: groups
+      .flatMap((g) => g.pages)
+      .map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.data.link, url: new URL(`${base}${p.id}/`, Astro.site) })),
+  },
+];
+---
+
+<Base
+  title="Статьи о мини-экскаваторах Rippa: выбор, документы, уход"
+  description="Статьи дилера Rippa в Сочи: какую модель выбрать, какие права нужны, как менять масло и гусеницы, как перевезти машину на прицепе. Цены с НДС."
+  jsonLd={jsonLd}
+>
+  <section class="page-head">
+    <div class="wrap narrow">
+      <nav class="crumbs" aria-label="Навигация">
+        <a href={base}>Мини-экскаваторы</a> <span aria-hidden="true">/</span> <span aria-current="page">Статьи</span>
+      </nav>
+      <h1>Статьи о мини-экскаваторах Rippa</h1>
+      <p class="lead">{dealer} отвечает на вопросы до покупки и после неё. Цены в статьях — с НДС.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap narrow">
+      {
+        groups.map(({ title, pages }) => (
+          <div class="more-group">
+            <h2>{title}</h2>
+            <ul class="more">
+              {pages.map((p) => <li><a href={`${base}${p.id}/`}>{p.data.link}</a><span>{p.data.description}</span></li>)}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="band tint">
+    <div class="wrap narrow">
+      <h2>Навесное оборудование</h2>
+      <ul class="more">
+        <li><a href={`${base}${hub.id}/`}>{hub.data.link}</a><span>{hub.data.description}</span></li>
+      </ul>
+      <p class="note">Не нашли ответ? Позвоните: <a href={phone.href}>{phone.text}</a>.</p>
+    </div>
+  </section>
+</Base>

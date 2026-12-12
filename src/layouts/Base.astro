@@ -18,12 +18,14 @@ interface Props {
 const { title, description, image, jsonLd = [], noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const og = image && (await getImage({ src: image, width: 1000, format: 'jpg' }));
+const og = image && (await getImage({ src: image, width: 1000, format: 'jpg', background: '#e9eff5' }));
 const nav = [
   ['#modeli', 'Модели'],
   ['#razmery', 'Размеры'],
   ['#usloviya', 'Условия'],
   ['#voprosy', 'Вопросы'],
+  ['navesnoe/', 'Навесное'],
+  ['stati/', 'Статьи'],
   ['kontakty/', 'Контакты'],
 ];
 ---
