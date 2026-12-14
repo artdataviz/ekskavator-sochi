@@ -1,7 +1,234 @@
 {
   "source": "https://rippa.group/zapchasti/",
-  "asOf": "11.12.2026",
+  "asOf": "14.12.2026",
+  "catalogueAsOf": "14.12.2026",
   "parts": [
+    {
+      "sku": null,
+      "name": "Гидроцилиндр ковша Р18",
+      "slug": null,
+      "category": null,
+      "price": 14500,
+      "inStock": null,
+      "fits": [
+        "R18"
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": null
+    },
+    {
+      "sku": null,
+      "name": "Гидроцилиндр отвала Р18",
+      "slug": null,
+      "category": null,
+      "price": 9500,
+      "inStock": null,
+      "fits": [
+        "R18"
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": null
+    },
+    {
+      "sku": null,
+      "name": "Гидроцилиндр стрелы 1й, поворотная стрела Р10S/Р13/Р15",
+      "slug": null,
+      "category": null,
+      "price": 10600,
+      "inStock": null,
+      "fits": [
+        "R13",
+        "R15"
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": null
+    },
+    {
+      "sku": null,
+      "name": "Гусеница Р22",
+      "slug": null,
+      "category": null,
+      "price": 53500,
+      "inStock": null,
+      "fits": [
+        "R22"
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": null
+    },
+    {
+      "sku": null,
+      "name": "Кронштейн фонаря Р10/Р13/Р15/Р22/Р32",
+      "slug": null,
+      "category": null,
+      "price": 700,
+      "inStock": null,
+      "fits": [
+        "R10",
+        "R13",
+        "R15",
+        "R22",
+        "R32"
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": null
+    },
+    {
+      "sku": null,
+      "name": "Ограничительный болт телескопа Р22",
+      "slug": null,
+      "category": null,
+      "price": 1100,
+      "inStock": null,
+      "fits": [
+        "R22"
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": null
+    },
+    {
+      "sku": null,
+      "name": "Поворотный мотор башни Р10С",
+      "slug": null,
+      "category": null,
+      "price": 11800,
+      "inStock": null,
+      "fits": [
+        "R10"
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": null
+    },
+    {
+      "sku": null,
+      "name": "Поворотный мотор Р18",
+      "slug": null,
+      "category": null,
+      "price": 41500,
+      "inStock": null,
+      "fits": [
+        "R18"
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": null
+    },
+    {
+      "sku": null,
+      "name": "Подушка двигателя Р18",
+      "slug": null,
+      "category": null,
+      "price": 3000,
+      "inStock": null,
+      "fits": [
+        "R18"
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": null
+    },
+    {
+      "sku": null,
+      "name": "Подушка двигателя Р32",
+      "slug": null,
+      "category": null,
+      "price": 2200,
+      "inStock": null,
+      "fits": [
+        "R32"
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": null
+    },
+    {
+      "sku": "LP0106020552",
+      "name": "Проблесковый маячок мигалка Р10/Р13/Р15/Р18",
+      "slug": null,
+      "category": null,
+      "price": 2500,
+      "inStock": null,
+      "fits": [
+        "R10",
+        "R13",
+        "R15",
+        "R18"
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": null
+    },
+    {
+      "sku": null,
+      "name": "Распределитель Р18/Р22/Р32",
+      "slug": null,
+      "category": null,
+      "price": 23700,
+      "inStock": null,
+      "fits": [
+        "R18",
+        "R22",
+        "R32"
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": null
+    },
+    {
+      "sku": null,
+      "name": "ремкомплект цилиндров",
+      "slug": null,
+      "category": null,
+      "price": 3000,
+      "inStock": null,
+      "fits": [
+        "R10",
+        "R13",
+        "R18",
+        "R22"
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": null
+    },
+    {
+      "sku": null,
+      "name": "Ручка управления Р10С",
+      "slug": null,
+      "category": null,
+      "price": 3000,
+      "inStock": null,
+      "fits": [
+        "R10"
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": null
+    },
+    {
+      "sku": null,
+      "name": "Рычаг Р10С",
+      "slug": null,
+      "category": null,
+      "price": 2200,
+      "inStock": null,
+      "fits": [
+        "R10"
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": null
+    },
+    {
+      "sku": null,
+      "name": "Фильтр топливный P10/P13/P15/P18/P22/P32",
+      "slug": null,
+      "category": null,
+      "price": 3000,
+      "inStock": null,
+      "fits": [
+        "R10",
+        "R13",
+        "R15",
+        "R18",
+        "R22",
+        "R32"
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": null
+    },
     {
       "sku": "LP0111080035",
       "name": "Бак охлаждающей жидкости Р13/Р18/Р22",
@@ -13,7 +240,9 @@
         "R13",
         "R18",
         "R22"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 1100
     },
     {
       "sku": "LP011109078-01",
@@ -26,7 +255,9 @@
         "R10",
         "R13",
         "R15"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 1500
     },
     {
       "sku": "LP011109078-02",
@@ -39,7 +270,9 @@
         "R10",
         "R13",
         "R15"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 1500
     },
     {
       "sku": "LP0115020229",
@@ -53,7 +286,9 @@
         "R13",
         "R15",
         "R18"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 2000
     },
     {
       "sku": "LP0115030057",
@@ -64,7 +299,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 2000
     },
     {
       "sku": "LP0116012543",
@@ -75,7 +312,9 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 2990
     },
     {
       "sku": "lp0106040077",
@@ -88,7 +327,9 @@
         "R18",
         "R22",
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 3500
     },
     {
       "sku": "LP0111020211",
@@ -97,7 +338,9 @@
       "category": "Электрика",
       "price": 2990,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 2990
     },
     {
       "sku": "LP011109181",
@@ -108,7 +351,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 1990
     },
     {
       "sku": "LP0111020014",
@@ -120,7 +365,9 @@
       "fits": [
         "R18",
         "R22"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 2500
     },
     {
       "sku": "LP0111040007",
@@ -131,7 +378,9 @@
       "inStock": true,
       "fits": [
         "R15"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 3700
     },
     {
       "sku": "LP0111080045",
@@ -142,7 +391,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 2490
     },
     {
       "sku": "LP0115021277",
@@ -156,7 +407,9 @@
         "R13",
         "R18",
         "R32"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 3000
     },
     {
       "sku": "LP1008010246-007",
@@ -167,7 +420,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 3490
     },
     {
       "sku": "LP0103040007",
@@ -178,7 +433,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 59900
     },
     {
       "sku": "LP0103020005",
@@ -189,7 +446,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 279200
     },
     {
       "sku": "LP0103020003",
@@ -201,7 +460,9 @@
       "fits": [
         "R13",
         "R15"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 331300
     },
     {
       "sku": "LP0103020002",
@@ -212,7 +473,9 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 320300
     },
     {
       "sku": "LP0103020004",
@@ -223,7 +486,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 446200
     },
     {
       "sku": "LP0115030080",
@@ -238,7 +503,9 @@
         "R18",
         "R22",
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 10900
     },
     {
       "sku": "LP0115030011",
@@ -249,7 +516,9 @@
       "inStock": true,
       "fits": [
         "R15"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 8700
     },
     {
       "sku": "LP0115030079",
@@ -264,7 +533,9 @@
         "R18",
         "R22",
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 10900
     },
     {
       "sku": "LP0115030072",
@@ -275,7 +546,9 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 15100
     },
     {
       "sku": "LP0111080497",
@@ -286,7 +559,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 3000
     },
     {
       "sku": "LP0115030069",
@@ -297,7 +572,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 2500
     },
     {
       "sku": "LP0115030044",
@@ -308,7 +585,9 @@
       "inStock": true,
       "fits": [
         "R13"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 2200
     },
     {
       "sku": "LP0111050003",
@@ -320,7 +599,9 @@
       "fits": [
         "RS03",
         "RS04"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 900
     },
     {
       "sku": "LP0116031811",
@@ -329,7 +610,9 @@
       "category": "Фильтры",
       "price": 400,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 400
     },
     {
       "sku": "LP0111020180",
@@ -343,7 +626,9 @@
         "R13",
         "R15",
         "R18"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 2900
     },
     {
       "sku": "LP011109344",
@@ -354,7 +639,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 500
     },
     {
       "sku": "LP0111020179",
@@ -370,7 +657,9 @@
         "R18",
         "R22",
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 3000
     },
     {
       "sku": "LP0115030049",
@@ -384,7 +673,9 @@
         "R15",
         "R22",
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 5500
     },
     {
       "sku": "LP0116020004",
@@ -395,7 +686,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 800
     },
     {
       "sku": "LP0111010004",
@@ -409,7 +702,9 @@
         "R13",
         "R15",
         "R18"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 1500
     },
     {
       "sku": "LP0111010008",
@@ -420,7 +715,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 1600
     },
     {
       "sku": "LP0111050005",
@@ -431,7 +728,9 @@
       "inStock": true,
       "fits": [
         "RS06"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 4100
     },
     {
       "sku": "LP0111020061",
@@ -442,7 +741,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 3100
     },
     {
       "sku": "LP0116030705",
@@ -453,7 +754,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 5900
     },
     {
       "sku": "LP0115040050",
@@ -464,7 +767,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 13600
     },
     {
       "sku": "LP0116020011",
@@ -477,7 +782,9 @@
         "R15",
         "R18",
         "R22"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 2300
     },
     {
       "sku": "LP0101020023",
@@ -488,7 +795,9 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 49900
     },
     {
       "sku": "LP0602040022",
@@ -499,7 +808,9 @@
       "inStock": true,
       "fits": [
         "R15"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 20800
     },
     {
       "sku": "LP0115040099",
@@ -510,7 +821,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 10800
     },
     {
       "sku": "LP0115040110",
@@ -521,7 +834,9 @@
       "inStock": true,
       "fits": [
         "R13"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 11800
     },
     {
       "sku": "LP0115040073",
@@ -532,7 +847,9 @@
       "inStock": true,
       "fits": [
         "R15"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 12200
     },
     {
       "sku": "LP0115040111",
@@ -543,7 +860,9 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 8900
     },
     {
       "sku": "LP0115040098",
@@ -554,7 +873,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 12500
     },
     {
       "sku": "LP0101010001",
@@ -565,7 +886,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 7500
     },
     {
       "sku": "LP0101010021",
@@ -576,7 +899,9 @@
       "inStock": true,
       "fits": [
         "R13"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 22000
     },
     {
       "sku": "LP0101010025",
@@ -587,7 +912,9 @@
       "inStock": true,
       "fits": [
         "R15"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 31400
     },
     {
       "sku": "LP0101020002",
@@ -598,7 +925,9 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 48400
     },
     {
       "sku": "LP0101020020",
@@ -609,7 +938,9 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 40600
     },
     {
       "sku": "LP0101020005",
@@ -620,7 +951,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 65700
     },
     {
       "sku": "LP00602010025",
@@ -631,7 +964,9 @@
       "inStock": true,
       "fits": [
         "RS03"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 44900
     },
     {
       "sku": "LP0101030084",
@@ -642,7 +977,9 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 80100
     },
     {
       "sku": "LP0101030066",
@@ -653,7 +990,9 @@
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 81100
     },
     {
       "sku": "LP0101030020",
@@ -664,7 +1003,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 75600
     },
     {
       "sku": "LP0115010009",
@@ -675,7 +1016,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 9000
     },
     {
       "sku": "LP0115010208",
@@ -688,7 +1031,9 @@
         "R10",
         "R13",
         "R15"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 10100
     },
     {
       "sku": "LP0115010026",
@@ -699,7 +1044,9 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 10800
     },
     {
       "sku": "LP0115010140",
@@ -710,7 +1057,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 19300
     },
     {
       "sku": "LP0115010147",
@@ -721,7 +1070,9 @@
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 14500
     },
     {
       "sku": "LP0115010060",
@@ -734,7 +1085,9 @@
         "R10",
         "R13",
         "R15"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 7400
     },
     {
       "sku": "LP0115010010",
@@ -745,7 +1098,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 6600
     },
     {
       "sku": "LP0115010029",
@@ -757,18 +1112,22 @@
       "fits": [
         "R18",
         "R22"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 16700
     },
     {
       "sku": "LP0115010149",
       "name": "Гидроцилиндр отвала Р22",
       "slug": "gidrotsilindr-otvala-r22",
       "category": "Гидравлика",
-      "price": 16600,
+      "price": 16700,
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 16600
     },
     {
       "sku": "LP0115010144",
@@ -779,7 +1138,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 16700
     },
     {
       "sku": "LP0115010018",
@@ -790,7 +1151,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 10900
     },
     {
       "sku": "LP0115010036",
@@ -801,7 +1164,9 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 11200
     },
     {
       "sku": "LP0115010086",
@@ -813,7 +1178,9 @@
       "fits": [
         "R10",
         "R15"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 10200
     },
     {
       "sku": "LP0115010032",
@@ -824,7 +1191,9 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 9900
     },
     {
       "sku": "LP0115010207",
@@ -837,7 +1206,9 @@
         "R10",
         "R13",
         "R15"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 9600
     },
     {
       "sku": "LP0115010062",
@@ -850,7 +1221,9 @@
         "R10",
         "R13",
         "R15"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 11200
     },
     {
       "sku": "LP0115010008",
@@ -861,7 +1234,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 9200
     },
     {
       "sku": "LP0115010033",
@@ -872,7 +1247,9 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 11900
     },
     {
       "sku": "LP0115010142",
@@ -883,7 +1260,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 24400
     },
     {
       "sku": "LP0115010146",
@@ -894,7 +1273,9 @@
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 17800
     },
     {
       "sku": "LP0115010007",
@@ -905,7 +1286,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 10400
     },
     {
       "sku": "LP0115010206",
@@ -917,7 +1300,9 @@
       "fits": [
         "R10",
         "R15"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 10600
     },
     {
       "sku": "LP0115010061",
@@ -928,7 +1313,9 @@
       "inStock": true,
       "fits": [
         "R13"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 9900
     },
     {
       "sku": "LP0115010037",
@@ -939,7 +1326,9 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 13400
     },
     {
       "sku": "LP0115010141",
@@ -950,7 +1339,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 23900
     },
     {
       "sku": "LP0115010145",
@@ -961,7 +1352,9 @@
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 21700
     },
     {
       "sku": "LP0114010141",
@@ -972,7 +1365,9 @@
       "inStock": true,
       "fits": [
         "R13"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 9300
     },
     {
       "sku": "LP0114010056",
@@ -983,7 +1378,9 @@
       "inStock": true,
       "fits": [
         "R15"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 9600
     },
     {
       "sku": "LP0114010161",
@@ -995,7 +1392,9 @@
       "fits": [
         "R18",
         "R22"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 5900
     },
     {
       "sku": "LP0114010005",
@@ -1004,7 +1403,9 @@
       "category": "Двигатель",
       "price": 4500,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 4500
     },
     {
       "sku": "LP0114010040",
@@ -1015,7 +1416,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 8900
     },
     {
       "sku": "LP0102110002",
@@ -1026,7 +1429,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 14100
     },
     {
       "sku": "LP0102110003",
@@ -1038,7 +1443,9 @@
       "fits": [
         "R13",
         "R15"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 17100
     },
     {
       "sku": "LP0102110003",
@@ -1050,7 +1457,9 @@
       "fits": [
         "R13",
         "R15"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 17100
     },
     {
       "sku": "LP0102110006",
@@ -1061,7 +1470,9 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 29100
     },
     {
       "sku": "LP0102020019",
@@ -1072,7 +1483,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 20200
     },
     {
       "sku": "LP0102020020",
@@ -1083,7 +1496,9 @@
       "inStock": true,
       "fits": [
         "R13"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 44100
     },
     {
       "sku": "LP0102020018",
@@ -1095,7 +1510,9 @@
       "fits": [
         "R18",
         "R22"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 93700
     },
     {
       "sku": "LP0102020006",
@@ -1106,7 +1523,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 99100
     },
     {
       "sku": "LP0102020023",
@@ -1118,7 +1537,9 @@
       "fits": [
         "R10",
         "R15"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 30600
     },
     {
       "sku": "LP0113040016",
@@ -1133,7 +1554,9 @@
         "R18",
         "R22",
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 200
     },
     {
       "sku": "LP0111080210",
@@ -1145,7 +1568,9 @@
       "fits": [
         "R22",
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 300
     },
     {
       "sku": "LP0111020010",
@@ -1161,7 +1586,9 @@
         "R18",
         "R22",
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 700
     },
     {
       "sku": "LP0116010048",
@@ -1170,7 +1597,9 @@
       "category": "Электрика",
       "price": 1300,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 1300
     },
     {
       "sku": "LP0116030172",
@@ -1179,7 +1608,9 @@
       "category": "Двигатель",
       "price": 11500,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 11500
     },
     {
       "sku": "LP0116011174",
@@ -1188,7 +1619,9 @@
       "category": "Электрика",
       "price": 500,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 500
     },
     {
       "sku": "LP0102010001",
@@ -1197,7 +1630,9 @@
       "category": "Двигатель",
       "price": 3300,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 3300
     },
     {
       "sku": "LP0112010019",
@@ -1210,7 +1645,9 @@
         "R10",
         "R13",
         "R15"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 4900
     },
     {
       "sku": "LP0116030473",
@@ -1221,7 +1658,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 3000
     },
     {
       "sku": "LP0116031360",
@@ -1234,7 +1673,9 @@
         "R10",
         "R13",
         "R15"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 3000
     },
     {
       "sku": "LP0116030476",
@@ -1245,7 +1686,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 1800
     },
     {
       "sku": "LP0116031754",
@@ -1256,7 +1699,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 3000
     },
     {
       "sku": "LP0116030608",
@@ -1267,7 +1712,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 3000
     },
     {
       "sku": "LP0116031359",
@@ -1280,7 +1727,9 @@
         "R10",
         "R13",
         "R15"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 3000
     },
     {
       "sku": "LP0116030475",
@@ -1291,7 +1740,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 3000
     },
     {
       "sku": "LP0116030474",
@@ -1302,7 +1753,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 3000
     },
     {
       "sku": "LP0116031358",
@@ -1315,7 +1768,9 @@
         "R10",
         "R13",
         "R15"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 3000
     },
     {
       "sku": "LP0102010039",
@@ -1324,7 +1779,9 @@
       "category": "Двигатель",
       "price": 11500,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 11500
     },
     {
       "sku": "LP0102010032",
@@ -1335,7 +1792,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 13800
     },
     {
       "sku": "LP0111010005",
@@ -1347,7 +1806,9 @@
       "fits": [
         "R10",
         "R15"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 2300
     },
     {
       "sku": "LP011603402",
@@ -1361,7 +1822,9 @@
         "R18",
         "R22",
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 13500
     },
     {
       "sku": "LP1001030061-018",
@@ -1372,7 +1835,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 2490
     },
     {
       "sku": "LP0109012272",
@@ -1383,7 +1848,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 1200
     },
     {
       "sku": "LP1003050006-072",
@@ -1394,7 +1861,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 11500
     },
     {
       "sku": "LP0112014835",
@@ -1405,7 +1874,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 21900
     },
     {
       "sku": "LP1008010117-023",
@@ -1416,7 +1887,9 @@
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 10300
     },
     {
       "sku": "LP1008010117-024",
@@ -1427,7 +1900,9 @@
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 7900
     },
     {
       "sku": "LP1008010117-025",
@@ -1438,7 +1913,9 @@
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 5000
     },
     {
       "sku": "LP0115030005",
@@ -1451,7 +1928,9 @@
         "R13",
         "R15",
         "R18"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 11500
     },
     {
       "sku": "LP1008010117-032",
@@ -1462,7 +1941,9 @@
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 11300
     },
     {
       "sku": "LP1008010117-030",
@@ -1473,7 +1954,9 @@
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 10800
     },
     {
       "sku": "LP1008010246-019",
@@ -1484,7 +1967,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 15600
     },
     {
       "sku": "LP0111020209",
@@ -1495,7 +1980,9 @@
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 3700
     },
     {
       "sku": "LP0101030062",
@@ -1506,7 +1993,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 16700
     },
     {
       "sku": "LP0102010040",
@@ -1515,7 +2004,9 @@
       "category": "Двигатель",
       "price": 12600,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 12600
     },
     {
       "sku": "LP0102010080",
@@ -1524,7 +2015,9 @@
       "category": "Двигатель",
       "price": 8700,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 8700
     },
     {
       "sku": "LP0102010030",
@@ -1535,7 +2028,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 3300
     },
     {
       "sku": "LP0115010183",
@@ -1544,7 +2039,9 @@
       "category": "Гидравлика",
       "price": 3000,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "price list",
+      "rippaPrice": 3000
     },
     {
       "sku": "LP0115010180",
@@ -1553,7 +2050,9 @@
       "category": "Гидравлика",
       "price": 3000,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "price list",
+      "rippaPrice": 3000
     },
     {
       "sku": "LP0111080487",
@@ -1564,7 +2063,9 @@
       "inStock": true,
       "fits": [
         "R13"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 700
     },
     {
       "sku": "LP0101010004",
@@ -1575,7 +2076,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 9400
     },
     {
       "sku": "LP0102070004",
@@ -1586,18 +2089,22 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 15200
     },
     {
       "sku": "LP0102070009",
       "name": "Натяжитель гусеницы Р18",
       "slug": "natyazhitel-gusenitsy-r18-art-lp0102070009",
       "category": "Ходовая и поворот",
-      "price": 12900,
+      "price": 15200,
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 12900
     },
     {
       "sku": "LP0102070013",
@@ -1608,7 +2115,9 @@
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 19900
     },
     {
       "sku": "LP0102070014",
@@ -1619,7 +2128,9 @@
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 7900
     },
     {
       "sku": "LP0102070012",
@@ -1630,7 +2141,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 9300
     },
     {
       "sku": "LP0102070008",
@@ -1641,7 +2154,9 @@
       "inStock": true,
       "fits": [
         "R15"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 14900
     },
     {
       "sku": "LP0102070002",
@@ -1654,7 +2169,9 @@
         "R10",
         "R13",
         "R15"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 8600
     },
     {
       "sku": "LP0102070001",
@@ -1665,7 +2182,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 18800
     },
     {
       "sku": "LP0102070016",
@@ -1678,7 +2197,9 @@
         "R10",
         "R13",
         "R15"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 1800
     },
     {
       "sku": "LP0107021895",
@@ -1689,7 +2210,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 1700
     },
     {
       "sku": "LP0115030016",
@@ -1702,7 +2225,9 @@
         "R18",
         "R22",
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 9800
     },
     {
       "sku": "LP1002020023-002",
@@ -1713,7 +2238,9 @@
       "inStock": true,
       "fits": [
         "R15"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 2200
     },
     {
       "sku": "LP0115030031",
@@ -1722,7 +2249,9 @@
       "category": "Гидравлика",
       "price": 2100,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 2100
     },
     {
       "sku": "LP0102040003",
@@ -1733,7 +2262,9 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 44900
     },
     {
       "sku": "LP0102060009",
@@ -1744,7 +2275,9 @@
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 7600
     },
     {
       "sku": "LP0102060004",
@@ -1755,7 +2288,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 9400
     },
     {
       "sku": "LP0102060002",
@@ -1766,7 +2301,9 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 9000
     },
     {
       "sku": "LP0112013988",
@@ -1777,7 +2314,9 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 34900
     },
     {
       "sku": "LP0107021539",
@@ -1788,7 +2327,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 1500
     },
     {
       "sku": "LP0107021006",
@@ -1801,7 +2342,9 @@
         "R10",
         "R13",
         "R15"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 900
     },
     {
       "sku": "LP02080075",
@@ -1814,7 +2357,9 @@
         "R10",
         "R13",
         "R15"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 11300
     },
     {
       "sku": "LP02080110",
@@ -1825,7 +2370,9 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 16100
     },
     {
       "sku": "LP02080108",
@@ -1836,7 +2383,9 @@
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 19900
     },
     {
       "sku": "LP02080107",
@@ -1847,7 +2396,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 21000
     },
     {
       "sku": "LP0115030052",
@@ -1861,7 +2412,9 @@
         "R18",
         "R22",
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 3700
     },
     {
       "sku": "LP0117020014",
@@ -1872,7 +2425,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 2500
     },
     {
       "sku": "LP0111080474",
@@ -1883,7 +2438,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 5000
     },
     {
       "sku": "LP011109549",
@@ -1894,7 +2451,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 1700
     },
     {
       "sku": "LP0111020020",
@@ -1905,7 +2464,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 500
     },
     {
       "sku": "LP0111020035",
@@ -1918,7 +2479,9 @@
         "R13",
         "R15",
         "R22"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 1500
     },
     {
       "sku": "LP1003020005-071",
@@ -1929,7 +2492,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 6900
     },
     {
       "sku": "LP0116030239",
@@ -1938,7 +2503,9 @@
       "category": "Двигатель",
       "price": 3500,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 3500
     },
     {
       "sku": "LP0116030175",
@@ -1947,7 +2514,9 @@
       "category": "Двигатель",
       "price": 2500,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 2500
     },
     {
       "sku": "LP0102050005",
@@ -1958,7 +2527,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 11800
     },
     {
       "sku": "LP0102050002",
@@ -1972,7 +2543,9 @@
         "R13",
         "R15",
         "R18"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 17900
     },
     {
       "sku": "LP0102030001",
@@ -1985,7 +2558,9 @@
         "R10",
         "R13",
         "R15"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 10200
     },
     {
       "sku": "LP0102050006",
@@ -1999,7 +2574,9 @@
         "R13",
         "R15",
         "R18"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 12700
     },
     {
       "sku": "LP0102030008",
@@ -2010,7 +2587,9 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 41500
     },
     {
       "sku": "LP0102030009",
@@ -2021,7 +2600,9 @@
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 57100
     },
     {
       "sku": "LP0102030006",
@@ -2032,7 +2613,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 97800
     },
     {
       "sku": "LP1008010117-031",
@@ -2043,7 +2626,9 @@
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 11300
     },
     {
       "sku": "LP1008010117-029",
@@ -2054,7 +2639,9 @@
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 11300
     },
     {
       "sku": "LP1008010117-028",
@@ -2065,7 +2652,9 @@
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 10800
     },
     {
       "sku": "LP0115030006",
@@ -2078,7 +2667,9 @@
         "R13",
         "R15",
         "R18"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 11500
     },
     {
       "sku": "LP0116010572",
@@ -2087,7 +2678,9 @@
       "category": "Электрика",
       "price": 300,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 300
     },
     {
       "sku": "LP0116010573",
@@ -2096,7 +2689,9 @@
       "category": "Электрика",
       "price": 300,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 300
     },
     {
       "sku": "LP0116030285",
@@ -2105,7 +2700,9 @@
       "category": "Двигатель",
       "price": 2100,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 2100
     },
     {
       "sku": "LP0114020041",
@@ -2119,7 +2716,9 @@
         "R13",
         "R15",
         "R18"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 300
     },
     {
       "sku": "LP0110020106",
@@ -2130,7 +2729,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 22900
     },
     {
       "sku": "LP0110020110",
@@ -2141,7 +2742,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 22900
     },
     {
       "sku": "LP0110020147",
@@ -2152,7 +2755,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 24900
     },
     {
       "sku": "LP0110020089",
@@ -2163,7 +2768,9 @@
       "inStock": true,
       "fits": [
         "R13"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 18300
     },
     {
       "sku": "LP0110020012",
@@ -2174,7 +2781,9 @@
       "inStock": true,
       "fits": [
         "R15"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 20600
     },
     {
       "sku": "LP0110020045",
@@ -2185,7 +2794,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 22900
     },
     {
       "sku": "LP0110020113",
@@ -2196,7 +2807,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 22900
     },
     {
       "sku": "LP0109012753",
@@ -2207,7 +2820,9 @@
       "inStock": true,
       "fits": [
         "R15"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 39900
     },
     {
       "sku": "LP0109012754",
@@ -2218,7 +2833,9 @@
       "inStock": true,
       "fits": [
         "R15"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 39900
     },
     {
       "sku": "LP0101030086",
@@ -2229,7 +2846,9 @@
       "inStock": true,
       "fits": [
         "R15"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 59900
     },
     {
       "sku": "LP0101030025",
@@ -2240,7 +2859,9 @@
       "inStock": true,
       "fits": [
         "R15"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 59900
     },
     {
       "sku": "LP0111080323",
@@ -2251,7 +2872,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 2100
     },
     {
       "sku": "LP0106040064",
@@ -2263,7 +2886,9 @@
       "fits": [
         "R13",
         "R22"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 2500
     },
     {
       "sku": "LP0106040131",
@@ -2274,7 +2899,9 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 1990
     },
     {
       "sku": "LP0102020008",
@@ -2285,7 +2912,9 @@
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 69900
     },
     {
       "sku": "LP0111060017",
@@ -2296,7 +2925,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 500
     },
     {
       "sku": "LP0111020062",
@@ -2305,7 +2936,9 @@
       "category": "Электрика",
       "price": 2300,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "price list",
+      "rippaPrice": 2300
     },
     {
       "sku": "LP0116031351",
@@ -2316,7 +2949,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 3400
     },
     {
       "sku": "LP0116031819",
@@ -2325,7 +2960,9 @@
       "category": "Электрика",
       "price": 1700,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 1700
     },
     {
       "sku": "LP0110010033",
@@ -2336,7 +2973,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 1700
     },
     {
       "sku": "LP0115010184",
@@ -2347,7 +2986,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 3000
     },
     {
       "sku": "LP0102060001",
@@ -2360,7 +3001,9 @@
         "R10",
         "R13",
         "R15"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 3300
     },
     {
       "sku": "LP0111099558",
@@ -2371,7 +3014,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 1700
     },
     {
       "sku": "LP0111080202",
@@ -2385,7 +3030,9 @@
         "R18",
         "R22",
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 1300
     },
     {
       "sku": "LP0112012864",
@@ -2396,7 +3043,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 12800
     },
     {
       "sku": "LP0112013017",
@@ -2409,7 +3058,9 @@
         "R10",
         "R13",
         "R15"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 16600
     },
     {
       "sku": "LP0112011190",
@@ -2420,7 +3071,9 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 12600
     },
     {
       "sku": "LP0602040018",
@@ -2431,7 +3084,9 @@
       "inStock": true,
       "fits": [
         "RS06"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 22900
     },
     {
       "sku": "LP0116030607",
@@ -2440,7 +3095,9 @@
       "category": "Гидравлика",
       "price": 3700,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 3700
     },
     {
       "sku": "LP0112014081",
@@ -2451,7 +3108,9 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 89900
     },
     {
       "sku": "LP0102090006",
@@ -2462,7 +3121,9 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 7600
     },
     {
       "sku": "LP011109392",
@@ -2471,7 +3132,9 @@
       "category": "Двигатель",
       "price": 900,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 900
     },
     {
       "sku": "LP0106040181",
@@ -2482,7 +3145,9 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 6900
     },
     {
       "sku": "LP011109060",
@@ -2493,7 +3158,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 500
     },
     {
       "sku": "LP0115030053",
@@ -2507,7 +3174,9 @@
         "R18",
         "R22",
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 1300
     },
     {
       "sku": "LP0115030017",
@@ -2520,7 +3189,9 @@
         "R18",
         "R22",
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 23700
     },
     {
       "sku": "LP0111020152",
@@ -2531,7 +3202,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 9000
     },
     {
       "sku": "LP0116031676",
@@ -2542,7 +3215,9 @@
       "inStock": true,
       "fits": [
         "RS03"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 12900
     },
     {
       "sku": "LP0108010223",
@@ -2553,7 +3228,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 19500
     },
     {
       "sku": "LP1008010246-026",
@@ -2564,7 +3241,9 @@
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 15600
     },
     {
       "sku": "LP0111020141",
@@ -2573,7 +3252,9 @@
       "category": "Двигатель",
       "price": 3000,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 3000
     },
     {
       "sku": "LP0116030241",
@@ -2582,7 +3263,9 @@
       "category": "Двигатель",
       "price": 1700,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 1700
     },
     {
       "sku": "LP0112012863",
@@ -2593,7 +3276,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 21700
     },
     {
       "sku": "LP0112013016",
@@ -2606,7 +3291,9 @@
         "R10",
         "R13",
         "R15"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 28900
     },
     {
       "sku": "LP0116030180",
@@ -2617,7 +3304,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 4000
     },
     {
       "sku": "LP0115040048",
@@ -2628,7 +3317,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 6000
     },
     {
       "sku": "LP0115040109",
@@ -2639,7 +3330,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 6000
     },
     {
       "sku": "LP0115040093",
@@ -2650,7 +3343,9 @@
       "inStock": true,
       "fits": [
         "R13"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 9400
     },
     {
       "sku": "LP0115040010",
@@ -2661,7 +3356,9 @@
       "inStock": true,
       "fits": [
         "R15"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 7100
     },
     {
       "sku": "LP0115040023",
@@ -2672,7 +3369,9 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 9700
     },
     {
       "sku": "LP0115040037",
@@ -2683,7 +3382,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 8600
     },
     {
       "sku": "LP0111080494",
@@ -2694,7 +3395,9 @@
       "inStock": true,
       "fits": [
         "R13"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 1300
     },
     {
       "sku": "LP0101030060",
@@ -2705,7 +3408,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 21000
     },
     {
       "sku": "LP0102070015",
@@ -2716,7 +3421,9 @@
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 9400
     },
     {
       "sku": "LP0102070011",
@@ -2727,7 +3434,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 12400
     },
     {
       "sku": "LP0115010177",
@@ -2738,7 +3447,9 @@
       "inStock": true,
       "fits": [
         "R13"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 11700
     },
     {
       "sku": "LP0115010051",
@@ -2749,7 +3460,9 @@
       "inStock": true,
       "fits": [
         "R15"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 11700
     },
     {
       "sku": "LP0115021557",
@@ -2760,7 +3473,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 1400
     },
     {
       "sku": "LP0116011160",
@@ -2769,7 +3484,9 @@
       "category": "Гидравлика",
       "price": 500,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 500
     },
     {
       "sku": "LP0119020241",
@@ -2778,7 +3495,9 @@
       "category": "Ходовая и поворот",
       "price": 3490,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 3490
     },
     {
       "sku": "LP0115010198",
@@ -2789,7 +3508,9 @@
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 3000
     },
     {
       "sku": "LP0115010197",
@@ -2800,7 +3521,9 @@
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 3000
     },
     {
       "sku": "LP1008010117-027",
@@ -2811,7 +3534,9 @@
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 11500
     },
     {
       "sku": "LP0115030043",
@@ -2822,7 +3547,9 @@
       "inStock": true,
       "fits": [
         "R13"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 4600
     },
     {
       "sku": "LP0115030046",
@@ -2834,7 +3561,9 @@
       "fits": [
         "R15",
         "R18"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 5100
     },
     {
       "sku": "LP0115030047",
@@ -2845,7 +3574,9 @@
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 5100
     },
     {
       "sku": "LP0116031867",
@@ -2854,7 +3585,9 @@
       "category": "Гидравлика",
       "price": 300,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 300
     },
     {
       "sku": "LP011108067",
@@ -2867,7 +3600,9 @@
         "R10",
         "R13",
         "R15"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 1490
     },
     {
       "sku": "LP1008010246-031",
@@ -2878,7 +3613,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 16100
     },
     {
       "sku": "LP1008010117-026",
@@ -2889,7 +3626,9 @@
       "inStock": true,
       "fits": [
         "R22"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 11500
     },
     {
       "sku": "LP1008010246-029",
@@ -2900,7 +3639,9 @@
       "inStock": true,
       "fits": [
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 16100
     },
     {
       "sku": "LP0105020059",
@@ -2912,7 +3653,9 @@
       "fits": [
         "R10",
         "R15"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 2500
     },
     {
       "sku": "LP0111080011",
@@ -2924,7 +3667,9 @@
       "fits": [
         "R22",
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 3500
     },
     {
       "sku": "LP0111080047",
@@ -2933,7 +3678,9 @@
       "category": "Кабина и навес",
       "price": 2900,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 2900
     },
     {
       "sku": "LP0106040006",
@@ -2942,7 +3689,9 @@
       "category": "Электрика",
       "price": 2100,
       "inStock": true,
-      "fits": []
+      "fits": [],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 2100
     },
     {
       "sku": "LP0106040002",
@@ -2958,7 +3707,9 @@
         "R18",
         "R22",
         "R32"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 3500
     },
     {
       "sku": "LP0102040003-001",
@@ -2969,7 +3720,9 @@
       "inStock": true,
       "fits": [
         "R18"
-      ]
+      ],
+      "priceFrom": "rippa.group",
+      "rippaPrice": 4900
     },
     {
       "sku": "LP0111080032",
@@ -2980,7 +3733,9 @@
       "inStock": true,
       "fits": [
         "R10"
-      ]
+      ],
+      "priceFrom": "price list",
+      "rippaPrice": 1400
     }
   ]
 }

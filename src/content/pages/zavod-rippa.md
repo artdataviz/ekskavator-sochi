@@ -110,14 +110,14 @@ Rippa делает не только мини-экскаваторы. [Выйд�
 
 В разделе «Модели» каждая из шести машин снята отдельной панорамой. На машине стоят точки с фотографиями узлов: двигатель, джойстики, гидролинии, гусеницы. Под фотографиями тур пишет: «Комплектация может отличаться».
 
-| Модель | Панорама | Фотографий узлов | Цена с НДС на 30.11.2026 |
+| Модель | Панорама | Фотографий узлов | Цена с НДС на {{pricesAsOf}} |
 |---|---|---|---|
-| [R10](/r10/) | [осмотреть R10](https://tour.ekskavator-sochi.ru/?lang=ru&startscene=r10) | 9 | от 629 000 ₽ |
-| [R13](/r13/) | [осмотреть R13](https://tour.ekskavator-sochi.ru/?lang=ru&startscene=r13) | 10 | 1 299 000 ₽ |
-| [R15](/r15/) | [осмотреть R15](https://tour.ekskavator-sochi.ru/?lang=ru&startscene=r15) | 11 | 1 239 000 ₽ |
-| [R18](/r18/) | [осмотреть R18](https://tour.ekskavator-sochi.ru/?lang=ru&startscene=r18) | 9 | 1 809 000 ₽ |
-| [R22](/r22/) | [осмотреть R22](https://tour.ekskavator-sochi.ru/?lang=ru&startscene=r22) | 10 | 2 379 000 ₽ |
-| [R32](/r32/) | [осмотреть R32](https://tour.ekskavator-sochi.ru/?lang=ru&startscene=r32) | 8 | 2 889 000 ₽ |
+| [R10](/r10/) | [осмотреть R10](https://tour.ekskavator-sochi.ru/?lang=ru&startscene=r10) | 9 | от {{r10}} |
+| [R13](/r13/) | [осмотреть R13](https://tour.ekskavator-sochi.ru/?lang=ru&startscene=r13) | 10 | {{r13}} |
+| [R15](/r15/) | [осмотреть R15](https://tour.ekskavator-sochi.ru/?lang=ru&startscene=r15) | 11 | {{r15}} |
+| [R18](/r18/) | [осмотреть R18](https://tour.ekskavator-sochi.ru/?lang=ru&startscene=r18) | 9 | {{r18}} |
+| [R22](/r22/) | [осмотреть R22](https://tour.ekskavator-sochi.ru/?lang=ru&startscene=r22) | 10 | {{r22}} |
+| [R32](/r32/) | [осмотреть R32](https://tour.ekskavator-sochi.ru/?lang=ru&startscene=r32) | 8 | {{r32}} |
 
 ## Вопросы о заводе
 

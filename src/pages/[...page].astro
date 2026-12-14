@@ -5,6 +5,7 @@ import { getImage, Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import FactoryTour from '../components/FactoryTour.astro';
 import { offersOf } from '../data/attachments';
+import { fill } from '../data/fill.ts';
 import { dealer, phone } from '../data/terms';
 
 type Page = CollectionEntry<'pages'>;
@@ -29,7 +30,7 @@ const crumbs = [
 ];
 
 // The texts link from the site root; the site also builds under a base path.
-let html = (entry.rendered?.html ?? '')
+let html = fill(entry.rendered?.html ?? '')
   .replace(/href="\/(?!\/)/g, `href="${base}`)
   .replace(/<a href="https:/g, '<a target="_blank" rel="noopener" href="https:')
   .replace(/<table>/g, '<div class="table-wrap" tabindex="0" role="region" aria-label="Таблица"><table>')

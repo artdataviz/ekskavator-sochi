@@ -10,7 +10,8 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "test": "node --test",
-    "parts": "node scripts/fetch-parts.mjs"
+    "parts": "node --env-file-if-exists=.env scripts/fetch-parts.mjs",
+    "parts:prices": "node --env-file-if-exists=.env scripts/fetch-parts.mjs --prices"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",
