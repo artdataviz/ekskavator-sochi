@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import test from 'node:test';
 import sharp from 'sharp';
 import { attachments, machines as prices, pickerBudget, r10Versions as versions } from '../src/data/prices.ts';
+import { fill } from '../src/data/fill.ts';
 
 const base = `/${(process.env.BASE_PATH || '').replace(/^\/|\/$/g, '')}/`.replace('//', '/');
 const pages = readdirSync('dist', { recursive: true }).filter((f) => f.endsWith('.html'));
@@ -40,27 +41,24 @@ const articles = readdirSync('src/content/pages', { recursive: true })
   .filter((f) => f.endsWith('.md'))
   .map((f) => {
     const text = readFileSync(join('src/content/pages', f), 'utf8');
-    const field = (name) => JSON.parse(text.match(new RegExp(`^${name}: (".*")$`, 'm'))[1]);
+    // The front matter writes prices as variables; the pages show them filled.
+    const field = (name) => fill(JSON.parse(text.match(new RegExp(`^${name}: (".*")$`, 'm'))[1])).replace(/\u00a0/g, ' ');
     return { id: f.replace(/\.md$/, ''), title: field('title'), description: field('description'), h1: field('h1'), kind: text.match(/^kind: (\w+)$/m)[1] };
   });
 const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/&nbsp;|\s+/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').trim();
 const jsonLd = (html) => [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((m) => JSON.parse(m[1]));
 
-// Sums an article quotes that `prices.ts` does not hold. Check them when the prices change.
+// Sums an article quotes from outside: no price file holds them, so the text types them.
 const quoted = {
   // Listing prices of the R319: the representative's blog of 05.11.2026 and Drom on 11.12.2026.
   'rippa-r319': [585000, 849000, 830000],
-  // A machine with its cab: R10, R15, R18; R18 with a cab against R22.
-  'navesnoe/kabina': [629000 + 95000, 1239000 + 105000, 1809000 + 145000, 2379000 - (1809000 + 145000)],
-  // A shift with an operator in four price lists of 11.12.2026, and 80 hours of rent.
-  'arenda-ili-pokupka': [11200, 17100, 160000],
-  // A fine under article 19.22 of the КоАП.
-  'prava-na-mini-ekskavator': [10000],
-  // Spare parts: the representative's catalogue, rippa.group/zapchasti, on 11.12.2026.
-  'navesnoe/kovshi': [10100, 10800, 14500, 19300],
-  'stati/gusenitsy': [14100, 29100, 17100, 14900, 12900, 19900, 12400, 15200, 18800],
-  'stati/zapchasti-rippa': [14100, 29100, 24400],
+  // Rent in four price lists of 11.12.2026 and one Sochi listing; 20-30 and 80 hours at those rates.
+  'arenda-ili-pokupka': [1500, 1950, 2000, 2440, 2500, 11200, 17100, 60000, 160000],
+  // Fines under articles 19.22 and 12.7 of the КоАП.
+  'prava-na-mini-ekskavator': [2000, 3500, 10000, 15000],
 };
+const partPrices = JSON.parse(readFileSync('src/data/parts.json', 'utf8')).parts.map((p) => p.price);
+const cabs = Object.entries(attachments).flatMap(([slug, options]) => (options.cab ? [prices[slug] + options.cab.price] : []));
 
 // R10 stands on the site as the base version; its page lists the others.
 // Prices come from the site's one price file, so these tests check that pages show them, not what they are.
@@ -80,7 +78,8 @@ for (const [slug, price] of Object.entries(prices)) {
 
 test('every large sum on the site is a current price or the gap between two', () => {
   const all = [...Object.values(prices), ...Object.values(versions)];
-  const known = new Set([...all, ...all.flatMap((a) => all.map((b) => Math.abs(a - b))), pickerBudget]);
+  const sums = [...all, ...cabs];
+  const known = new Set([...sums, ...sums.flatMap((a) => sums.map((b) => Math.abs(a - b))), pickerBudget]);
   for (const page of pages) {
     const html = readFileSync(join('dist', page), 'utf8').replace(/&nbsp;|\s/g, ' ');
     for (const [, sum] of html.matchAll(/(\d[\d ]*\d) ₽/g)) {
@@ -90,12 +89,12 @@ test('every large sum on the site is a current price or the gap between two', ()
   }
 });
 
-// The texts in src/content/pages type their sums. This test ties them to `prices.ts`:
-// a sum from 10 000 ₽ is a price there, the gap between two machines, or stands in `quoted`.
-test('every sum in an article is a price from prices.ts or a quoted one', () => {
+// A sum from 10 000 ₽ on an article page is a price from the price files, a machine with its cab,
+// the gap between two of those, or stands in `quoted`.
+test('every sum in an article is a price from the price files or a quoted one', () => {
   const all = [...Object.values(prices), ...Object.values(versions)];
-  const known = new Set([...all, ...Object.values(attachments).flatMap((byModel) => Object.values(byModel).map((o) => o.price)).filter(Boolean)]);
-  for (const a of all) for (const b of all) known.add(Math.abs(a - b));
+  const known = new Set([...all, ...cabs, ...partPrices, ...Object.values(attachments).flatMap((byModel) => Object.values(byModel).map((o) => o.price)).filter(Boolean)]);
+  for (const a of [...all, ...cabs]) for (const b of [...all, ...cabs]) known.add(Math.abs(a - b));
   for (const { id } of articles) {
     const main = readFileSync(join('dist', id, 'index.html'), 'utf8').replace(/&nbsp;|\s/g, ' ').match(/<main[\s\S]*<\/main>/)[0];
     for (const [, sum] of main.matchAll(/(\d[\d ]*\d) ₽/g)) {
@@ -214,6 +213,34 @@ test('the machines are not promised in Sochi, and the phone is the only contact'
   }
 });
 
+// Machines and attachments: src/data/prices.ts. Spare parts: src/data/parts.json. A text takes a price
+// as a variable: `rub(machines.r15)` in code, `{{r15}}` in Markdown. Only sums quoted from outside are typed.
+test('no price is typed by hand outside the price files', () => {
+  const files = readdirSync('src', { recursive: true }).filter((f) => /\.(astro|ts|mjs|md|mdx)$/.test(f) && f !== join('data', 'prices.ts'));
+  for (const file of files) {
+    const allowed = quoted[file.replace(/\\/g, '/').replace(/^content\/pages\/|\.md$/g, '')] ?? [];
+    for (const [typed, digits] of readFileSync(join('src', file), 'utf8').matchAll(/(\d(?:[\d \u00a0]|&nbsp;)*) ?(?:₽|руб|тыс\. ?р|млн ?р)/g)) {
+      const n = Number(digits.replace(/\D/g, ''));
+      assert.ok(allowed.includes(n), `${file}: "${typed}" is typed by hand, take it from prices.ts or parts.ts`);
+    }
+  }
+});
+
+test('every spare part has one price, from the price list or rippa.group', () => {
+  const { asOf, parts } = JSON.parse(readFileSync('src/data/parts.json', 'utf8'));
+  assert.match(asOf, /^\d\d\.\d\d\.\d{4}$/);
+  assert.ok(parts.length > 100);
+  for (const p of parts) {
+    assert.ok(Number.isInteger(p.price) && p.price > 0, p.name);
+    assert.ok(['price list', 'rippa.group'].includes(p.priceFrom), p.name);
+  }
+  assert.equal(new Set(parts.map((p) => p.name)).size, parts.length, 'names are unique');
+});
+
+test('no price variable is left unfilled', () => {
+  for (const page of pages) assert.doesNotMatch(readFileSync(join('dist', page), 'utf8'), /\{\{/, page);
+});
+
 // Yandex takes only 16, 32 or 120 px icons (or SVG) and may pick any rel="icon" it finds.
 test('the favicon is the Rippa mark on opaque white, in the sizes Yandex accepts', async () => {
   for (const [file, size] of [['favicon-120.png', 120], ['apple-touch-icon.png', 180]]) {
@@ -328,7 +355,7 @@ for (const { id, title, description, h1, kind } of articles) {
       assert.deepEqual([offers.lowPrice, offers.highPrice, offers.offerCount], [Math.min(...offers.offers.map((o) => o.price)), Math.max(...offers.offers.map((o) => o.price)), offers.offers.length]);
     } else {
       const article = data.find((d) => d['@type'] === 'Article');
-      assert.deepEqual([article.headline, article.publisher.name], [h1, 'Официальный дилер Rippa в Большом Сочи и Абхазии']);
+      assert.deepEqual([article.headline.replace(/\u00a0/g, ' '), article.publisher.name], [h1, 'Официальный дилер Rippa в Большом Сочи и Абхазии']);
       assert.match(article.datePublished, /^\d{4}-\d{2}-\d{2}$/);
     }
     assert.ok(!data.some((d) => d['@type'] === 'FAQPage'), 'questions stay visible text');
