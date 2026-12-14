@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro check && astro build",
     "preview": "astro preview",
-    "test": "node --test"
+    "test": "node --test",
+    "parts": "node scripts/fetch-parts.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.6",

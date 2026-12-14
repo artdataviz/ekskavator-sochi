@@ -1,0 +1,2986 @@
+{
+  "source": "https://rippa.group/zapchasti/",
+  "asOf": "11.12.2026",
+  "parts": [
+    {
+      "sku": "LP0111080035",
+      "name": "Бак охлаждающей жидкости Р13/Р18/Р22",
+      "slug": "bak-okhlazhdayushchei-zhidkosti-r13-r18-r22",
+      "category": "Двигатель",
+      "price": 1100,
+      "inStock": true,
+      "fits": [
+        "R13",
+        "R18",
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP011109078-01",
+      "name": "Бокорез ковша левый Р10/Р13/Р15",
+      "slug": "bokorez-kovsha-levyi-r10-r13-r15",
+      "category": "Другое",
+      "price": 1500,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP011109078-02",
+      "name": "Бокорез ковша правый Р10/Р13/Р15",
+      "slug": "bokorez-kovsha-pravyi-r10-r13-r15",
+      "category": "Другое",
+      "price": 1500,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0115020229",
+      "name": "БРС Р10/Р13/Р15/Р18",
+      "slug": "brs-r13-r15-r18",
+      "category": "Гидравлика",
+      "price": 2000,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15",
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0115030057",
+      "name": "БРС Р32",
+      "slug": "brs-r32",
+      "category": "Гидравлика",
+      "price": 2000,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0116012543",
+      "name": "Быстросъем 3/8 Р18",
+      "slug": "bystrosem-3-8-r18",
+      "category": "Гидравлика",
+      "price": 2990,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "lp0106040077",
+      "name": "Датчик давления Р18/Р22/Р32",
+      "slug": "datchik-davleniya-dlya-izobrazheniya-zadnego-khoda-r18-r22-r32",
+      "category": "Электрика",
+      "price": 3500,
+      "inStock": true,
+      "fits": [
+        "R18",
+        "R22",
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0111020211",
+      "name": "Датчик температуры охлаждающей жидкости Z482",
+      "slug": "datchik-temperatury-okhlazhdayushchei-zhidkosti-z482",
+      "category": "Электрика",
+      "price": 2990,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP011109181",
+      "name": "Датчик температуры Р10",
+      "slug": "datchik-temperatury-r10",
+      "category": "Электрика",
+      "price": 1990,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0111020014",
+      "name": "Датчик температуры жидкости Р18/Р22",
+      "slug": "datchik-temperatury-zhidkosti-r18-r22",
+      "category": "Электрика",
+      "price": 2500,
+      "inStock": true,
+      "fits": [
+        "R18",
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP0111040007",
+      "name": "Датчик уровня масла Р15",
+      "slug": "datchik-urovnya-masla-r15",
+      "category": "Электрика",
+      "price": 3700,
+      "inStock": true,
+      "fits": [
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0111080045",
+      "name": "Датчик уровня топлива Р10, арт. LP0111080045",
+      "slug": "datchik-urovnya-topliva-r10-art-lp0111080045",
+      "category": "Электрика",
+      "price": 2490,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0115021277",
+      "name": "Делитель гидролинии Р10/Р13/Р18/Р32",
+      "slug": "delitel-gidrolinii-r10-r13-r18-r32",
+      "category": "Гидравлика",
+      "price": 3000,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R18",
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP1008010246-007",
+      "name": "Дверной замок кабины Р32",
+      "slug": "dvernoi-zamok-kabiny-r32",
+      "category": "Кабина и навес",
+      "price": 3490,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0103040007",
+      "name": "Двигатель 192F Р10",
+      "slug": "dvigatel-192f-r10",
+      "category": "Двигатель",
+      "price": 59900,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0103020005",
+      "name": "Двигатель Кубота (Kubota) Р10 Z482",
+      "slug": "dvigatel-kubota-kubota-r10-z482",
+      "category": "Двигатель",
+      "price": 279200,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0103020003",
+      "name": "Двигатель Р13/Р15 D722",
+      "slug": "dvigatel-r13-r15-d722",
+      "category": "Двигатель",
+      "price": 331300,
+      "inStock": true,
+      "fits": [
+        "R13",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0103020002",
+      "name": "Двигатель Р18 D902",
+      "slug": "dvigatel-r18-d902",
+      "category": "Двигатель",
+      "price": 320300,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0103020004",
+      "name": "Двигатель Р32 V1505",
+      "slug": "dvigatel-r32-v1505",
+      "category": "Двигатель",
+      "price": 446200,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0115030080",
+      "name": "Джойстик левый Р13/Р15/Р18/Р22/Р32",
+      "slug": "dzhoistik-levyi-r13-r15-r18-r22-r32",
+      "category": "Управление",
+      "price": 10900,
+      "inStock": true,
+      "fits": [
+        "R13",
+        "R15",
+        "R18",
+        "R22",
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0115030011",
+      "name": "Джойстик отвала Р15",
+      "slug": "dzhoistik-otvala-r15",
+      "category": "Управление",
+      "price": 8700,
+      "inStock": true,
+      "fits": [
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0115030079",
+      "name": "Джойстик правый Р13/Р15/Р18/Р22/Р32",
+      "slug": "dzhoistik-pravyi-r13-r15-r18-r22-r32",
+      "category": "Управление",
+      "price": 10900,
+      "inStock": true,
+      "fits": [
+        "R13",
+        "R15",
+        "R18",
+        "R22",
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0115030072",
+      "name": "Джойстик управления отвала и гусениц Р18",
+      "slug": "dzhoistik-upravleniya-otvala-i-gusenits-r18",
+      "category": "Управление",
+      "price": 15100,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0111080497",
+      "name": "Джойстики комплект Р10",
+      "slug": "dzhoistiki-komplekt-r10",
+      "category": "Управление",
+      "price": 3000,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0115030069",
+      "name": "Фильтр гидравлический Р10 192F/Z482",
+      "slug": "filtr-gidravlicheskii-r10-192f-z482",
+      "category": "Фильтры",
+      "price": 2500,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0115030044",
+      "name": "Фильтр гидравлический Р13",
+      "slug": "filtr-gidravlicheskii-r13",
+      "category": "Фильтры",
+      "price": 2200,
+      "inStock": true,
+      "fits": [
+        "R13"
+      ]
+    },
+    {
+      "sku": "LP0111050003",
+      "name": "Фильтр гидравлический РС03/РС04/РС07",
+      "slug": "filtr-gidravlicheskii-rs03-rs04-rs07",
+      "category": "Фильтры",
+      "price": 900,
+      "inStock": true,
+      "fits": [
+        "RS03",
+        "RS04"
+      ]
+    },
+    {
+      "sku": "LP0116031811",
+      "name": "Фильтр масляный 192F",
+      "slug": "filtr-maslyanyi-192f",
+      "category": "Фильтры",
+      "price": 400,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0111020180",
+      "name": "Фильтр масляный Р10/Р13/Р15/Р18",
+      "slug": "filtr-maslyanyi-r10-r13-r15-r18",
+      "category": "Фильтры",
+      "price": 2900,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15",
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP011109344",
+      "name": "Фильтр топливный грубой очистки Р10 192F",
+      "slug": "filtr-toplivnyi-gruboi-ochistki-r10-192f",
+      "category": "Фильтры",
+      "price": 500,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0111020179",
+      "name": "Фильтр топливный Р10/Р13/Р15/Р18/Р22/Р32, арт. LP0111020179",
+      "slug": "filtr-toplivnyi-r10-r13-r15-r18-r22-r32-art-lp0111020179",
+      "category": "Фильтры",
+      "price": 3000,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15",
+        "R18",
+        "R22",
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0115030049",
+      "name": "Фильтр топливный вводный Р13/Р15/Р22/Р32",
+      "slug": "filtr-toplivnyi-vvodnyi-r13-r15-r22-r32",
+      "category": "Фильтры",
+      "price": 5500,
+      "inStock": true,
+      "fits": [
+        "R13",
+        "R15",
+        "R22",
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0116020004",
+      "name": "Фильтр воздушный Р10 192F",
+      "slug": "filtr-vozdushnyi-r10",
+      "category": "Фильтры",
+      "price": 800,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0111010004",
+      "name": "Фильтр воздушный Р10КБТ/Р13/Р15/Р18",
+      "slug": "filtr-vozdushnyi-r10kbt-r13-r15-r18",
+      "category": "Фильтры",
+      "price": 1500,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15",
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0111010008",
+      "name": "Фильтр воздушный Р32",
+      "slug": "filtr-vozdushnyi-r32",
+      "category": "Фильтры",
+      "price": 1600,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0111050005",
+      "name": "Фильтр высокого давления РС06",
+      "slug": "filtr-vysokogo-davleniya-rs06",
+      "category": "Фильтры",
+      "price": 4100,
+      "inStock": true,
+      "fits": [
+        "RS06"
+      ]
+    },
+    {
+      "sku": "LP0111020061",
+      "name": "Форсунка Р10С",
+      "slug": "forsunka-r10s",
+      "category": "Двигатель",
+      "price": 3100,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0116030705",
+      "name": "Генератор Р10 192F",
+      "slug": "generator-r10-192f",
+      "category": "Электрика",
+      "price": 5900,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0115040050",
+      "name": "Гидравлический бак Р10",
+      "slug": "gidravlicheskii-bak-r10",
+      "category": "Гидравлика",
+      "price": 13600,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0116020011",
+      "name": "Гидравлический фильтр Р15/Р18/Р22",
+      "slug": "gidravlicheskii-filtr-r15-r18-r22",
+      "category": "Фильтры",
+      "price": 2300,
+      "inStock": true,
+      "fits": [
+        "R15",
+        "R18",
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP0101020023",
+      "name": "Гидравлический насос Р18",
+      "slug": "gidravlicheskii-nasos-r18",
+      "category": "Гидравлика",
+      "price": 49900,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0602040022",
+      "name": "Гидроаккумулятор Р15",
+      "slug": "gidroakkumulyator-r15",
+      "category": "Гидравлика",
+      "price": 20800,
+      "inStock": true,
+      "fits": [
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0115040099",
+      "name": "Гидробак Р10",
+      "slug": "gidrobak-r10",
+      "category": "Гидравлика",
+      "price": 10800,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0115040110",
+      "name": "Гидробак Р13",
+      "slug": "gidrobak-r13",
+      "category": "Гидравлика",
+      "price": 11800,
+      "inStock": true,
+      "fits": [
+        "R13"
+      ]
+    },
+    {
+      "sku": "LP0115040073",
+      "name": "Гидробак Р15",
+      "slug": "gidrobak-r15",
+      "category": "Гидравлика",
+      "price": 12200,
+      "inStock": true,
+      "fits": [
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0115040111",
+      "name": "Гидробак Р18",
+      "slug": "gidrobak-r18",
+      "category": "Гидравлика",
+      "price": 8900,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0115040098",
+      "name": "Гидробак Р32",
+      "slug": "gidrobak-r32",
+      "category": "Гидравлика",
+      "price": 12500,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0101010001",
+      "name": "Гидронасос Р10С 192F",
+      "slug": "gidronasos-r10s-192f",
+      "category": "Гидравлика",
+      "price": 7500,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0101010021",
+      "name": "Гидронасос Р13",
+      "slug": "gidronasos-r13",
+      "category": "Гидравлика",
+      "price": 22000,
+      "inStock": true,
+      "fits": [
+        "R13"
+      ]
+    },
+    {
+      "sku": "LP0101010025",
+      "name": "Гидронасос Р15",
+      "slug": "gidronasos-r15",
+      "category": "Гидравлика",
+      "price": 31400,
+      "inStock": true,
+      "fits": [
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0101020002",
+      "name": "Гидронасос Р18, арт. LP0101020002",
+      "slug": "gidronasos-r18-art-lp0101020002",
+      "category": "Гидравлика",
+      "price": 48400,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0101020020",
+      "name": "Гидронасос Р18, арт. LP0101020020",
+      "slug": "gidronasos-r18-art-lp0101020020",
+      "category": "Гидравлика",
+      "price": 40600,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0101020005",
+      "name": "Гидронасос Р32",
+      "slug": "gidronasos-r32",
+      "category": "Гидравлика",
+      "price": 65700,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP00602010025",
+      "name": "Гидронасос РС03",
+      "slug": "gidronasos-rs03",
+      "category": "Гидравлика",
+      "price": 44900,
+      "inStock": true,
+      "fits": [
+        "RS03"
+      ]
+    },
+    {
+      "sku": "LP0101030084",
+      "name": "Гидрораспределитель Р18",
+      "slug": "gidroraspredelitel-r18",
+      "category": "Гидравлика",
+      "price": 80100,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0101030066",
+      "name": "Гидрораспределитель Р22",
+      "slug": "gidroraspredelitel-r22",
+      "category": "Гидравлика",
+      "price": 81100,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP0101030020",
+      "name": "Гидрораспределитель Р32",
+      "slug": "gidroraspredelitel-r32",
+      "category": "Гидравлика",
+      "price": 75600,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0115010009",
+      "name": "Гидроцилиндр ковша 3й, обычная стрела Р10",
+      "slug": "gidrotsilindr-kovsha-3i-obychnaya-strela-r10",
+      "category": "Гидравлика",
+      "price": 9000,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0115010208",
+      "name": "Гидроцилиндр ковша 3й, поворотная стрела Р10С/Р13/Р15",
+      "slug": "gidrotsilindr-kovsha-3i-povorotnaya-strela-r10s-r13-r15",
+      "category": "Гидравлика",
+      "price": 10100,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0115010026",
+      "name": "Гидроцилиндр ковша 3й Р18",
+      "slug": "gidrotsilindr-kovsha-3i-r18",
+      "category": "Гидравлика",
+      "price": 10800,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0115010140",
+      "name": "Гидроцилиндр ковша 3й Р32",
+      "slug": "gidrotsilindr-kovsha-3i-r32",
+      "category": "Гидравлика",
+      "price": 19300,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0115010147",
+      "name": "Гидроцилиндр ковша Р22",
+      "slug": "gidrotsilindr-kovsha-r22",
+      "category": "Гидравлика",
+      "price": 14500,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP0115010060",
+      "name": "Гидроцилиндр отвала длинный, раздвижное шасси Р10С/Р13/Р15",
+      "slug": "gidrotsilindr-otvala-dlinnyi-razdvizhnoe-shassi-r10s-r13-r15",
+      "category": "Гидравлика",
+      "price": 7400,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0115010010",
+      "name": "Гидроцилиндр отвала короткий, обычное шасси Р10",
+      "slug": "gidrotsilindr-otvala-korotkii-obychnoe-shassi-r10",
+      "category": "Гидравлика",
+      "price": 6600,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0115010029",
+      "name": "Гидроцилиндр отвала Р18/Р22",
+      "slug": "gidrotsilindr-otvala-r18-r22",
+      "category": "Гидравлика",
+      "price": 16700,
+      "inStock": true,
+      "fits": [
+        "R18",
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP0115010149",
+      "name": "Гидроцилиндр отвала Р22",
+      "slug": "gidrotsilindr-otvala-r22",
+      "category": "Гидравлика",
+      "price": 16600,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP0115010144",
+      "name": "Гидроцилиндр отвала Р32",
+      "slug": "gidrotsilindr-otvala-r32",
+      "category": "Гидравлика",
+      "price": 16700,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0115010018",
+      "name": "Гидроцилиндр поворота стрелы Р10С",
+      "slug": "gidrotsilindr-povorota-strely-r10s",
+      "category": "Гидравлика",
+      "price": 10900,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0115010036",
+      "name": "Гидроцилиндр поворота стрелы Р18, арт. LP0115010036",
+      "slug": "gidrotsilindr-povorota-strely-r18-art-lp0115010036",
+      "category": "Гидравлика",
+      "price": 11200,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0115010086",
+      "name": "Гидроцилиндр раздвижного шасси Р10С/Р15",
+      "slug": "gidrotsilindr-razdvizhnogo-shassi-r10s-r15",
+      "category": "Гидравлика",
+      "price": 10200,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0115010032",
+      "name": "Гидроцилиндр раздвижного шасси Р18",
+      "slug": "gidrotsilindr-razdvizhnogo-shassi-r18",
+      "category": "Гидравлика",
+      "price": 9900,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0115010207",
+      "name": "Гидроцилиндр руки 2й, поворотная стрела Р10С/Р13/Р15",
+      "slug": "gidrotsilindr-ruki-2i-povorotnaya-strela-r10s-r13-r15",
+      "category": "Гидравлика",
+      "price": 9600,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0115010062",
+      "name": "Гидроцилиндр рукояти 2й без защиты Р10/Р13/Р15",
+      "slug": "gidrotsilindr-rukoyati-2i-bez-zashchity-r10-r13-r15",
+      "category": "Гидравлика",
+      "price": 11200,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0115010008",
+      "name": "Гидроцилиндр рукояти 2й, обычная стрела Р10",
+      "slug": "gidrotsilindr-rukoyati-2i-obychnaya-strela-r10",
+      "category": "Гидравлика",
+      "price": 9200,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0115010033",
+      "name": "Гидроцилиндр рукояти 2й Р18",
+      "slug": "gidrotsilindr-rukoyati-2i-r18",
+      "category": "Гидравлика",
+      "price": 11900,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0115010142",
+      "name": "Гидроцилиндр рукояти 2й Р32",
+      "slug": "gidrotsilindr-rukoyati-2i-r32",
+      "category": "Гидравлика",
+      "price": 24400,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0115010146",
+      "name": "Гидроцилиндр рукояти Р22",
+      "slug": "gidrotsilindr-rukoyati-r22",
+      "category": "Гидравлика",
+      "price": 17800,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP0115010007",
+      "name": "Гидроцилиндр стрелы 1й, обычная стрела Р10",
+      "slug": "gidrotsilindr-strely-1i-obychnaya-strela-r10",
+      "category": "Гидравлика",
+      "price": 10400,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0115010206",
+      "name": "Гидроцилиндр стрелы 1й, поворотная стрела Р10/Р15",
+      "slug": "gidrotsilindr-strely-1i-povorotnaya-strela-r10-r15",
+      "category": "Гидравлика",
+      "price": 10600,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0115010061",
+      "name": "Гидроцилиндр стрелы 1й Р13",
+      "slug": "gidrotsilindr-strely-1i-r13",
+      "category": "Гидравлика",
+      "price": 9900,
+      "inStock": true,
+      "fits": [
+        "R13"
+      ]
+    },
+    {
+      "sku": "LP0115010037",
+      "name": "Гидроцилиндр стрелы 1й Р18",
+      "slug": "gidrotsilindr-strely-1i-r18",
+      "category": "Гидравлика",
+      "price": 13400,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0115010141",
+      "name": "Гидроцилиндр стрелы 1й Р32",
+      "slug": "gidrotsilindr-strely-1i-r32",
+      "category": "Гидравлика",
+      "price": 23900,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0115010145",
+      "name": "Гидроцилиндр стрелы Р22",
+      "slug": "gidrotsilindr-strely-r22",
+      "category": "Гидравлика",
+      "price": 21700,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP0114010141",
+      "name": "Глушитель Р13",
+      "slug": "glushitel-r13",
+      "category": "Двигатель",
+      "price": 9300,
+      "inStock": true,
+      "fits": [
+        "R13"
+      ]
+    },
+    {
+      "sku": "LP0114010056",
+      "name": "Глушитель Р15",
+      "slug": "glushitel-r15",
+      "category": "Двигатель",
+      "price": 9600,
+      "inStock": true,
+      "fits": [
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0114010161",
+      "name": "Глушитель Р18/Р22, арт. LP0114010161",
+      "slug": "glushitel-r18-r22-art-lp0114010161",
+      "category": "Двигатель",
+      "price": 5900,
+      "inStock": true,
+      "fits": [
+        "R18",
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP0114010005",
+      "name": "Глушитель Р319",
+      "slug": "glushitel-r319",
+      "category": "Двигатель",
+      "price": 4500,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0114010040",
+      "name": "Глушитель Р32",
+      "slug": "glushitel-r32",
+      "category": "Двигатель",
+      "price": 8900,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0102110002",
+      "name": "Гусеница Р10 180×72×37",
+      "slug": "gusenitsa-r10-180-72-37",
+      "category": "Ходовая и поворот",
+      "price": 14100,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0102110003",
+      "name": "Гусеница Р13/Р15",
+      "slug": "gusenitsa-r13-r15",
+      "category": "Ходовая и поворот",
+      "price": 17100,
+      "inStock": true,
+      "fits": [
+        "R13",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0102110003",
+      "name": "Гусеница Р13/Р15 230X72X41",
+      "slug": "gusenitsa-r13-r15-230x72x41",
+      "category": "Ходовая и поворот",
+      "price": 17100,
+      "inStock": true,
+      "fits": [
+        "R13",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0102110006",
+      "name": "Гусеница Р18",
+      "slug": "gusenitsa-r18",
+      "category": "Ходовая и поворот",
+      "price": 29100,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0102020019",
+      "name": "Ходовой мотор 4K-315 обычное шасси Р10С",
+      "slug": "khodovoi-motor-4k-315-obychnoe-shassi-r10s",
+      "category": "Ходовая и поворот",
+      "price": 20200,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0102020020",
+      "name": "Ходовой мотор Р13",
+      "slug": "khodovoi-motor-r13",
+      "category": "Ходовая и поворот",
+      "price": 44100,
+      "inStock": true,
+      "fits": [
+        "R13"
+      ]
+    },
+    {
+      "sku": "LP0102020018",
+      "name": "Ходовой мотор Р18/Р22",
+      "slug": "khodovoi-motor-r18-r22",
+      "category": "Ходовая и поворот",
+      "price": 93700,
+      "inStock": true,
+      "fits": [
+        "R18",
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP0102020006",
+      "name": "Ходовой мотор Р32",
+      "slug": "khodovoi-motor-r32",
+      "category": "Ходовая и поворот",
+      "price": 99100,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0102020023",
+      "name": "Ходовой мотор WDM-300 раздвижное шасси Р10СТ/Р15",
+      "slug": "khodovoi-motor-wdm-300-razdvizhnoe-shassi-r10st-r15",
+      "category": "Ходовая и поворот",
+      "price": 30600,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0113040016",
+      "name": "Хомут резиновый для шланга Р10/Р15/Р18/Р22/Р32",
+      "slug": "khomut-rezinovyi-dlya-shlanga-r10-r15-r18-r22-r32",
+      "category": "Гидравлика",
+      "price": 200,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R15",
+        "R18",
+        "R22",
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0111080210",
+      "name": "Хомут трубопровода Р22/Р32",
+      "slug": "khomut-truboprovoda-r22-r32",
+      "category": "Гидравлика",
+      "price": 300,
+      "inStock": true,
+      "fits": [
+        "R22",
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0111020010",
+      "name": "Клапан односторонний Р10/Р13/Р15/Р18/Р22/Р32",
+      "slug": "klapan-odnostoronnii-r10-r13-r15-r18-r22-r32",
+      "category": "Гидравлика",
+      "price": 700,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15",
+        "R18",
+        "R22",
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0116010048",
+      "name": "Клема АКБ",
+      "slug": "klema-akb",
+      "category": "Электрика",
+      "price": 1300,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0116030172",
+      "name": "Коленчатый вал 192F",
+      "slug": "kolenchatyi-val-192f",
+      "category": "Двигатель",
+      "price": 11500,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0116011174",
+      "name": "Колпачки клем АКБ",
+      "slug": "kolpachki-klem-akb",
+      "category": "Электрика",
+      "price": 500,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0102010001",
+      "name": "Колпачок 192F",
+      "slug": "kolpachok-192f",
+      "category": "Двигатель",
+      "price": 3300,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0112010019",
+      "name": "Защита венца Р10/Р13/Р15",
+      "slug": "koltsa-rezinovye-zashchitnye-dlya-ekskavatora",
+      "category": "Другое",
+      "price": 4900,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0116030473",
+      "name": "Комплект уплотнительных колец гидроцилиндра ковша 3й, обычная стрела Р10",
+      "slug": "komplekt-uplotnitelnykh-kolets-gidrotsilindra-kovsha-3i-obychnaya-strela-r10",
+      "category": "Гидравлика",
+      "price": 3000,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0116031360",
+      "name": "Комплект уплотнительных колец гидроцилиндра ковша 3й, поворотная стрела Р10С/Р13/Р15",
+      "slug": "komplekt-uplotnitelnykh-kolets-gidrotsilindra-kovsha-3i-povorotnaya-strela-r10s",
+      "category": "Гидравлика",
+      "price": 3000,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0116030476",
+      "name": "Комплект уплотнительных колец гидроцилиндра отвала короткий, обычное шасси Р10",
+      "slug": "komplekt-uplotnitelnykh-kolets-gidrotsilindra-otvala-korotkii-obychnoe-shassi-r1",
+      "category": "Гидравлика",
+      "price": 1800,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0116031754",
+      "name": "Комплект уплотнительных колец гидроцилиндра поворота стрелы Р10С",
+      "slug": "komplekt-uplotnitelnykh-kolets-gidrotsilindra-povorota-strely-r10s",
+      "category": "Гидравлика",
+      "price": 3000,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0116030608",
+      "name": "Комплект уплотнительных колец гидроцилиндра раздвижного шасси Р10С",
+      "slug": "komplekt-uplotnitelnykh-kolets-gidrotsilindra-razdvizhnogo-shassi-r10s",
+      "category": "Гидравлика",
+      "price": 3000,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0116031359",
+      "name": "Комплект уплотнительных колец гидроцилиндра руки 2й, поворотная стрела Р10С/Р13/Р15",
+      "slug": "komplekt-uplotnitelnykh-kolets-gidrotsilindra-ruki-2i-povorotnaya-strela-r10s-r1",
+      "category": "Гидравлика",
+      "price": 3000,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0116030475",
+      "name": "Комплект уплотнительных колец гидроцилиндра рукояти 2й, обычная стрела Р10",
+      "slug": "komplekt-uplotnitelnykh-kolets-gidrotsilindra-rukoyati-2i-obychnaya-strela-r10",
+      "category": "Гидравлика",
+      "price": 3000,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0116030474",
+      "name": "Комплект уплотнительных колец гидроцилиндра стрелы 1й, обычная стрела Р10",
+      "slug": "komplekt-uplotnitelnykh-kolets-gidrotsilindra-strely-1i-obychnaya-strela-r10",
+      "category": "Гидравлика",
+      "price": 3000,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0116031358",
+      "name": "Комплект уплотнительных колец гидроцилиндра стрелы 1й, поворотная стрела Р10С/Р13/Р15",
+      "slug": "komplekt-uplotnitelnykh-kolets-gidrotsilindra-strely-1i-povorotnaya-strela-r10s",
+      "category": "Гидравлика",
+      "price": 3000,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0102010039",
+      "name": "Корпус маховика Кубота (Kubota) D1703",
+      "slug": "korpus-makhovika-kubota-kubota-d1703",
+      "category": "Двигатель",
+      "price": 11500,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0102010032",
+      "name": "Корпус маховика Р32 Кубота (Kubota) V1505",
+      "slug": "korpus-makhovika-kubota-kubota-v1505",
+      "category": "Двигатель",
+      "price": 13800,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0111010005",
+      "name": "Корпус воздушного фильтра Р10/Р15, арт. LP0111010005",
+      "slug": "korpus-vozdushnogo-filtra-r10-r15-art-lp0111010005",
+      "category": "Фильтры",
+      "price": 2300,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP011603402",
+      "name": "Кожух джойстика левый Р15/Р18/Р22/Р32",
+      "slug": "kozhukh-dzhoistika-levyi-r15-r18-r22-r32",
+      "category": "Управление",
+      "price": 13500,
+      "inStock": true,
+      "fits": [
+        "R15",
+        "R18",
+        "R22",
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP1001030061-018",
+      "name": "Кронштейн правого джойстика Р10",
+      "slug": "kronshtein-pravogo-dzhoistika-r10",
+      "category": "Управление",
+      "price": 2490,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0109012272",
+      "name": "Крышка гидробака Р10",
+      "slug": "kryshka-gidrobaka-r10",
+      "category": "Гидравлика",
+      "price": 1200,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP1003050006-072",
+      "name": "Крышка клапана топливного бака Р10",
+      "slug": "kryshka-klapana-toplivnogo-baka-r10",
+      "category": "Двигатель",
+      "price": 11500,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0112014835",
+      "name": "Кулак поворотный Р10С",
+      "slug": "kulak-povorotnyi-r10s",
+      "category": "Другое",
+      "price": 21900,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP1008010117-023",
+      "name": "Левое нижнее стекло двери Р22",
+      "slug": "levoe-nizhnee-steklo-dveri-r22",
+      "category": "Кабина и навес",
+      "price": 10300,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP1008010117-024",
+      "name": "Левое верхнее стекло двери Р22",
+      "slug": "levoe-verkhnee-steklo-dveri-r22",
+      "category": "Кабина и навес",
+      "price": 7900,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP1008010117-025",
+      "name": "Левое заднее стекло Р22",
+      "slug": "levoe-zadnee-steklo-r22",
+      "category": "Кабина и навес",
+      "price": 5000,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP0115030005",
+      "name": "Левый джойстик Р13/Р15/Р18",
+      "slug": "levyi-dzhoistik-r13-r15-r18",
+      "category": "Управление",
+      "price": 11500,
+      "inStock": true,
+      "fits": [
+        "R13",
+        "R15",
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP1008010117-032",
+      "name": "Лобовое нижнее стекло Р22",
+      "slug": "lobovoe-nizhnee-steklo-r22",
+      "category": "Кабина и навес",
+      "price": 11300,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP1008010117-030",
+      "name": "Лобовое стекло верхнее Р22",
+      "slug": "lobovoe-steklo-verkhnee-r22",
+      "category": "Кабина и навес",
+      "price": 10800,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP1008010246-019",
+      "name": "Лобовое стекло верхнее Р32",
+      "slug": "lobovoe-steklo-verkhnee-r32",
+      "category": "Кабина и навес",
+      "price": 15600,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0111020209",
+      "name": "Лопасть вентилятора Р22",
+      "slug": "lopast-ventilyatora-r22",
+      "category": "Двигатель",
+      "price": 3700,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP0101030062",
+      "name": "Модуль гидрораспределителя левый Р10",
+      "slug": "modul-gidroraspredelitelya-levyi-r10",
+      "category": "Гидравлика",
+      "price": 16700,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0102010040",
+      "name": "Муфта Кубота (Kubota) D1703",
+      "slug": "mufta-kubota-kubota-d1703",
+      "category": "Двигатель",
+      "price": 12600,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0102010080",
+      "name": "Муфта Кубота (Kubota) V1505",
+      "slug": "mufta-kubota-kubota-v1505",
+      "category": "Двигатель",
+      "price": 8700,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0102010030",
+      "name": "Муфта Р10",
+      "slug": "mufta-r10",
+      "category": "Двигатель",
+      "price": 3300,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0115010183",
+      "name": "Набор уплотнительных колец цилиндра рукояти",
+      "slug": "nabor-uplotnitelnykh-kolets-tsilindra-rukoyati",
+      "category": "Гидравлика",
+      "price": 3000,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0115010180",
+      "name": "Набор уплотнительных колец цилиндра стрелы",
+      "slug": "nabor-uplotnitelnykh-kolets-tsilindra-strely",
+      "category": "Гидравлика",
+      "price": 3000,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0111080487",
+      "name": "Гофра рычага управления Р13",
+      "slug": "nakladka-rychaga-upravleniya-r13",
+      "category": "Управление",
+      "price": 700,
+      "inStock": true,
+      "fits": [
+        "R13"
+      ]
+    },
+    {
+      "sku": "LP0101010004",
+      "name": "Насос Кубота (Kubota) Р10 Z482",
+      "slug": "nasos-kubota-kubota-r10-z482",
+      "category": "Гидравлика",
+      "price": 9400,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0102070004",
+      "name": "Натяжное колесо Р18",
+      "slug": "natyazhitel-gusenitsy-r18-art-lp0102070004",
+      "category": "Ходовая и поворот",
+      "price": 15200,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0102070009",
+      "name": "Натяжитель гусеницы Р18",
+      "slug": "natyazhitel-gusenitsy-r18-art-lp0102070009",
+      "category": "Ходовая и поворот",
+      "price": 12900,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0102070013",
+      "name": "Натяжитель гусеницы Р22",
+      "slug": "natyazhitel-gusenitsy-r22-art-lp0102070013",
+      "category": "Ходовая и поворот",
+      "price": 19900,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP0102070014",
+      "name": "Натяжное колесо Р22",
+      "slug": "natyazhitel-gusenitsy-r22-art-lp0102070014",
+      "category": "Ходовая и поворот",
+      "price": 7900,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP0102070012",
+      "name": "Натяжитель гусеницы Р32",
+      "slug": "natyazhitel-gusenitsy-r32",
+      "category": "Ходовая и поворот",
+      "price": 9300,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0102070008",
+      "name": "Натяжитель в сборе Р15",
+      "slug": "natyazhitel-v-sbore-r15",
+      "category": "Ходовая и поворот",
+      "price": 14900,
+      "inStock": true,
+      "fits": [
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0102070002",
+      "name": "Натяжное колесо Р10/Р13/Р15",
+      "slug": "natyazhnoe-koleso-r10-r13-r15",
+      "category": "Ходовая и поворот",
+      "price": 8600,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0102070001",
+      "name": "Натяжное колесо Р32",
+      "slug": "natyazhnoe-koleso-r32",
+      "category": "Ходовая и поворот",
+      "price": 18800,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0102070016",
+      "name": "Натяжной стержень Р10 Z482/Р13/Р15",
+      "slug": "natyazhnoi-sterzhen-r10-z482-r13-r15",
+      "category": "Ходовая и поворот",
+      "price": 1800,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0107021895",
+      "name": "Нижний палец поворотной стрелы с точкой смазки Р10",
+      "slug": "nizhnii-palets-povorotnoi-strely-s-tochkoi-smazki-r10",
+      "category": "Стрела и рукоять",
+      "price": 1700,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0115030016",
+      "name": "Одноножный клапан Р18/Р22/Р32",
+      "slug": "odnonozhnyi-klapan-r18-r22-r32",
+      "category": "Гидравлика",
+      "price": 9800,
+      "inStock": true,
+      "fits": [
+        "R18",
+        "R22",
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP1002020023-002",
+      "name": "Односкоростной клапан, ходового мотора Р15",
+      "slug": "odnoskorostnoi-klapan-khodovogo-motora-r15",
+      "category": "Ходовая и поворот",
+      "price": 2200,
+      "inStock": true,
+      "fits": [
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0115030031",
+      "name": "Односторонний клапан",
+      "slug": "odnostoronnii-klapan",
+      "category": "Гидравлика",
+      "price": 2100,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0102040003",
+      "name": "Опорно-поворотный подшипник Р18",
+      "slug": "oporno-povorotnyi-podshipnik-r18",
+      "category": "Ходовая и поворот",
+      "price": 44900,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0102060009",
+      "name": "Опорные катки Р22",
+      "slug": "opornye-katki-r22",
+      "category": "Ходовая и поворот",
+      "price": 7600,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP0102060004",
+      "name": "Опорные катки Р32",
+      "slug": "opornye-katki-r32",
+      "category": "Ходовая и поворот",
+      "price": 9400,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0102060002",
+      "name": "Опорный каток Р18",
+      "slug": "opornyi-katok-r18",
+      "category": "Ходовая и поворот",
+      "price": 9000,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0112013988",
+      "name": "Отвал Р18",
+      "slug": "otval-r18",
+      "category": "Стрела и рукоять",
+      "price": 34900,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0107021539",
+      "name": "Палец 1го гидроцилиндра поворотной стрелы с точкой смазки Р10С",
+      "slug": "palets-1go-gidrotsilindra-povorotnoi-strely-s-tochkoi-smazki-r10s",
+      "category": "Гидравлика",
+      "price": 1500,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0107021006",
+      "name": "Палец 25Ø Р10/Р13/Р15",
+      "slug": "palets-25-r10-r13-r15",
+      "category": "Стрела и рукоять",
+      "price": 900,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP02080075",
+      "name": "Палец прижимной гидравлический Р10/Р13/Р15",
+      "slug": "palets-prizhimnoi-gidravlicheskii-r10-r13-r15",
+      "category": "Стрела и рукоять",
+      "price": 11300,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP02080110",
+      "name": "Палец прижимной гидравлический Р18",
+      "slug": "palets-prizhimnoi-gidravlicheskii-r18",
+      "category": "Стрела и рукоять",
+      "price": 16100,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP02080108",
+      "name": "Палец прижимной гидравлический Р22",
+      "slug": "palets-prizhimnoi-gidravlicheskii-r22",
+      "category": "Стрела и рукоять",
+      "price": 19900,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP02080107",
+      "name": "Палец прижимной гидравлический Р32",
+      "slug": "palets-prizhimnoi-gidravlicheskii-r32",
+      "category": "Стрела и рукоять",
+      "price": 21000,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0115030052",
+      "name": "Педаль левая Р15/Р18/Р22/Р32",
+      "slug": "pedal-levaya-r15-r18-r22-r32",
+      "category": "Управление",
+      "price": 3700,
+      "inStock": true,
+      "fits": [
+        "R15",
+        "R18",
+        "R22",
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0117020014",
+      "name": "Педаль Р10",
+      "slug": "pedal-r10",
+      "category": "Управление",
+      "price": 2500,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0111080474",
+      "name": "Петля Р10",
+      "slug": "petlya-r10",
+      "category": "Кабина и навес",
+      "price": 5000,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP011109549",
+      "name": "Подлокотник Р10",
+      "slug": "podlokotnik-r10",
+      "category": "Кабина и навес",
+      "price": 1700,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0111020020",
+      "name": "Подушка двигателя Р10",
+      "slug": "podushka-dvigatelya-r10",
+      "category": "Двигатель",
+      "price": 500,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0111020035",
+      "name": "Подушка виброизолятор двигателя Р13/Р15/Р22",
+      "slug": "podushka-vibroizolyator-dvigatelya-r13-r15-r22",
+      "category": "Двигатель",
+      "price": 1500,
+      "inStock": true,
+      "fits": [
+        "R13",
+        "R15",
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP1003020005-071",
+      "name": "Помпа Кубота Р10 (водяной насос)",
+      "slug": "pompa-kubota-vodyanoi-nasos",
+      "category": "Двигатель",
+      "price": 6900,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0116030239",
+      "name": "Поршень для двигателя 192F",
+      "slug": "porshen-dlya-dvigatelya-192f",
+      "category": "Двигатель",
+      "price": 3500,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0116030175",
+      "name": "Поршневые кольца 192F",
+      "slug": "porshnevye-koltsa-192f",
+      "category": "Двигатель",
+      "price": 2500,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0102050005",
+      "name": "Поворотная муфта не раздвижного шасси Р10",
+      "slug": "povorotnaya-mufta-ne-razdvizhnogo-shassi-r10",
+      "category": "Ходовая и поворот",
+      "price": 11800,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0102050002",
+      "name": "Поворотная муфта Р10СТ/Р13/Р15/Р18",
+      "slug": "povorotnaya-mufta-r10st-r13-r15-r18",
+      "category": "Ходовая и поворот",
+      "price": 17900,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15",
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0102030001",
+      "name": "Поворотный двигатель Р10/Р13/Р15",
+      "slug": "povorotnyi-dvigatel-r10-r13-r15",
+      "category": "Ходовая и поворот",
+      "price": 10200,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0102050006",
+      "name": "Поворотный мотор Р10СТ/Р13/Р15/Р18",
+      "slug": "povorotnyi-motor-r10st-r13-r15-r18",
+      "category": "Ходовая и поворот",
+      "price": 12700,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15",
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0102030008",
+      "name": "Поворотный мотор Р18, арт. LP0102030008",
+      "slug": "povorotnyi-motor-r18-art-lp0102030008",
+      "category": "Ходовая и поворот",
+      "price": 41500,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0102030009",
+      "name": "Поворотный мотор Р22",
+      "slug": "povorotnyi-motor-r22",
+      "category": "Ходовая и поворот",
+      "price": 57100,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP0102030006",
+      "name": "Поворотный мотор Р32",
+      "slug": "povorotnyi-motor-r32",
+      "category": "Ходовая и поворот",
+      "price": 97800,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP1008010117-031",
+      "name": "Правое нижнее стекло Р22",
+      "slug": "pravoe-nizhnee-steklo-r22",
+      "category": "Кабина и навес",
+      "price": 11300,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP1008010117-029",
+      "name": "Правое верхнее раздвижное стекло Р22",
+      "slug": "pravoe-verkhnee-razdvizhnoe-steklo-r22",
+      "category": "Кабина и навес",
+      "price": 11300,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP1008010117-028",
+      "name": "Правое верхнее стекло Р22",
+      "slug": "pravoe-verkhnee-steklo-r22",
+      "category": "Кабина и навес",
+      "price": 10800,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP0115030006",
+      "name": "Правый джойстик Р13/Р15/Р18",
+      "slug": "pravyi-dzhoistik-r13-r15-r18",
+      "category": "Управление",
+      "price": 11500,
+      "inStock": true,
+      "fits": [
+        "R13",
+        "R15",
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0116010572",
+      "name": "Предохранитель 10А",
+      "slug": "predokhranitel-10a",
+      "category": "Электрика",
+      "price": 300,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0116010573",
+      "name": "Предохранитель 15А",
+      "slug": "predokhranitel-15a",
+      "category": "Электрика",
+      "price": 300,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0116030285",
+      "name": "Прокладка двигателя 192",
+      "slug": "prokladka-dvigatelya-192",
+      "category": "Двигатель",
+      "price": 2100,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0114020041",
+      "name": "Прокладка глушителя Р10/Р13/Р15/Р18",
+      "slug": "prokladka-glushitelya-r10-r13-r15-r18",
+      "category": "Двигатель",
+      "price": 300,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15",
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0110020106",
+      "name": "Радиатор Р10, арт. LP0110020106",
+      "slug": "radiator-r10-art-lp0110020106",
+      "category": "Двигатель",
+      "price": 22900,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0110020110",
+      "name": "Радиатор Р10, арт. LP0110020110",
+      "slug": "radiator-r10-art-lp0110020110",
+      "category": "Двигатель",
+      "price": 22900,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0110020147",
+      "name": "Радиатор Р10 КБТ",
+      "slug": "radiator-r10-kbt",
+      "category": "Двигатель",
+      "price": 24900,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0110020089",
+      "name": "Радиатор Р13",
+      "slug": "radiator-r13",
+      "category": "Двигатель",
+      "price": 18300,
+      "inStock": true,
+      "fits": [
+        "R13"
+      ]
+    },
+    {
+      "sku": "LP0110020012",
+      "name": "Радиатор Р15",
+      "slug": "radiator-r15",
+      "category": "Двигатель",
+      "price": 20600,
+      "inStock": true,
+      "fits": [
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0110020045",
+      "name": "Радиатор воздушный/масляный Р10 5JXJBTS",
+      "slug": "radiator-vozdushnyi-maslyanyi-r10-5jxjbts",
+      "category": "Двигатель",
+      "price": 22900,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0110020113",
+      "name": "Радиатор воздушный Р10 5JXJBT",
+      "slug": "radiator-vozdushnyi-r10-5jxjbt",
+      "category": "Двигатель",
+      "price": 22900,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0109012753",
+      "name": "Рама гусеничного хода Р15 (левая часть)",
+      "slug": "rama-gusenichnogo-khoda-r15-levaya-chast",
+      "category": "Ходовая и поворот",
+      "price": 39900,
+      "inStock": true,
+      "fits": [
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0109012754",
+      "name": "Рама гусеничного хода Р15 (правая часть)",
+      "slug": "rama-gusenichnogo-khoda-r15-pravaya-chast",
+      "category": "Ходовая и поворот",
+      "price": 39900,
+      "inStock": true,
+      "fits": [
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0101030086",
+      "name": "Распределитель Р15",
+      "slug": "raspredelitel-r15",
+      "category": "Гидравлика",
+      "price": 59900,
+      "inStock": true,
+      "fits": [
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0101030025",
+      "name": "Распределительный клапан Р15",
+      "slug": "raspredelitelnyi-klapan-r15",
+      "category": "Гидравлика",
+      "price": 59900,
+      "inStock": true,
+      "fits": [
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0111080323",
+      "name": "Расширительный бак Р32",
+      "slug": "rasshiritelnyi-bak-r32",
+      "category": "Двигатель",
+      "price": 2100,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0106040064",
+      "name": "Размыкатель массы Р13/Р22",
+      "slug": "razmykatel-massy-r13-r22",
+      "category": "Электрика",
+      "price": 2500,
+      "inStock": true,
+      "fits": [
+        "R13",
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP0106040131",
+      "name": "Размыкатель массы Р18",
+      "slug": "razmykatel-massy-r18",
+      "category": "Электрика",
+      "price": 1990,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0102020008",
+      "name": "Редуктор поворота Р22",
+      "slug": "reduktor-povorota-r22",
+      "category": "Ходовая и поворот",
+      "price": 69900,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP0111060017",
+      "name": "Редукционная растяжка Р10",
+      "slug": "reduktsionnaya-rastyazhka-r10",
+      "category": "Стрела и рукоять",
+      "price": 500,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0111020062",
+      "name": "Регулятор напряжения KD192F",
+      "slug": "regulyator-napryazheniya-kd192f",
+      "category": "Электрика",
+      "price": 2300,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0116031351",
+      "name": "Регулятор напряжения Кубота (Kubota) Z482 Р10С",
+      "slug": "regulyator-napryazheniya-kubota-kubota-z482-r10s",
+      "category": "Электрика",
+      "price": 3400,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0116031819",
+      "name": "Реле 12V/40A",
+      "slug": "rele-12v-40a",
+      "category": "Электрика",
+      "price": 1700,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0110010033",
+      "name": "Ремень компрессора кондиционера Р32",
+      "slug": "remen-kompressora-konditsionera-r32",
+      "category": "Двигатель",
+      "price": 1700,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0115010184",
+      "name": "Ремкомплект цилиндров Р32",
+      "slug": "remkomplekt-tsilindrov-r32",
+      "category": "Гидравлика",
+      "price": 3000,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0102060001",
+      "name": "Ролик Р10/Р13/Р15",
+      "slug": "rolik-r10-r13-r15",
+      "category": "Ходовая и поворот",
+      "price": 3300,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0111099558",
+      "name": "Рукоять джойстика Р10",
+      "slug": "rukoyat-dzhoistika-r10",
+      "category": "Управление",
+      "price": 1700,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0111080202",
+      "name": "Рукоять рычага управления Р15/Р18/Р22/Р32",
+      "slug": "rukoyat-rychaga-upravleniya-r15-r18-r22-r32",
+      "category": "Управление",
+      "price": 1300,
+      "inStock": true,
+      "fits": [
+        "R15",
+        "R18",
+        "R22",
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0112012864",
+      "name": "Рукоять стрелы 2я часть, обычная стрела Р10",
+      "slug": "rukoyat-strely-2ya-chast-obychnaya-strela-r10",
+      "category": "Стрела и рукоять",
+      "price": 12800,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0112013017",
+      "name": "Рукоять стрелы 2я часть, поворотная стрела Р10С/Р13/Р15",
+      "slug": "rukoyat-strely-2ya-chast-povorotnaya-strela-r10s-r13-r15",
+      "category": "Стрела и рукоять",
+      "price": 16600,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0112011190",
+      "name": "Рукоять стрелы 2я часть Р18",
+      "slug": "rukoyat-strely-2ya-chast-r18",
+      "category": "Стрела и рукоять",
+      "price": 12600,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0602040018",
+      "name": "Рычаг управления РС06",
+      "slug": "rychag-upravleniya-rs06",
+      "category": "Управление",
+      "price": 22900,
+      "inStock": true,
+      "fits": [
+        "RS06"
+      ]
+    },
+    {
+      "sku": "LP0116030607",
+      "name": "Сальник цилиндра бульдозера",
+      "slug": "salnik-tsilindra-buldozera",
+      "category": "Гидравлика",
+      "price": 3700,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0112014081",
+      "name": "Шасси (нижняя рама) Р18",
+      "slug": "shassi-nizhnyaya-rama-r18",
+      "category": "Ходовая и поворот",
+      "price": 89900,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0102090006",
+      "name": "Шестерня ходового мотора Р18",
+      "slug": "shesternya-khodovogo-motora-r18",
+      "category": "Ходовая и поворот",
+      "price": 7600,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP011109392",
+      "name": "Штырь сторожевой двигатель 192",
+      "slug": "shtyr-storozhevoi-dvigatel-192",
+      "category": "Двигатель",
+      "price": 900,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0106040181",
+      "name": "Силовой клапан насоса Р18 7,5 кВт",
+      "slug": "silovoi-klapan-nasosa-r18-7-5-kvt",
+      "category": "Гидравлика",
+      "price": 6900,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP011109060",
+      "name": "Смотровое окно гидробака Р10",
+      "slug": "smotrovoe-okno-gidrobaka-r10",
+      "category": "Гидравлика",
+      "price": 500,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0115030053",
+      "name": "Соединительная планка Р15/Р18/Р22/Р32",
+      "slug": "soedinitelnaya-planka-r15-r18-r22-r32",
+      "category": "Стрела и рукоять",
+      "price": 1300,
+      "inStock": true,
+      "fits": [
+        "R15",
+        "R18",
+        "R22",
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0115030017",
+      "name": "Соленоид Р18/Р22/Р32",
+      "slug": "solenoid-r18-r22-r32",
+      "category": "Гидравлика",
+      "price": 23700,
+      "inStock": true,
+      "fits": [
+        "R18",
+        "R22",
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0111020152",
+      "name": "Стартер Р10 192F",
+      "slug": "starter-r10-192f",
+      "category": "Электрика",
+      "price": 9000,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0116031676",
+      "name": "Стартер РС03",
+      "slug": "starter-rs03",
+      "category": "Электрика",
+      "price": 12900,
+      "inStock": true,
+      "fits": [
+        "RS03"
+      ]
+    },
+    {
+      "sku": "LP0108010223",
+      "name": "Стекло двери кабины верхнее Р32",
+      "slug": "stekla-kabiny-r32",
+      "category": "Кабина и навес",
+      "price": 19500,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP1008010246-026",
+      "name": "Стекло крыши Р22",
+      "slug": "steklo-kryshi-r22",
+      "category": "Кабина и навес",
+      "price": 15600,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP0111020141",
+      "name": "Шатун двигателя 192",
+      "slug": "stoika-dvigatelya-192",
+      "category": "Двигатель",
+      "price": 3000,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0116030241",
+      "name": "Стойка двигателя 192F",
+      "slug": "stoika-dvigatelya-192-2",
+      "category": "Двигатель",
+      "price": 1700,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0112012863",
+      "name": "Стрела 1я часть, обычная стрела Р10",
+      "slug": "strela-1ya-chast-obychnaya-strela-r10",
+      "category": "Стрела и рукоять",
+      "price": 21700,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0112013016",
+      "name": "Стрела 1я часть, поворотная стрела Р10С/Р13/Р15",
+      "slug": "strela-1ya-chast-povorotnaya-strela-r10s-r13-r15",
+      "category": "Стрела и рукоять",
+      "price": 28900,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0116030180",
+      "name": "ТНВД длинная игла Р10С",
+      "slug": "tnvd-dlinnaya-igla-r10s",
+      "category": "Двигатель",
+      "price": 4000,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0115040048",
+      "name": "Топливный бак Р10",
+      "slug": "toplivnyi-bak-r10-art-lp0115040048",
+      "category": "Двигатель",
+      "price": 6000,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0115040109",
+      "name": "Топливный бак Р10 КБТ",
+      "slug": "toplivnyi-bak-r10-art-lp0115040109",
+      "category": "Двигатель",
+      "price": 6000,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0115040093",
+      "name": "Топливный бак Р13",
+      "slug": "toplivnyi-bak-r13",
+      "category": "Двигатель",
+      "price": 9400,
+      "inStock": true,
+      "fits": [
+        "R13"
+      ]
+    },
+    {
+      "sku": "LP0115040010",
+      "name": "Топливный бак Р15",
+      "slug": "toplivnyi-bak-r15",
+      "category": "Двигатель",
+      "price": 7100,
+      "inStock": true,
+      "fits": [
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0115040023",
+      "name": "Топливный бак Р18",
+      "slug": "toplivnyi-bak-r18",
+      "category": "Двигатель",
+      "price": 9700,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0115040037",
+      "name": "Топливный бак Р32",
+      "slug": "toplivnyi-bak-r32",
+      "category": "Двигатель",
+      "price": 8600,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0111080494",
+      "name": "Трос газа Р13",
+      "slug": "tros-gaza-r13",
+      "category": "Двигатель",
+      "price": 1300,
+      "inStock": true,
+      "fits": [
+        "R13"
+      ]
+    },
+    {
+      "sku": "LP0101030060",
+      "name": "Центральный гидрораспределитель Р10",
+      "slug": "tsentralnyi-gidroraspredelitel-r10",
+      "category": "Гидравлика",
+      "price": 21000,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    },
+    {
+      "sku": "LP0102070015",
+      "name": "Цилиндр натяжителя Р22",
+      "slug": "tsilindr-natyazhitelya-r22",
+      "category": "Ходовая и поворот",
+      "price": 9400,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP0102070011",
+      "name": "Цилиндр натяжителя Р32",
+      "slug": "tsilindr-natyazhitelya-r32",
+      "category": "Ходовая и поворот",
+      "price": 12400,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0115010177",
+      "name": "Цилиндр поворота стрелы Р13",
+      "slug": "tsilindr-povorota-strely-r13",
+      "category": "Гидравлика",
+      "price": 11700,
+      "inStock": true,
+      "fits": [
+        "R13"
+      ]
+    },
+    {
+      "sku": "LP0115010051",
+      "name": "Цилиндр поворота стрелы Р15",
+      "slug": "tsilindr-povorota-strely-r15",
+      "category": "Гидравлика",
+      "price": 11700,
+      "inStock": true,
+      "fits": [
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0115021557",
+      "name": "Угловой штуцер распределителя Р32",
+      "slug": "uglovoi-shtutser-raspredelitelya-r32",
+      "category": "Гидравлика",
+      "price": 1400,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0116011160",
+      "name": "Универсальная шарнирная головка",
+      "slug": "universalnaya-sharnirnaya-golovka",
+      "category": "Гидравлика",
+      "price": 500,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0119020241",
+      "name": "Уплотнения ходового мотора WDM-300",
+      "slug": "uplotneniya-khodovogo-motora-wdm-300",
+      "category": "Ходовая и поворот",
+      "price": 3490,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0115010198",
+      "name": "Уплотнительное кольцо цилиндра рукояти Р22",
+      "slug": "uplotnitelnoe-koltso-tsilindra-rukoyati-r22",
+      "category": "Гидравлика",
+      "price": 3000,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP0115010197",
+      "name": "Уплотнительное кольцо цилиндра стрелы Р22",
+      "slug": "uplotnitelnoe-koltso-tsilindra-strely-r22",
+      "category": "Гидравлика",
+      "price": 3000,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP1008010117-027",
+      "name": "Верхнее стекло Р22",
+      "slug": "verkhnee-steklo-r22",
+      "category": "Кабина и навес",
+      "price": 11500,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP0115030043",
+      "name": "Возвратный гидравлический фильтр Р13",
+      "slug": "vozvratnyi-gidravlicheskii-filtr-r13",
+      "category": "Фильтры",
+      "price": 4600,
+      "inStock": true,
+      "fits": [
+        "R13"
+      ]
+    },
+    {
+      "sku": "LP0115030046",
+      "name": "Возвратный гидравлический фильтр Р15/Р18",
+      "slug": "vozvratnyi-gidravlicheskii-filtr-r15-r18",
+      "category": "Фильтры",
+      "price": 5100,
+      "inStock": true,
+      "fits": [
+        "R15",
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0115030047",
+      "name": "Возвратный гидравлический фильтр Р22",
+      "slug": "vozvratnyi-gidravlicheskii-filtr-r22",
+      "category": "Фильтры",
+      "price": 5100,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP0116031867",
+      "name": "Втулка маслопровода",
+      "slug": "vtulka-masloprovoda",
+      "category": "Гидравлика",
+      "price": 300,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP011108067",
+      "name": "Втулка рукояти Р10/Р13/Р15",
+      "slug": "vtulka-rukoyati",
+      "category": "Другое",
+      "price": 1490,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP1008010246-031",
+      "name": "Заднее боковое левое стекло Р32",
+      "slug": "zadnee-bokovoe-levoe-steklo-r32",
+      "category": "Кабина и навес",
+      "price": 16100,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP1008010117-026",
+      "name": "Заднее стекло Р22",
+      "slug": "zadnee-steklo-r22",
+      "category": "Кабина и навес",
+      "price": 11500,
+      "inStock": true,
+      "fits": [
+        "R22"
+      ]
+    },
+    {
+      "sku": "LP1008010246-029",
+      "name": "Заднее стекло Р32",
+      "slug": "zadnee-steklo-r32",
+      "category": "Кабина и навес",
+      "price": 16100,
+      "inStock": true,
+      "fits": [
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0105020059",
+      "name": "Замок багажника Р10/Р15",
+      "slug": "zamok-bagazhnika-r10-r15",
+      "category": "Кабина и навес",
+      "price": 2500,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R15"
+      ]
+    },
+    {
+      "sku": "LP0111080011",
+      "name": "Замок крышки двигательного отсека Р22/Р32",
+      "slug": "zamok-kryshki-dvigatelnogo-otseka-r22-r32",
+      "category": "Кабина и навес",
+      "price": 3500,
+      "inStock": true,
+      "fits": [
+        "R22",
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0111080047",
+      "name": "Замок с ручкой задней крышки РС07",
+      "slug": "zamok-s-ruchkoi-zadnei-kryshki-rs07",
+      "category": "Кабина и навес",
+      "price": 2900,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0106040006",
+      "name": "Замок зажигания 192F",
+      "slug": "zamok-zazhiganiya-192f",
+      "category": "Электрика",
+      "price": 2100,
+      "inStock": true,
+      "fits": []
+    },
+    {
+      "sku": "LP0106040002",
+      "name": "Замок зажигания Р10КБТ/Р13/Р15/Р18/Р22/Р32",
+      "slug": "zamok-zazhiganiya-r32",
+      "category": "Электрика",
+      "price": 3500,
+      "inStock": true,
+      "fits": [
+        "R10",
+        "R13",
+        "R15",
+        "R18",
+        "R22",
+        "R32"
+      ]
+    },
+    {
+      "sku": "LP0102040003-001",
+      "name": "Защита цилиндра отвала Р18",
+      "slug": "zashchita-tsilindra-otvala-r18",
+      "category": "Гидравлика",
+      "price": 4900,
+      "inStock": true,
+      "fits": [
+        "R18"
+      ]
+    },
+    {
+      "sku": "LP0111080032",
+      "name": "Зуб ковша передний Р10С",
+      "slug": "zub-kovsha-perednii-r10s",
+      "category": "Стрела и рукоять",
+      "price": 1400,
+      "inStock": true,
+      "fits": [
+        "R10"
+      ]
+    }
+  ]
+}

@@ -4,6 +4,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import sharp from 'sharp';
+import { attachments, machines as prices, pickerBudget, r10Versions as versions } from '../src/data/prices.ts';
 
 const base = `/${(process.env.BASE_PATH || '').replace(/^\/|\/$/g, '')}/`.replace('//', '/');
 const pages = readdirSync('dist', { recursive: true }).filter((f) => f.endsWith('.html'));
@@ -45,7 +46,7 @@ const articles = readdirSync('src/content/pages', { recursive: true })
 const plain = (html) => html.replace(/<[^>]+>/g, '').replace(/&nbsp;|\s+/g, ' ').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&').trim();
 const jsonLd = (html) => [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map((m) => JSON.parse(m[1]));
 
-// Sums an article quotes that `models.ts` does not hold. Check them when the prices change.
+// Sums an article quotes that `prices.ts` does not hold. Check them when the prices change.
 const quoted = {
   // Listing prices of the R319: the representative's blog of 05.11.2026 and Drom on 11.12.2026.
   'rippa-r319': [585000, 849000, 830000],
@@ -62,8 +63,9 @@ const quoted = {
 };
 
 // R10 stands on the site as the base version; its page lists the others.
-const versions = { 'R10': 629000, 'R10 S': 669000, 'R10 ST': 729000, 'R10 KBT ST': 934000 };
-const prices = { r10: 629000, r13: 1299000, r15: 1239000, r18: 1809000, r22: 2379000, r32: 2889000 };
+// Prices come from the site's one price file, so these tests check that pages show them, not what they are.
+const sum = (n) => new Intl.NumberFormat('ru-RU').format(n).replace(/\s/g, ' ');
+const [low, high] = [Math.min(...Object.values(versions)), Math.max(...Object.values(versions))];
 
 for (const [slug, price] of Object.entries(prices)) {
   test(`/${slug}/ shows its price and repeats it in the structured data`, () => {
@@ -76,10 +78,9 @@ for (const [slug, price] of Object.entries(prices)) {
   });
 }
 
-// 700 000 is the budget line of the model picker.
 test('every large sum on the site is a current price or the gap between two', () => {
   const all = [...Object.values(prices), ...Object.values(versions)];
-  const known = new Set([...all, ...all.flatMap((a) => all.map((b) => Math.abs(a - b))), 700000]);
+  const known = new Set([...all, ...all.flatMap((a) => all.map((b) => Math.abs(a - b))), pickerBudget]);
   for (const page of pages) {
     const html = readFileSync(join('dist', page), 'utf8').replace(/&nbsp;|\s/g, ' ');
     for (const [, sum] of html.matchAll(/(\d[\d ]*\d) ₽/g)) {
@@ -89,11 +90,11 @@ test('every large sum on the site is a current price or the gap between two', ()
   }
 });
 
-// The texts in src/content/pages type their sums. This test ties them to `models.ts`:
+// The texts in src/content/pages type their sums. This test ties them to `prices.ts`:
 // a sum from 10 000 ₽ is a price there, the gap between two machines, or stands in `quoted`.
-test('every sum in an article is a price from models.ts or a quoted one', () => {
+test('every sum in an article is a price from prices.ts or a quoted one', () => {
   const all = [...Object.values(prices), ...Object.values(versions)];
-  const known = new Set([...readFileSync('src/data/models.ts', 'utf8').matchAll(/price: (\d+)/g)].map((m) => Number(m[1])));
+  const known = new Set([...all, ...Object.values(attachments).flatMap((byModel) => Object.values(byModel).map((o) => o.price)).filter(Boolean)]);
   for (const a of all) for (const b of all) known.add(Math.abs(a - b));
   for (const { id } of articles) {
     const main = readFileSync(join('dist', id, 'index.html'), 'utf8').replace(/&nbsp;|\s/g, ' ').match(/<main[\s\S]*<\/main>/)[0];
@@ -113,22 +114,23 @@ test('the R10 page lists every version with its price', () => {
   }
   const data = [...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
   const { offers } = data.find((d) => d['@type'] === 'Product');
-  assert.deepEqual([offers['@type'], offers.lowPrice, offers.highPrice, offers.offerCount], ['AggregateOffer', 629000, 934000, 4]);
+  assert.deepEqual([offers['@type'], offers.lowPrice, offers.highPrice, offers.offerCount], ['AggregateOffer', low, high, Object.keys(versions).length]);
 });
 
 test('the home page shows the base R10 and no other version', () => {
   const html = readFileSync('dist/index.html', 'utf8').replace(/&nbsp;|\s/g, ' ');
   assert.match(html, /class="decal"[^>]*>R10</);
   assert.match(html, /от 750 кг/);
-  assert.match(html, /629 000 ₽/);
-  assert.doesNotMatch(html, /669 000|729 000|934 000|R10 ST?\b|KBT/);
+  assert.ok(html.includes(`${sum(prices.r10)} ₽`));
+  for (const [name, price] of Object.entries(versions)) if (name !== 'R10') assert.ok(!html.includes(sum(price)), name);
+  assert.doesNotMatch(html, /R10 ST?\b|KBT/);
 });
 
 test('the first screen says what the machines do and gives four facts', () => {
   const hero = readFileSync('dist/index.html', 'utf8').match(/<section class="hero"[\s\S]*?<\/section>/)[0].replace(/&nbsp;|\s/g, ' ');
   assert.match(hero, /Роют траншеи[^<]*гидробур[^<]*сваи/);
   assert.deepEqual([...hero.matchAll(/<dt[^>]*>(.*?)<\/dt> ?<dd[^>]*>(.*?)<\/dd>/g)].map(([, dt, dd]) => `${dt}: ${dd}`), [
-    'Цена с НДС: от 629 000 ₽', 'Ширина машины: от 75 см', 'Глубина копания: до 2,83 м', 'Гарантия: 3 года',
+    `Цена с НДС: от ${sum(Math.min(...Object.values(prices)))} ₽`, 'Ширина машины: от 75 см', 'Глубина копания: до 2,83 м', 'Гарантия: 3 года',
   ]);
 });
 
