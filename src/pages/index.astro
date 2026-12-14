@@ -6,6 +6,7 @@ import FactoryTour from '../components/FactoryTour.astro';
 import ScaleDrawing from '../components/ScaleDrawing.astro';
 import { bySlug, models, nb, rub } from '../data/models';
 import { dealer, faq, terms } from '../data/terms';
+import { machines, pickerBudget } from '../data/prices';
 
 const base = import.meta.env.BASE_URL;
 // The home page links the hubs and the pages at the site root; the rest stand one click further.
@@ -21,11 +22,11 @@ const heroFacts = [
 
 const pick = [
   { need: 'Проход меньше 90 см', slug: 'r13', why: 'Занимает в ширину 75 см.' },
-  { need: 'Бюджет до 700 000 ₽', slug: 'r10', why: 'Стоит 629 000 ₽.' },
+  { need: `Бюджет до ${rub(pickerBudget)}`, slug: 'r10', why: `Стоит ${rub(machines.r10)}.` },
   { need: 'Траншея вдоль стены, проход от метра', slug: 'r15', why: 'Поворотная стрела копает сбоку.' },
   { need: 'Глубина больше 1,85 м', slug: 'r18', why: 'Достаёт до 2,42 м.' },
   { need: 'Глубина больше 2,42 м', slug: 'r32', why: 'Достаёт до 2,83 м.' },
-  { need: 'Кабина в комплекте', slug: 'r22', why: 'Входит в цену 2 379 000 ₽.' },
+  { need: 'Кабина в комплекте', slug: 'r22', why: `Входит в цену ${rub(machines.r22)}.` },
 ];
 
 const rows = [
