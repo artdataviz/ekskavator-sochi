@@ -19,7 +19,7 @@ Every price is typed once. Machine and attachment prices live in `src/data/price
 
 The office address, hours and delivery towns live in `src/data/terms.ts` (`office`, `delivery`) and show on `/kontakty/` and in the footer. The map there is a static OpenStreetMap image (`src/assets/office-map.png`), so keep its credit line.
 
-`/privacy/sheets-mcp/` is the privacy policy of our internal Google Sheets tool, shown on its Google sign-in screen. Nothing links to it; it is noindex and out of the sitemap. `/privacy/` says the site has no counters or cookies: a test fails when a counter appears and that sentence is still there.
+`/privacy/sheets-mcp/` is the privacy policy of our internal Google Sheets tool, shown on its Google sign-in screen. Nothing links to it; it is noindex and out of the sitemap. Yandex Metrika counts visits: `metrikaId` in `src/data/terms.ts`, the loader and the cookie notice in `src/layouts/Base.astro`. Only a production build loads them. Webvisor is off. `/privacy/` names the counter, its cookies and the way to refuse them; change that text together with the counter's options. A test checks that every page loads the one counter and that the privacy page names it.
 
 The factory tour (`src/components/FactoryTour.astro`) is an iframe of https://tour.ekskavator-sochi.ru/, repo `artdataviz/ekskavator-sochi-tour`. It loads on click; three buttons open its sections by scene name (`startscene`).
 

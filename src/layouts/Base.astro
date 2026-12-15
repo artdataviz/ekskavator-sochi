@@ -5,7 +5,7 @@ import '@fontsource-variable/golos-text';
 import '@fontsource-variable/sofia-sans-extra-condensed';
 import '../styles/global.css';
 import { pricesAsOf } from '../data/models';
-import { dealer, officeAddress, phone } from '../data/terms';
+import { dealer, metrikaId, officeAddress, phone } from '../data/terms';
 
 interface Props {
   title: string;
@@ -19,6 +19,11 @@ const { title, description, image, jsonLd = [], noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const og = image && (await getImage({ src: image, width: 1000, format: 'jpg', background: '#e9eff5' }));
+// The counter's loader as Metrika gives it, less e-commerce and the <noscript> pixel: a visitor without scripts cannot see the cookie notice.
+// Webvisor stays off: the privacy page describes what is on.
+const metrika = `(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();for(var j=0;j<document.scripts.length;j++){if(document.scripts[j].src===r){return;}}k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})(window,document,'script','https://mc.yandex.ru/metrika/tag.js?id=${metrikaId}','ym');ym(${metrikaId},'init',{ssr:true,clickmap:true,referrer:document.referrer,url:location.href,accurateTrackBounce:true,trackLinks:true});`;
+// Shows the cookie notice until the visitor closes it; the answer stays in the browser.
+const notice = `(function(){var n=document.getElementById('cookie-note');try{if(localStorage.getItem('cookie-note'))return;}catch(e){}n.hidden=false;n.querySelector('button').addEventListener('click',function(){n.hidden=true;try{localStorage.setItem('cookie-note','1');}catch(e){}});})();`;
 const nav = [
   ['#modeli', 'Модели'],
   ['#razmery', 'Размеры'],
@@ -53,6 +58,7 @@ const nav = [
     <link rel="icon" href={`${base}favicon.ico`} sizes="16x16 32x32" />
     <link rel="icon" href={`${base}favicon-120.png`} type="image/png" sizes="120x120" />
     <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
+    {import.meta.env.PROD && <script is:inline set:html={metrika} />}
     {jsonLd.map((data) => <script is:inline type="application/ld+json" set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />)}
   </head>
   <body>
@@ -75,5 +81,16 @@ const nav = [
         <p>Цены с НДС на {pricesAsOf}. Сайт не является публичной офертой. <a href={`${base}privacy/`}>Политика конфиденциальности</a></p>
       </div>
     </footer>
+    {
+      import.meta.env.PROD && (
+        <>
+          <aside id="cookie-note" class="cookie-note" aria-label="Cookie" hidden>
+            <p>Посещения считает Яндекс Метрика, она хранит cookie в вашем браузере. Оставаясь на сайте, вы соглашаетесь на это. <a href={`${base}privacy/`}>Какие данные она получает и как отказаться</a></p>
+            <button type="button">Согласен</button>
+          </aside>
+          <script is:inline set:html={notice} />
+        </>
+      )
+    }
   </body>
 </html>
