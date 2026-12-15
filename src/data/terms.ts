@@ -7,12 +7,12 @@ export const phone = { href: 'tel:+79180028650', text: '+7\u00a0918\u00a0002-86-
 export const office = {
   name: 'Rippa в Сочи и Абхазии',
   city: 'Сочи',
-  street: 'ул. Навагинская, 9Д',
-  place: 'ТЦ «Атриум», 3-й этаж, офис 314',
+  street: 'пер. Трунова, 7',
+  place: '«Креатив», микрорайон Завокзальный',
   hours: 'Пн–пт, 10:00–20:00',
   opens: '10:00',
   closes: '20:00',
-  geo: { lat: 43.588103, lon: 39.723864 },
+  geo: { lat: 43.59468, lon: 39.734379 },
 };
 export const officeAddress = `г. ${office.city}, ${office.street}, ${office.place}`;
 export const officeMap = `https://yandex.ru/maps/?pt=${office.geo.lon},${office.geo.lat}&z=17&l=map`;
