@@ -16,7 +16,7 @@ const deep = Math.max(...models.map(({ size }) => size.depth));
     </div>
     {
       models.map(({ slug, name, size, spec }) => (
-        <a class="scale-col" href={`${base}${slug}/`} aria-label={`${name}: ширина ${spec.width}, глубина ${spec.depth}, ковш ${cm(size.bucketWidth)} см`}>
+        <a class="scale-col" href={`${base}${slug}/`} aria-label={`${name}: ширина ${num(size.width)} м, ковш ${cm(size.bucketWidth)} см, глубина ${num(size.depth)} м`}>
           <span class="scale-name">{name}</span>
           <span class="scale-w">{num(size.width)} м</span>
           <span class="scale-tracks" aria-hidden="true">
