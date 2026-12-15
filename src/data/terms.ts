@@ -3,6 +3,9 @@ export const dealer = 'Официальный дилер Rippa в Большом
 /** The only contact on the site. */
 export const phone = { href: 'tel:+79180028650', text: '+7\u00a0918\u00a0002-86-50' };
 
+/** Yandex Metrika counter. Base.astro loads it on every page of a production build; `npm run dev` stays uncounted. */
+export const metrikaId = 115103704;
+
 /** The office is a room in a business centre: no machines there, visits by appointment. */
 export const office = {
   name: 'Rippa в Сочи и Абхазии',

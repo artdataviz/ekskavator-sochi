@@ -6,6 +6,7 @@ import test from 'node:test';
 import sharp from 'sharp';
 import { attachments, machines as prices, pickerBudget, r10Versions as versions } from '../src/data/prices.ts';
 import { fill } from '../src/data/fill.ts';
+import { metrikaId } from '../src/data/terms.ts';
 
 const base = `/${(process.env.BASE_PATH || '').replace(/^\/|\/$/g, '')}/`.replace('//', '/');
 const pages = readdirSync('dist', { recursive: true }).filter((f) => f.endsWith('.html'));
@@ -316,8 +317,17 @@ test('every page names the office address in the footer and links to the contact
   }
 });
 
-// The privacy page promises no counters and no cookies. Rewrite it in the same change that adds one.
-test('the privacy page changes together with the first analytics counter', () => {
+test('every page loads the Metrika counter once, with the cookie notice', () => {
+  for (const page of pages) {
+    const html = readFileSync(join('dist', page), 'utf8');
+    assert.equal(html.match(new RegExp(`mc\\.yandex\\.ru/metrika/tag\\.js\\?id=${metrikaId}'`, 'g'))?.length, 1, `${page} loads the counter once`);
+    assert.match(html, new RegExp(`ym\\(${metrikaId},'init'`), `${page} starts the counter`);
+    assert.match(html, /id="cookie-note"[^>]* hidden/, `${page} has the cookie notice, hidden until the script shows it`);
+  }
+});
+
+// The privacy page names every counter and its cookies. Rewrite it in the same change that adds or drops one.
+test('the privacy page changes together with the analytics counter', () => {
   const counter = /mc\.yandex\.(?:ru|com)|metrika|googletagmanager|google-analytics|gtag\(/i;
   const withCounter = pages.filter((page) => counter.test(readFileSync(join('dist', page), 'utf8')));
   const privacy = readFileSync('dist/privacy/index.html', 'utf8');

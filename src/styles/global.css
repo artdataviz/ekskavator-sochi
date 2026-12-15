@@ -164,6 +164,14 @@ details p { padding: 0 0 1.25rem; max-width: 42rem; }
 .foot p { max-width: 46rem; }
 .foot a { color: #fff; }
 
+.cookie-note { position: fixed; z-index: 3; inset: auto 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.5rem 1.25rem; padding: 0.75rem max(1.125rem, env(safe-area-inset-right, 0px)) calc(0.75rem + env(safe-area-inset-bottom, 0px)) max(1.125rem, env(safe-area-inset-left, 0px)); background: var(--graphite); color: #e8eef5; font-size: 0.9375rem; }
+.cookie-note[hidden] { display: none; }
+.cookie-note p { max-width: 44rem; }
+.cookie-note a { color: #fff; }
+.cookie-note button { padding: 0.5rem 1.125rem; border: 0; background: var(--blue); color: #fff; font: 600 0.9375rem/1.4 var(--text); cursor: pointer; }
+.cookie-note button:hover { background: var(--blue-deep); }
+.cookie-note button:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+
 @media (min-width: 900px) {
   .hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 32rem); gap: 3rem; padding-block: 0; }
   .hero-text { padding-block: 3rem; }
