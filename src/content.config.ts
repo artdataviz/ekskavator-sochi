@@ -21,6 +21,8 @@ const pages = defineCollection({
       /** The group on `/stati/`. */
       topic: z.enum(['buy', 'maker', 'care']).optional(),
       published: z.coerce.date(),
+      /** The day the text last changed in substance. Goes to `dateModified` and the sitemap. */
+      updated: z.coerce.date().optional(),
       /** The day the laws quoted on the page were last read. */
       lawChecked: z.coerce.date().optional(),
       /** The first one is also the `og:image`. */

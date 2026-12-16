@@ -99,6 +99,7 @@ const jsonLd = [
         description: data.description,
         image: new URL(og.src, Astro.site),
         datePublished: data.published.toISOString().slice(0, 10),
+        dateModified: (data.updated ?? data.published).toISOString().slice(0, 10),
         inLanguage: 'ru',
         mainEntityOfPage: url,
         author: org,
@@ -136,7 +137,7 @@ const wide = (image: ImageMetadata) => image.width / image.height > 1.4;
         </div>
         {
           hero && (
-            <Image src={hero.src} alt={hero.alt} widths={[400, 640, 1000]} sizes="(min-width: 900px) 420px, 100vw" loading="eager" fetchpriority="high" />
+            <Image src={hero.src} alt={hero.alt} quality={70} widths={[400, 640, 800, 1000]} sizes="(min-width: 900px) 420px, 100vw" loading="eager" fetchpriority="high" />
           )
         }
       </div>
@@ -155,6 +156,7 @@ const wide = (image: ImageMetadata) => image.width / image.height > 1.4;
                 <Image
                   src={part.image.src}
                   alt={part.image.alt}
+                  quality={70}
                   widths={wide(part.image.src) ? [480, 800, 1200, 1600] : [360, 600, 960]}
                   sizes={wide(part.image.src) ? '(min-width: 900px) 800px, 100vw' : '(min-width: 600px) 480px, 100vw'}
                 />

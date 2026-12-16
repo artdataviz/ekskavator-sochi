@@ -25,7 +25,7 @@ const sections: [string, Scene][] = [
       </div>
       <div class="tour" data-tour>
         <a href={url('showroom3')} target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
-          <Image src={poster} alt="" widths={[480, 800, 1200, 1600]} sizes="(min-width: 900px) 800px, (min-width: 700px) 95vw, 215vw" />
+          <Image src={poster} alt="" quality={70} widths={[480, 800, 1200, 1600]} sizes="(min-width: 900px) 800px, (min-width: 700px) 95vw, 215vw" />
         </a>
       </div>
     </div>
@@ -42,6 +42,7 @@ const sections: [string, Scene][] = [
             <Image
               src={poster}
               alt=""
+              quality={70}
               widths={[480, 800, 1200, 1600]}
               sizes="(min-width: 1150px) 1116px, (min-width: 700px) 95vw, 215vw"
             />

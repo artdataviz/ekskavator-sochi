@@ -61,7 +61,7 @@ const jsonLd = [
 
 <Base
   title="Мини-экскаваторы Rippa в Сочи и Абхазии: модели и цены"
-  description={`Мини-экскаваторы Rippa в Сочи и Абхазии: R10, R13, R15, R18, R22 и R32. Официальный дилер. В Сочи — от ${rub(minPrice)} с НДС, гарантия 3 года, лизинг для ИП и ООО. Сравните ширину и глубину копания.`}
+  description={`Мини-экскаваторы Rippa в Сочи и Абхазии: R10, R13, R15, R18, R22 и R32. Официальный дилер. От ${rub(minPrice)} с НДС, гарантия 3 года, лизинг для ИП и ООО.`}
   image={hero.photos.bucket}
   jsonLd={jsonLd}
 >
@@ -81,7 +81,8 @@ const jsonLd = [
       <Image
         src={hero.photos.cutout}
         alt="Мини-экскаватор Rippa R13 с ковшом"
-        widths={[400, 640, 1000]}
+        quality={70}
+        widths={[400, 640, 800, 1000]}
         sizes="(min-width: 900px) 520px, 100vw"
         loading="eager"
         fetchpriority="high"
@@ -100,6 +101,7 @@ const jsonLd = [
                 <Image
                   src={m.photos.cutout}
                   alt={`Мини-экскаватор Rippa ${m.fullName}`}
+                  quality={70}
                   widths={[300, 480, 720]}
                   sizes="(min-width: 1000px) 350px, (min-width: 620px) 45vw, 92vw"
                 />

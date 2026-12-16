@@ -34,7 +34,7 @@ const jsonLd = [
 
 <Base
   title="Контакты: офис дилера Rippa в Сочи, адрес и телефон"
-  description={`Офис дилера Rippa: ${officeAddress}. ${office.hours}, встречи по договорённости. Телефон ${phone.text}. Доставляем мини-экскаваторы по Большому Сочи и в Абхазию.`}
+  description={`Офис дилера Rippa: ${officeAddress}. ${office.hours}, встречи по договорённости. Телефон ${phone.text}.`}
   jsonLd={jsonLd}
 >
   <section class="band tint">
@@ -61,7 +61,7 @@ const jsonLd = [
       </div>
       <figure class="map">
         <a href={officeMap} target="_blank" rel="noopener">
-          <Image src={map} alt="Карта Сочи, микрорайон Завокзальный: «Креатив» в переулке Трунова, 7" widths={[640, 960, 1280]} sizes="(min-width: 900px) 38rem, 100vw" loading="eager" />
+          <Image src={map} alt="Карта Сочи, микрорайон Завокзальный: «Креатив» в переулке Трунова, 7" quality={70} widths={[640, 960, 1280]} sizes="(min-width: 900px) 38rem, 100vw" loading="eager" />
         </a>
         <figcaption>
           <a href={officeMap} target="_blank" rel="noopener">Открыть в Яндекс Картах</a>

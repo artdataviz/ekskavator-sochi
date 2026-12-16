@@ -99,7 +99,8 @@ const jsonLd = [
             <Image
               src={model.photos.bucket}
               alt={`${title} с ковшом`}
-              widths={[400, 640, 1000]}
+              quality={70}
+              widths={[400, 640, 800, 1000]}
               sizes="(min-width: 900px) 560px, 100vw"
               loading="eager"
               fetchpriority="high"
@@ -144,6 +145,7 @@ const jsonLd = [
         <Image
           src={model.photos.auger}
           alt={`${title} с гидробуром`}
+          quality={70}
           widths={[360, 600, 960]}
           sizes="(min-width: 900px) 420px, 100vw"
         />
