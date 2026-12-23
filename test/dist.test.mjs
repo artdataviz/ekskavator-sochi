@@ -4,7 +4,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import sharp from 'sharp';
-import { attachments, machines as prices, pickerBudget, r10Versions as versions } from '../src/data/prices.ts';
+import { attachments, machines as prices, pickerBudget, pricesValidUntil, r10Versions as versions } from '../src/data/prices.ts';
 import { fill } from '../src/data/fill.ts';
 import { metrikaId } from '../src/data/terms.ts';
 
@@ -14,6 +14,12 @@ const pages = readdirSync('dist', { recursive: true }).filter((f) => f.endsWith(
 test('the home page and the 404 page are built', () => {
   assert.ok(pages.includes('index.html'));
   assert.ok(pages.includes('404.html'));
+});
+
+test('the date the prices hold until is an ISO date', () => {
+  assert.match(pricesValidUntil, /^\d{4}-\d{2}-\d{2}$/);
+  // Rejects dates such as 2027-02-31, which match the pattern but do not exist.
+  assert.equal(new Date(pricesValidUntil).toISOString().slice(0, 10), pricesValidUntil);
 });
 
 for (const page of pages) {

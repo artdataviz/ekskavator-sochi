@@ -6,6 +6,7 @@ import Base from '../layouts/Base.astro';
 import FactoryTour from '../components/FactoryTour.astro';
 import { offersOf } from '../data/attachments';
 import { fill } from '../data/fill.ts';
+import { pricesValidUntil } from '../data/prices';
 import { dealer, phone } from '../data/terms';
 
 type Page = CollectionEntry<'pages'>;
@@ -88,8 +89,9 @@ const jsonLd = [
           lowPrice: Math.min(...offers.map((o) => o.price)),
           highPrice: Math.max(...offers.map((o) => o.price)),
           priceCurrency: 'RUB',
+          priceValidUntil: pricesValidUntil,
           offerCount: offers.length,
-          offers: offers.map(({ name, price }) => ({ '@type': 'Offer', name, price, priceCurrency: 'RUB', itemCondition: 'https://schema.org/NewCondition', url })),
+          offers: offers.map(({ name, price }) => ({ '@type': 'Offer', name, price, priceCurrency: 'RUB', priceValidUntil: pricesValidUntil, itemCondition: 'https://schema.org/NewCondition', url })),
         },
       }
     : {
