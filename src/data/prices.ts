@@ -4,7 +4,6 @@
 
 /** The day machine prices were copied from the retail price list for Sochi. */
 export const pricesAsOf = '30.11.2026';
-
 /** The last day the prices hold, ISO 8601: priceValidUntil of every schema.org Offer. */
 export const pricesValidUntil = '2027-01-31';
 
