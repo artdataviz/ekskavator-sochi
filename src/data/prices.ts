@@ -4,6 +4,8 @@
 
 /** The day machine prices were copied from the retail price list for Sochi. */
 export const pricesAsOf = '30.11.2026';
+/** The last day the prices hold, ISO 8601: priceValidUntil of every schema.org Offer. */
+export const pricesValidUntil = '2027-01-31';
 
 /** R10 is sold in four versions; the site shows the base one as the R10 price. */
 export const r10Versions = { 'R10': 629000, 'R10 S': 669000, 'R10 ST': 729000, 'R10 KBT ST': 934000 } as const;

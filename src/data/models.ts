@@ -20,7 +20,7 @@ import r32Cutout from '../assets/cutouts/r32.webp';
 
 import { attachments, gap, machines, pickerBudget, r10Versions, rub } from './prices';
 
-export { nb, pricesAsOf, rub } from './prices';
+export { nb, pricesAsOf, pricesValidUntil, rub } from './prices';
 
 export interface Model {
   slug: string;

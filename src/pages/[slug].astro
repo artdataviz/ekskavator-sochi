@@ -3,7 +3,7 @@ import { getImage, Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import { attachmentPages } from '../data/attachments';
-import { bySlug, models, rub, type Model } from '../data/models';
+import { bySlug, models, pricesValidUntil, rub, type Model } from '../data/models';
 import { phone, terms, warehouse } from '../data/terms';
 
 export function getStaticPaths() {
@@ -52,7 +52,7 @@ function names(p: (typeof pages)[number]) {
 const reading = [page('kakoy-mini-ekskavator-vybrat'), ...upkeep].map((p) => ({ href: `${base}${p.id}/`, label: p.data.link }));
 
 const minPrice = Math.min(...(model.versions ?? [model]).map((v) => v.price));
-const offer = { priceCurrency: 'RUB', availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', areaServed: 'Сочи', url };
+const offer = { priceCurrency: 'RUB', priceValidUntil: pricesValidUntil, availability: 'https://schema.org/InStock', itemCondition: 'https://schema.org/NewCondition', areaServed: 'Сочи', url };
 
 const photo = await getImage({ src: model.photos.bucket, width: 1000, format: 'jpg' });
 
@@ -71,6 +71,7 @@ const jsonLd = [
           lowPrice: minPrice,
           highPrice: Math.max(...model.versions.map((v) => v.price)),
           priceCurrency: 'RUB',
+          priceValidUntil: pricesValidUntil,
           offerCount: model.versions.length,
           offers: model.versions.map(({ name, price }) => ({ '@type': 'Offer', name, price, ...offer })),
         }
